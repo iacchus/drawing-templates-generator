@@ -55,7 +55,7 @@ def get_line_size(square_size, spacing, equidistant):
 
 
 def get_square_geometry(x, y, spacing, square_size, dont_interlace,
-                        equidistant):
+                        equidistant, vertical_offset):
     line_size = get_line_size(square_size=square_size, spacing=spacing,
                               equidistant=equidistant)
 
@@ -81,16 +81,16 @@ def get_square_geometry(x, y, spacing, square_size, dont_interlace,
 
     geometry = dict(
             left=left,
-            top=top,
+            top=top + vertical_offset,
             right=right,
-            bottom=bottom
+            bottom=bottom + vertical_offset
             )
 
     return geometry
 
 
 def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
-                        equidistant):
+                        equidistant, vertical_offset):
     line_size = get_line_size(square_size=square_size, spacing=spacing,
                               equidistant=equidistant)
 
@@ -104,10 +104,10 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
         top = spacing * y + (y-1)*square_size
 
     origin_x = left + (square_size/2)
-    origin_y = top + (square_size/2)
+    origin_y = top + (square_size/2) + vertical_offset
 
     perimeter_x = left + (square_size/2)
-    perimeter_y = top
+    perimeter_y = top + vertical_offset
 
     geometry = dict(
             origin=(origin_x, origin_y),
@@ -155,7 +155,7 @@ def get_max_lines(page_height, spacing, line_size):
 def draw_and_write(width, height, spacing, columns, resolution, shape,
                    dont_interlace, file_format, stroke_width, stroke_color,
                    fill_color, background_color, equidistant, filename,
-                   footer):
+                   footer, dont_center):
 
     with Drawing() as draw:
         draw.fill_color = fill_color
@@ -169,6 +169,12 @@ def draw_and_write(width, height, spacing, columns, resolution, shape,
 
         lines = get_max_lines(page_height=height, spacing=spacing,
                               line_size=line_size)
+
+        #  vertical_offset = (height % square_size) / 2
+        if dont_center:
+            vertical_offset = 0
+        else:
+            vertical_offset = (height % line_size) / 2
 
         squares = [(x+1, y+1) for x in range(columns) for y in range(lines)]
 
@@ -184,7 +190,8 @@ def draw_and_write(width, height, spacing, columns, resolution, shape,
                     continue
                 square_geometry = get_square_geometry(**square_data,
                                                       dont_interlace=dont_interlace,
-                                                      equidistant=equidistant)
+                                                      equidistant=equidistant,
+                                                      vertical_offset=vertical_offset)
                 draw.rectangle(**square_geometry)
 
             elif shape == "circle":
@@ -193,11 +200,13 @@ def draw_and_write(width, height, spacing, columns, resolution, shape,
                     continue
                 circle_geometry = get_circle_geometry(**square_data,
                                                dont_interlace=dont_interlace,
-                                                      equidistant=equidistant)
+                                                      equidistant=equidistant,
+                                                      vertical_offset=vertical_offset)
                 if DEBUG:
                     square_geometry = get_square_geometry(**square_data,
                                                dont_interlace=dont_interlace,
-                                                          equidistant=equidistant)
+                                                          equidistant=equidistant,
+                                                          vertical_offset=vertical_offset)
                     draw.rectangle(**square_geometry)
                 draw.circle(**circle_geometry) # origin, perimeter
 
@@ -227,6 +236,7 @@ Background Color: {background_color}
 Equidistant: {equidistant}
 Filename: {filename}
 Footer: {footer}
+Don't Center (vertically): {dont_center}
 """
             print(ATTRIBUTES)
 
@@ -385,6 +395,16 @@ footer_option = click.option("--footer",
                              show_default=True,
                              default=False,
                              help="Show footer")
+
+dont_center_option = click.option("--dont-center", "dont_center_flag",
+                                  is_flag=True,
+                                  flag_value=True,
+                                  default=False,
+                                  show_default=True,
+                                  help="Don't center the content vertically "
+                                       "(align the content to top, leaving the "
+                                       "whitespace below)")
+
 epilog = f"""\
 Generates a template given the options.
 
@@ -426,10 +446,11 @@ https://imagemagick.org/script/color.php
 @background_color_option
 @filename_option
 @footer_option
+@dont_center_option
 def generate_template(width, height, spacing, columns, page, dpi, shape,
                       dont_interlace_flag, file_format, stroke_width, stroke_color,
                       fill_color, background_color, equidistant_flag, filename,
-                      footer):
+                      footer, dont_center_flag):
     resolution_factor = dpi / 72
 
     dont_interlace = bool()
@@ -471,7 +492,8 @@ def generate_template(width, height, spacing, columns, page, dpi, shape,
                    fill_color=Color(fill_color),
                    background_color=Color(background_color),
                    filename=filename,
-                   footer=footer)
+                   footer=footer,
+                   dont_center=dont_center_flag)
 
 
 if __name__ == "__main__":
