@@ -1,11 +1,34 @@
 ## drawing-templates-generator
 
+### Dependencies
+
+* python 3 with pip
+* [imagemagick-dev](https://docs.wand-py.org/en/0.7.3ne upload dist/*twine upload dist/://docs.wand-py.org/en/0.7.3//)
+
+#### Debian, Ubuntu etc
+
+```
+sudo apt-get install python3 python3-pip libmagickwand-dev
+```
+
+#### Archlinux
+
+```
+sudo pacman -Syu python imagemagick
+```
+
+### Installing
+
+```
+pip install drawing-templates-generator
+```
+
 ### WAT
 
 here are some examples
 
 ```
-./drawing-templates-generator.py --square --columns 6
+drawing-templates-generator.py --square --columns 6
 ```
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/square-000.png?raw=true)
@@ -13,7 +36,7 @@ here are some examples
 ---
 
 ```
-./drawing-templates-generator.py --circle --columns 8
+drawing-templates-generator.py --circle --columns 8
 ```
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/circle-000.png?raw=true)
@@ -21,7 +44,7 @@ here are some examples
 ---
 
 ```
-./drawing-templates-generator.py --circle --columns 6 --dont-interlace --spacing 33
+drawing-templates-generator.py --circle --columns 6 --dont-interlace --spacing 33
 ```
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/circle-001.png?raw=true)
@@ -29,21 +52,12 @@ here are some examples
 ---
 
 ```
-./drawing-templates-generator.py --square --columns 7 --spacing=0 --stroke-width 1 --stroke-color "#000000"
+drawing-templates-generator.py --square --columns 7 --spacing=0 --stroke-width 1 --stroke-color "#000000"
 ```
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/square-001.png?raw=true)
 
-### dependencies
-
-* python3 with pip
-* python wand (and its dependencies)
-* python click
-
-```
-pip install wand click
-```
-### features
+### Features
 
 * generates a template with squares or circles (for Loomis' style heads)
 * generates png, for digital art
@@ -52,7 +66,7 @@ pip install wand click
 * colors can be changed (fill, outline and background)
 * template's margin/padding can be changed
 
-### usage
+### Usage
 
 ```
 $ ./drawing-templates-generator.py --help

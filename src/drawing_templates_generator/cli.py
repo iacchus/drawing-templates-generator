@@ -133,6 +133,24 @@ def get_max_lines(page_height, spacing, line_size):
 
     return max_lines
 
+#  ATTRIBUTES = f"""
+#  Width: {width}
+#  Height: {height}
+#  Spacing: {spacing}
+#  Columns: {columns}
+#  Resolution: {resolution}
+#  Shape: {shape}
+#  Don't Interlace: {dont_interlace}
+#  File Format: {file_format}
+#  Stroke Width: {stroke_width}
+#  Stroke Color: {stroke_color}
+#  Fill Color: {fill_color}
+#  Background Color: {background_color}
+#  Equidistant: {equidistant}
+#  Filename: {filename}
+#  Footer: {footer}
+#  """
+
 
 def draw_and_write(width, height, spacing, columns, resolution, shape,
                    dont_interlace, file_format, stroke_width, stroke_color,
@@ -192,6 +210,25 @@ def draw_and_write(width, height, spacing, columns, resolution, shape,
             if filename == "":
                 filename = create_filename(prefix=shape, extension=file_format)
             # else filename = filename
+
+                ATTRIBUTES = f"""
+Width: {width}
+Height: {height}
+Spacing: {spacing}
+Columns: {columns}
+Resolution: {resolution}
+Shape: {shape}
+Don't Interlace: {dont_interlace}
+File Format: {file_format}
+Stroke Width: {stroke_width}
+Stroke Color: {stroke_color}
+Fill Color: {fill_color}
+Background Color: {background_color}
+Equidistant: {equidistant}
+Filename: {filename}
+Footer: {footer}
+"""
+            print(ATTRIBUTES)
 
             image.save(filename=filename)
             if os.path.isfile(filename):
