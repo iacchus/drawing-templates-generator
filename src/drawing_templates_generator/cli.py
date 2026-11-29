@@ -211,7 +211,7 @@ def draw_and_write(width, height, spacing, columns, resolution, shape,
                 filename = create_filename(prefix=shape, extension=file_format)
             # else filename = filename
 
-                ATTRIBUTES = f"""
+            ATTRIBUTES = f"""
 Width: {width}
 Height: {height}
 Spacing: {spacing}
