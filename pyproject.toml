@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drawing-templates-generator"
+dynamic = ["version"]
+description = "Generate drawing templates in PNG (for digital art) and PDF (to be printed)"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+    { name = "Iacchus", email = "iacchus@users.noreply.github.com" },
+]
+keywords = ["drawing", "templates", "loomis", "png", "pdf", "art"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "click",
+    "Wand",
+]
+
+[project.urls]
+Homepage = "https://github.com/iacchus/drawing-templates-generator"
+Repository = "https://github.com/iacchus/drawing-templates-generator"
+
+[project.scripts]
+drawing-templates-generator = "drawing_templates_generator.cli:generate_template"
+
+[tool.setuptools.dynamic]
+version = { attr = "drawing_templates_generator._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
