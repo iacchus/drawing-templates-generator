@@ -104,10 +104,12 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
         top = spacing * y + (y-1)*square_size
 
     origin_x = left + (square_size/2)
-    origin_y = top + (square_size/2) + vertical_offset
+    origin_y = top + (square_size/2) + (vertical_offset)
 
     perimeter_x = left + (square_size/2)
-    perimeter_y = top + vertical_offset
+    perimeter_y = top + (vertical_offset)
+
+    #  perimeter_y = top + vertical_offset
 
     geometry = dict(
             origin=(origin_x, origin_y),
