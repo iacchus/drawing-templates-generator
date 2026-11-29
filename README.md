@@ -3,7 +3,7 @@
 ### Dependencies
 
 * python 3 with pip
-* [imagemagick-dev](https://docs.wand-py.org/en/0.7.3ne upload dist/*twine upload dist/://docs.wand-py.org/en/0.7.3//)
+* [imagemagick-dev](https://docs.wand-py.org/en/0.7.3/#wand)
 
 #### Debian, Ubuntu etc
 
