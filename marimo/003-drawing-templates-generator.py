@@ -68,6 +68,11 @@ def _(dtg):
 
 
 @app.cell
+def _(dtg):
+    dtg.squares
+
+
+@app.cell
 def _(dtg, mo):
     mo.image(src=dtg.png)
 

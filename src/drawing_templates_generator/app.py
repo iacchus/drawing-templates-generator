@@ -8,6 +8,7 @@ from wand.drawing import Drawing
 from .misc import (
         ATTRIBUTES,
         create_filename,
+        is_pair,
         )
 
 from .functions import (
@@ -75,6 +76,8 @@ class DrawingTemplatesGenerator:
         self.shape = shape
 
         self.dont_interlace = dont_interlace
+        self.interlace = not dont_interlace
+
         self.file_format = file_format
 
         self.stroke_width = stroke_width
@@ -159,6 +162,8 @@ class DrawingTemplatesGenerator:
         columns = self.columns
 
         dont_interlace = self.dont_interlace
+        interlace = self.interlace
+
         equidistant = self.equidistant
         vertical_offset = self.vertical_offset
 
@@ -169,8 +174,7 @@ class DrawingTemplatesGenerator:
                                spacing=spacing,
                                square_size=square_size)
 
-            if ((square_y % 2) == 0) and ((square_x) == columns) \
-                    and not dont_interlace:
+            if is_pair(square_y) and (square_x == columns) and interlace:
                 continue
 
             square_geometry = get_square_geometry(**square_data,
@@ -191,6 +195,8 @@ class DrawingTemplatesGenerator:
         columns = self.columns
 
         dont_interlace = self.dont_interlace
+        interlace = self.interlace
+
         equidistant = self.equidistant
         vertical_offset = self.vertical_offset
 
@@ -200,9 +206,11 @@ class DrawingTemplatesGenerator:
                                spacing=spacing,
                                square_size=square_size)
 
-            if ((square_y % 2) == 0) and ((square_x) == columns) \
-                    and not dont_interlace:
+            if is_pair(square_y) and (square_x == columns) and interlace:
                 continue
+            #  if ((square_y % 2) == 0) and ((square_x) == columns) \
+            #          and not dont_interlace:
+            #      continue
 
 
             circle_geometry = get_circle_geometry(**square_data,
