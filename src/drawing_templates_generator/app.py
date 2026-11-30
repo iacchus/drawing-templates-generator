@@ -22,6 +22,7 @@ from .functions import (
 from .functions import (
         get_square_geometry,
         get_circle_geometry,
+        get_circle_geometry2,
         get_random_dot_geometry,
         )
 
@@ -236,7 +237,7 @@ class DrawingTemplatesGenerator:
                     ),
             }
 
-            circle_geometry = get_circle_geometry(**square_data,
+            circle_geometry = get_circle_geometry2(**square_data,
                                            dont_interlace=dont_interlace,
                                                   line_size=line_size,
                                                   equidistant=equidistant,
