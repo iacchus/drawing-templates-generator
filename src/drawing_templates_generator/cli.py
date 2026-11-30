@@ -113,15 +113,21 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
     left = spacing * x + (x-1)*square_size + interlacing_offset
     if equidistant:
         top = spacing + (y-1)*line_size
-        top = spacing + (y-1)*line_size + 4  # FIXME: this +4
+        #  top = spacing + (y-1)*line_size + 4  # FIXME: this +4
     else:
         top = spacing * y + (y-1)*square_size
 
+    #  origin_x = left + (square_size/2)
+    #  origin_y = top + (square_size/2)
     origin_x = left + (square_size/2)
-    origin_y = top + (square_size/2) + (vertical_offset)
+    origin_y = top + (square_size/2) + (vertical_offset) - spacing
 
+    #  perimeter_x = left + (square_size/2)
+    #  perimeter_y = top
     perimeter_x = left + (square_size/2)
-    perimeter_y = top + (vertical_offset)
+    #  perimeter_x = left + (square_size/2) + (vertical_offset)
+    perimeter_y = top + (vertical_offset) - spacing
+    #  perimeter_y = top
 
     #  perimeter_y = top + vertical_offset
 
@@ -233,9 +239,9 @@ def draw_and_write(width, height, spacing, columns, resolution, shape,
                    height=height,
                    background=background_color,
                    resolution=resolution) as image:
-            
+
             attributes = ""
-            
+
             draw(image)
 
             if filename == "":
