@@ -105,6 +105,7 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
 
     return geometry
 
+
 def get_random_dot_geometry(width, height, stroke_width):
     x = random.randint(a=0, b=width-1)
     y = random.randint(a=0, b=height-1)
