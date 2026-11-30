@@ -239,67 +239,67 @@ def get_max_lines(page_height, spacing, line_size):
             #      for _ in range(number_of_dots):
             #          random_dot(draw, width, height, stroke_width)
 
-        with Image(width=width,
-                   height=height,
-                   background=background_color,
-                   resolution=resolution) as image:
+        #  with Image(width=width,
+        #             height=height,
+        #             background=background_color,
+        #             resolution=resolution) as image:
 
-            attributes = ""
+            #  attributes = ""
 
-            draw(image)
+            #  draw(image)
 
-            if filename == "":
-                filename = create_filename(prefix=shape, extension=file_format)
-            # else filename = filename
+            #  if filename == "":
+            #      filename = create_filename(prefix=shape, extension=file_format)
+            #  # else filename = filename
 
-            if json_output:
-                attribute_dict = {
-                    "width": width,
-                    "height": height,
-                    "spacing": spacing,
-                    "columns": columns,
-                    "resolution": resolution,
-                    "shape": shape,
-                    "dont_interlace": dont_interlace,
-                    "file_format": file_format,
-                    "stroke_width": stroke_width,
-                    "stroke_color": stroke_color,
-                    "fill_color": fill_color,
-                    "background_color": background_color,
-                    "equidistant": equidistant,
-                    "filename": filename,
-                    "footer": footer,
-                    "dont_center": dont_center,
-                }
-                attribute_json = json.dumps(attribute_dict)
-                attributes = attribute_json
-            else:
-                attributes = f"""
-Width: {width}
-Height: {height}
-Spacing: {spacing}
-Columns: {columns}
-Resolution: {resolution}
-Shape: {shape}
-Don't Interlace: {dont_interlace}
-File Format: {file_format}
-Stroke Width: {stroke_width}
-Stroke Color: {stroke_color}
-Fill Color: {fill_color}
-Background Color: {background_color}
-Equidistant: {equidistant}
-Filename: {filename}
-Footer: {footer}
-Don't Center (vertically): {dont_center}
-"""
-            print(attributes)
-
-            image.save(filename=filename)
-            if os.path.isfile(filename):
-                print("Created", file_format, "file", filename)
-            else:
-                print("Error creating", filename)
-
+#              if json_output:
+#                  attribute_dict = {
+#                      "width": width,
+#                      "height": height,
+#                      "spacing": spacing,
+#                      "columns": columns,
+#                      "resolution": resolution,
+#                      "shape": shape,
+#                      "dont_interlace": dont_interlace,
+#                      "file_format": file_format,
+#                      "stroke_width": stroke_width,
+#                      "stroke_color": stroke_color,
+#                      "fill_color": fill_color,
+#                      "background_color": background_color,
+#                      "equidistant": equidistant,
+#                      "filename": filename,
+#                      "footer": footer,
+#                      "dont_center": dont_center,
+#                  }
+#                  attribute_json = json.dumps(attribute_dict)
+#                  attributes = attribute_json
+#              else:
+#                  attributes = f"""
+#  Width: {width}
+#  Height: {height}
+#  Spacing: {spacing}
+#  Columns: {columns}
+#  Resolution: {resolution}
+#  Shape: {shape}
+#  Don't Interlace: {dont_interlace}
+#  File Format: {file_format}
+#  Stroke Width: {stroke_width}
+#  Stroke Color: {stroke_color}
+#  Fill Color: {fill_color}
+#  Background Color: {background_color}
+#  Equidistant: {equidistant}
+#  Filename: {filename}
+#  Footer: {footer}
+#  Don't Center (vertically): {dont_center}
+#  """
+#              print(attributes)
+#
+#              image.save(filename=filename)
+#              if os.path.isfile(filename):
+#                  print("Created", file_format, "file", filename)
+#              else:
+#                  print("Error creating", filename)
+#
 
 class DrawingTemplatesGenerator:
 
@@ -354,6 +354,26 @@ class DrawingTemplatesGenerator:
             self.vertical_offset = (height % self.line_size) / 2
 
         self.squares = [(x+1, y+1) for x in range(columns) for y in range(self.lines)]
+
+        attribute_dict = {
+            "width": self.width,
+            "height": self.height,
+            "spacing": self.spacing,
+            "columns": self.columns,
+            "resolution": self.resolution,
+            "shape": self.shape,
+            "dont_interlace": self.dont_interlace,
+            "file_format": self.file_format,
+            "stroke_width": self.stroke_width,
+            "stroke_color": self.stroke_color,
+            "fill_color": self.fill_color,
+            "background_color": self.background_color,
+            "equidistant": self.equidistant,
+            "filename": self.filename,
+            "footer": self.footer,
+            "dont_center": self.dont_center,
+        }
+        self.attribute_dict = attribute_dict
 
     def write_file(self):
         filename = self.filename
@@ -457,7 +477,8 @@ class DrawingTemplatesGenerator:
                                                   vertical_offset=vertical_offset)
 
             if DEBUG:
-                self.draw_debug()
+                self.draw_debug(square_data, dont_interlace, equidistant,
+                                vertical_offset)
 
             self.drawing.circle(**circle_geometry) # origin, perimeter
 
@@ -499,28 +520,36 @@ class DrawingTemplatesGenerator:
         self.drawing.rectangle(**square_geometry)
 
     def generate_json(self):# type: ignore
-        attribute_dict = {
-            "width": self.width,
-            "height": self.height,
-            "spacing": self.spacing,
-            "columns": self.columns,
-            "resolution": self.resolution,
-            "shape": self.shape,
-            "dont_interlace": self.dont_interlace,
-            "file_format": self.file_format,
-            "stroke_width": self.stroke_width,
-            "stroke_color": self.stroke_color,
-            "fill_color": self.fill_color,
-            "background_color": self.background_color,
-            "equidistant": self.equidistant,
-            "filename": self.filename,
-            "footer": self.footer,
-            "dont_center": self.dont_center,
-        }
+        #  attribute_dict = {
+        #      "width": self.width,
+        #      "height": self.height,
+        #      "spacing": self.spacing,
+        #      "columns": self.columns,
+        #      "resolution": self.resolution,
+        #      "shape": self.shape,
+        #      "dont_interlace": self.dont_interlace,
+        #      "file_format": self.file_format,
+        #      "stroke_width": self.stroke_width,
+        #      "stroke_color": self.stroke_color,
+        #      "fill_color": self.fill_color,
+        #      "background_color": self.background_color,
+        #      "equidistant": self.equidistant,
+        #      "filename": self.filename,
+        #      "footer": self.footer,
+        #      "dont_center": self.dont_center,
+        #  }
 
-        self.attribute_json = json.dumps(attribute_dict)
+        self.attribute_json = json.dumps(self.attribute_dict)
 
         return self.attribute_json
+
+    def generate_text(self):
+        #  self.attribute_text = json.dumps(self.attribute_dict)
+        attribute_dict = self.attribute_dict
+        self.attribute_text = ATTRIBUTES.format(**attribute_dict)
+
+        return self.attribute_text
+
 
 width_option = click.option("--width",
                             type=int,
@@ -778,7 +807,7 @@ def generate_template(width, height, spacing, columns, page, dpi, shape,
         width = int(page_w * resolution_factor)
         height = int(page_h * resolution_factor)
 
-    draw_and_write(width=width,
+    dtg = DrawingTemplatesGenerator(width=width,
                    height=height,
                    spacing=spacing,
                    columns=columns,
@@ -800,6 +829,35 @@ def generate_template(width, height, spacing, columns, page, dpi, shape,
                    dont_center=dont_center_flag,
                    json_output=json_flag
                    )
+
+    dtg.do_draw()
+    dtg.write_file()
+    dtg.generate_text()
+
+    print(dtg.attribute_text)
+
+    #  draw_and_write(width=width,
+    #                 height=height,
+    #                 spacing=spacing,
+    #                 columns=columns,
+    #                 resolution=dpi,
+    #                 shape=shape,
+    #                 dont_interlace=dont_interlace,
+    #                 equidistant=equidistant,
+    #                 number_of_dots=number_of_dots,
+    #                 file_format=file_format,
+    #                 stroke_width=stroke_width,
+    #                 stroke_color=stroke_color,
+    #                 fill_color=fill_color,
+    #                 background_color=background_color,
+    #                 #  stroke_color=Color(stroke_color),
+    #                 #  fill_color=Color(fill_color),
+    #                 #  background_color=Color(background_color),
+    #                 filename=filename,
+    #                 footer=footer,
+    #                 dont_center=dont_center_flag,
+    #                 json_output=json_flag
+    #                 )
 
 
 if __name__ == "__main__":
