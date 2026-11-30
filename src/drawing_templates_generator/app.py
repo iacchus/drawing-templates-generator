@@ -3,7 +3,7 @@ import os
 
 from wand.image import Image
 from wand.drawing import Drawing
-from wand.color import Color
+#  from wand.color import Color
 
 from .misc import (
         ATTRIBUTES,

@@ -1,39 +1,99 @@
-WIDTH = 1200
-HEIGHT = 2000
-SPACING = 11
-COLUMNS = 6
-PAGE = "a4"
-RESOLUTION = 288
-SHAPE = "square"
-DONT_INTERLACE = False
-NUMBER_OF_DOTS = 6
-FILE_FORMAT = "png"
-STROKE_WIDTH = 2
-STROKE_COLOR = "black"
-FILL_COLOR = "white"
-BACKGROUND_COLOR = "white"
-EQUIDISTANT = True
-FILENAME = ""
-FOOTER = ""
-DONT_CENTER = False
-JSON = False
+DEFAULT_WIDTH = 1200
+DEFAULT_HEIGHT = 2000
+DEFAULT_SPACING = 11
+DEFAULT_COLUMNS = 6
+DEFAULT_PAGE = "a4"
+DEFAULT_RESOLUTION = 288
+DEFAULT_SHAPE = "square"
+DEFAULT_DONT_INTERLACE = False
+DEFAULT_NUMBER_OF_DOTS = 6
+DEFAULT_FILE_FORMAT = "png"
+DEFAULT_STROKE_WIDTH = 2
+DEFAULT_STROKE_COLOR = "black"
+DEFAULT_FILL_COLOR = "white"
+DEFAULT_BACKGROUND_COLOR = "white"
+DEFAULT_EQUIDISTANT = True
+DEFAULT_FILENAME = ""
+DEFAULT_FOOTER = ""
+DEFAULT_DONT_CENTER = False
+DEFAULT_JSON = False
+
+WIDTH = DEFAULT_WIDTH
+HEIGHT = DEFAULT_HEIGHT
+SPACING = DEFAULT_SPACING
+COLUMNS = DEFAULT_COLUMNS
+PAGE = DEFAULT_PAGE
+RESOLUTION = DEFAULT_RESOLUTION
+SHAPE = DEFAULT_SHAPE
+DONT_INTERLACE = DEFAULT_DONT_INTERLACE
+NUMBER_OF_DOTS = DEFAULT_NUMBER_OF_DOTS
+FILE_FORMAT = DEFAULT_FILE_FORMAT
+STROKE_WIDTH = DEFAULT_STROKE_WIDTH
+STROKE_COLOR = DEFAULT_STROKE_COLOR
+FILL_COLOR = DEFAULT_FILL_COLOR
+BACKGROUND_COLOR = DEFAULT_BACKGROUND_COLOR
+EQUIDISTANT = DEFAULT_EQUIDISTANT
+FILENAME = DEFAULT_FILENAME
+FOOTER = DEFAULT_FOOTER
+DONT_CENTER = DEFAULT_DONT_CENTER
+JSON = DEFAULT_JSON
+
+#  WIDTH = 1200
+#  HEIGHT = 2000
+#  SPACING = 11
+#  COLUMNS = 6
+#  PAGE = "a4"
+#  RESOLUTION = 288
+#  SHAPE = "square"
+#  DONT_INTERLACE = False
+#  NUMBER_OF_DOTS = 6
+#  FILE_FORMAT = "png"
+#  STROKE_WIDTH = 2
+#  STROKE_COLOR = "black"
+#  FILL_COLOR = "white"
+#  BACKGROUND_COLOR = "white"
+#  EQUIDISTANT = True
+#  FILENAME = ""
+#  FOOTER = ""
+#  DONT_CENTER = False
+#  JSON = False
 
 attribute_dict = {
-    "width": WIDTH,
-    "height": HEIGHT,
-    "spacing": SPACING,
-    "columns": COLUMNS,
-    "page": PAGE,
-    "resolution": RESOLUTION,
-    "shape": SHAPE,
-    "dont_interlace": DONT_INTERLACE,
-    "file_format": FILE_FORMAT,
-    "stroke_width": STROKE_WIDTH,
-    "stroke_color": STROKE_COLOR,
-    "fill_color": FILL_COLOR,
-    "background_color": BACKGROUND_COLOR,
-    "equidistant": EQUIDISTANT,
-    "filename": FILENAME,
-    "footer": FOOTER,
-    "dont_center": DONT_CENTER,
+    "width": DEFAULT_WIDTH,
+    "height": DEFAULT_HEIGHT,
+    "spacing": DEFAULT_SPACING,
+    "columns": DEFAULT_COLUMNS,
+    "page": DEFAULT_PAGE,
+    "resolution": DEFAULT_RESOLUTION,
+    "shape": DEFAULT_SHAPE,
+    "dont_interlace": DEFAULT_DONT_INTERLACE,
+    "file_format": DEFAULT_FILE_FORMAT,
+    "stroke_width": DEFAULT_STROKE_WIDTH,
+    "stroke_color": DEFAULT_STROKE_COLOR,
+    "fill_color": DEFAULT_FILL_COLOR,
+    "background_color": DEFAULT_BACKGROUND_COLOR,
+    "equidistant": DEFAULT_EQUIDISTANT,
+    "filename": DEFAULT_FILENAME,
+    "footer": DEFAULT_FOOTER,
+    "dont_center": DEFAULT_DONT_CENTER,
 }
+
+#  attribute_dict = {
+#      "width": WIDTH,
+#      "height": HEIGHT,
+#      "spacing": SPACING,
+#      "columns": COLUMNS,
+#      "page": PAGE,
+#      "resolution": RESOLUTION,
+#      "shape": SHAPE,
+#      "dont_interlace": DONT_INTERLACE,
+#      "file_format": FILE_FORMAT,
+#      "stroke_width": STROKE_WIDTH,
+#      "stroke_color": STROKE_COLOR,
+#      "fill_color": FILL_COLOR,
+#      "background_color": BACKGROUND_COLOR,
+#      "equidistant": EQUIDISTANT,
+#      "filename": FILENAME,
+#      "footer": FOOTER,
+#      "dont_center": DONT_CENTER,
+#  }
