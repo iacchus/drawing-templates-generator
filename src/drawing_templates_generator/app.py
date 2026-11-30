@@ -96,8 +96,8 @@ class DrawingTemplatesGenerator:
 
         self.drawing = Drawing()
 
-        self.img = Image(width=width, height=height,
-                         background=background_color)
+        self.image = Image(width=width, height=height,
+                           background=background_color)
 
         self.drawing.fill_color = fill_color
         self.drawing.stroke_color = stroke_color
@@ -119,39 +119,22 @@ class DrawingTemplatesGenerator:
 
         self.squares = [(x+1, y+1) for x in range(columns) for y in range(self.lines)]
 
-        self.generate_attribute_dict()
-        #  attribute_dict = {
-        #      "width": self.width,
-        #      "height": self.height,
-        #      "spacing": self.spacing,
-        #      "columns": self.columns,
-        #      "resolution": self.resolution,
-        #      "shape": self.shape,
-        #      "dont_interlace": self.dont_interlace,
-        #      "file_format": self.file_format,
-        #      "stroke_width": self.stroke_width,
-        #      "stroke_color": self.stroke_color,
-        #      "fill_color": self.fill_color,
-        #      "background_color": self.background_color,
-        #      "equidistant": self.equidistant,
-        #      "filename": self.filename,
-        #      "footer": self.footer,
-        #      "dont_center": self.dont_center,
-        #  }
-        #  self.attribute_dict = attribute_dict
+        #  self.generate_attribute_dict()
 
-    def write_file(self):
-        filename = self.filename
-        file_format = self.file_format
+    def write_file(self, filename=DEFAULT_FILENAME):
+        #  filename = self.filename
+        #  file_format = self.file_format
 
-        if filename == "":
-            raise Exception("No `filename` given")
+        if filename == "" and self.filename == "":
+            filename = self.generate_filename()
 
-        self.img.save(filename=filename)
+        self.image.save(filename=filename)
+
         if os.path.isfile(filename):
-            print("Created", file_format, "file", filename)
+            #  print("Created", file_format, "file", filename)
+            return 0
         else:
-            print("Error creating", filename)
+            raise Exception("Coundn't create file `{filename}`.")
 
     def do_draw(self):
         shape = self.shape
@@ -168,7 +151,7 @@ class DrawingTemplatesGenerator:
         else:
             raise Exception(f"Unknown `shape` '{shape}'")
 
-        self.drawing(self.img)
+        self.drawing(self.image)
 
     def draw_square(self):
         squares = self.squares
@@ -256,11 +239,13 @@ class DrawingTemplatesGenerator:
         self.drawing.rectangle(**square_geometry)
 
     def generate_json(self):# type: ignore
+        self.generate_attribute_dict()
         self.attribute_json = json.dumps(self.attribute_dict)
 
         return self.attribute_json
 
     def generate_text(self):
+        self.generate_attribute_dict()
         self.attribute_text = ATTRIBUTES.format(**self.attribute_dict)
 
         return self.attribute_text
@@ -275,7 +260,7 @@ class DrawingTemplatesGenerator:
         return self.filename
 
     def generate_image_blob(self):
-        self.png = self.img.make_blob(format="png")
+        self.png = self.image.make_blob(format="png")
         return self.png
 
     def generate_attribute_dict(self):
