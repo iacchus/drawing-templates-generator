@@ -1,4 +1,5 @@
 import glob
+import json
 import math
 import os
 import random
@@ -170,7 +171,7 @@ def get_max_lines(page_height, spacing, line_size):
 def draw_and_write(width, height, spacing, columns, resolution, shape,
                    dont_interlace, file_format, stroke_width, stroke_color,
                    fill_color, background_color, equidistant, number_of_dots, filename,
-                   footer, dont_center):
+                   footer, dont_center, json_output):
 
     with Drawing() as draw:
         draw.fill_color = fill_color
@@ -232,13 +233,38 @@ def draw_and_write(width, height, spacing, columns, resolution, shape,
                    height=height,
                    background=background_color,
                    resolution=resolution) as image:
+            
+            attributes = ""
+            
             draw(image)
 
             if filename == "":
                 filename = create_filename(prefix=shape, extension=file_format)
             # else filename = filename
 
-            ATTRIBUTES = f"""
+            if json_output:
+                attribute_dict = {
+                    "width": width,
+                    "height": height,
+                    "spacing": spacing,
+                    "columns": columns,
+                    "resolution": resolution,
+                    "shape": shape,
+                    "dont_interlace": dont_interlace,
+                    "file_format": file_format,
+                    "stroke_width": stroke_width,
+                    "stroke_color": stroke_color,
+                    "fill_color": fill_color,
+                    "background_color": background_color,
+                    "equidistant": equidistant,
+                    "filename": filename,
+                    "footer": footer,
+                    "dont_center": dont_center,
+                }
+                attribute_json = json.dumps(attribute_dict)
+                attributes = attribute_json
+            else:
+                attributes = f"""
 Width: {width}
 Height: {height}
 Spacing: {spacing}
@@ -256,7 +282,7 @@ Filename: {filename}
 Footer: {footer}
 Don't Center (vertically): {dont_center}
 """
-            print(ATTRIBUTES)
+            print(attributes)
 
             image.save(filename=filename)
             if os.path.isfile(filename):
@@ -437,6 +463,14 @@ dont_center_option = click.option("--dont-center", "dont_center_flag",
                                        "(align the content to top, leaving the "
                                        "whitespace below)")
 
+json_option = click.option("--json", "json_flag",
+                             is_flag=True,
+                             flag_value=True,
+                             default=False,
+                             show_default=True,
+                             help="Output parameters as json")
+
+
 epilog = f"""\
 Generates a template given the options.
 
@@ -481,10 +515,11 @@ https://imagemagick.org/script/color.php
 @filename_option
 @footer_option
 @dont_center_option
+@json_option
 def generate_template(width, height, spacing, columns, page, dpi, shape,
                       dont_interlace_flag, file_format, stroke_width, stroke_color,
                       fill_color, background_color, equidistant_flag, number_of_dots, filename,
-                      footer, dont_center_flag):
+                      footer, dont_center_flag, json_flag):
     resolution_factor = dpi / 72
 
     dont_interlace = bool()
@@ -523,12 +558,17 @@ def generate_template(width, height, spacing, columns, page, dpi, shape,
                    number_of_dots=number_of_dots,
                    file_format=file_format,
                    stroke_width=stroke_width,
-                   stroke_color=Color(stroke_color),
-                   fill_color=Color(fill_color),
-                   background_color=Color(background_color),
+                   stroke_color=stroke_color,
+                   fill_color=fill_color,
+                   background_color=background_color,
+                   #  stroke_color=Color(stroke_color),
+                   #  fill_color=Color(fill_color),
+                   #  background_color=Color(background_color),
                    filename=filename,
                    footer=footer,
-                   dont_center=dont_center_flag)
+                   dont_center=dont_center_flag,
+                   json_output=json_flag
+                   )
 
 
 if __name__ == "__main__":
