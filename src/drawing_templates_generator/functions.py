@@ -110,7 +110,8 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
     left = spacing * x + (x-1) * square_size + interlacing_offset
     if equidistant:
         #  top = spacing + (y-1) * line_size + vertical_offset
-        top = spacing + (y-1) * line_size + vertical_offset
+        top = (y-1) * line_size + vertical_offset
+        #  top = spacing + (y-1) * line_size + vertical_offset
         #  top = spacing + (y-1) * line_size + resulting_offset
         #  top = spacing * y + (y-1)*line_size + vertical_offset
     else:
@@ -118,12 +119,16 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
 
     origin_x = left + (square_size/2)
     #  origin_y = top + (square_size/2) + (vertical_offset) - (line_size/2) - (spacing/2)
-    origin_y = top + (square_size/2) + resulting_offset - (line_size/2)
+    #  origin_y = top + (square_size/2) + resulting_offset - (line_size/2)
+    #  origin_y = top + (square_size/2) + vertical_offset# - (line_size)
+    origin_y = top + (square_size/2) + vertical_offset - (line_size/2)
 
     perimeter_x = left + (square_size/2)
     #  perimeter_y = top + (vertical_offset) - ((line_size)/2) - (spacing/2)
-    perimeter_y = top + resulting_offset - (line_size/2)
-
+    #  perimeter_y = top + resulting_offset - (line_size/2)
+    #  perimeter_y = top
+    #  perimeter_y = (y-1) * line_size# + vertical_offset
+    perimeter_y = top + square_size + vertical_offset - (line_size/2)
 
     geometry = dict(
             origin=(origin_x, origin_y),

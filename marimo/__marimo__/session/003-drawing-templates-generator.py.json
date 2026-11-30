@@ -32,7 +32,7 @@
     },
     {
       "id": "bkHC",
-      "code_hash": "dd7283ea3411d8bf0acba18fd70f80d3",
+      "code_hash": "7a20e991020e3eb10bd3af136ecc2795",
       "outputs": [
         {
           "type": "data",
@@ -83,13 +83,13 @@
       "console": []
     },
     {
-      "id": "RGSE",
-      "code_hash": "67c091f38ccd71ab664adf656d6a3cdb",
+      "id": "SFPL",
+      "code_hash": "7c7110076cbea82ef7a2f6f11648e32a",
       "outputs": [],
       "console": []
     },
     {
-      "id": "Kclp",
+      "id": "BYtC",
       "code_hash": "4f14a6ce8b0cd5cc42be8081cb0cbc1b",
       "outputs": [
         {
@@ -102,33 +102,46 @@
       "console": []
     },
     {
-      "id": "qpLQ",
+      "id": "RGSE",
       "code_hash": "b6f0ad703bc2070f24a5980c7fea0305",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<pre class='text-xs'>83.42711389790092</pre>"
+            "text/html": "<pre class='text-xs'>62.570335423425696</pre>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "qhhU",
-      "code_hash": "7aa5d5567214d44f82cf6449fa21c56b",
+      "id": "Kclp",
+      "code_hash": "1f2b7e6c8eece4fe667f8794ce9a1616",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "application/json": "{\"text/plain+tuple:[1, 1]\": {\"left\": \"text/plain+float:11.0\", \"top\": \"text/plain+float:24.85932915314862\", \"right\": \"text/plain+float:96.33333333333333\", \"bottom\": \"text/plain+float:108.28644305104955\"}, \"text/plain+tuple:[1, 2]\": {\"left\": \"text/plain+float:53.666666666666664\", \"top\": \"text/plain+float:108.28644305104955\", \"right\": \"text/plain+float:139.0\", \"bottom\": \"text/plain+float:191.71355694895047\"}, \"text/plain+tuple:[1, 3]\": {\"left\": \"text/plain+float:11.0\", \"top\": \"text/plain+float:191.71355694895047\", \"right\": \"text/plain+float:96.33333333333333\", \"bottom\": \"text/plain+float:275.1406708468514\"}, \"text/plain+tuple:[2, 1]\": {\"left\": \"text/plain+float:107.33333333333333\", \"top\": \"text/plain+float:24.85932915314862\", \"right\": \"text/plain+float:192.66666666666666\", \"bottom\": \"text/plain+float:108.28644305104955\"}, \"text/plain+tuple:[2, 2]\": {\"left\": \"text/plain+float:150.0\", \"top\": \"text/plain+float:108.28644305104955\", \"right\": \"text/plain+float:235.33333333333331\", \"bottom\": \"text/plain+float:191.71355694895047\"}, \"text/plain+tuple:[2, 3]\": {\"left\": \"text/plain+float:107.33333333333333\", \"top\": \"text/plain+float:191.71355694895047\", \"right\": \"text/plain+float:192.66666666666666\", \"bottom\": \"text/plain+float:275.1406708468514\"}, \"text/plain+tuple:[3, 1]\": {\"left\": \"text/plain+float:203.66666666666666\", \"top\": \"text/plain+float:24.85932915314862\", \"right\": \"text/plain+float:289.0\", \"bottom\": \"text/plain+float:108.28644305104955\"}, \"text/plain+tuple:[3, 3]\": {\"left\": \"text/plain+float:203.66666666666666\", \"top\": \"text/plain+float:191.71355694895047\", \"right\": \"text/plain+float:289.0\", \"bottom\": \"text/plain+float:275.1406708468514\"}}"
+            "application/json": "{}"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "grzf",
+      "id": "emfo",
+      "code_hash": "1f0173aa01b574898b2c6c6b99077156",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "{\"text/plain+tuple:[1, 1]\": {\"origin\": [\"text/plain+float:41.625\", \"text/plain+float:49.05849059458437\"], \"perimeter\": [\"text/plain+float:41.625\", \"text/plain+float:79.68349059458437\"]}, \"text/plain+tuple:[1, 2]\": {\"origin\": [\"text/plain+float:41.625\", \"text/plain+float:111.62882601801006\"], \"perimeter\": [\"text/plain+float:41.625\", \"text/plain+float:142.25382601801005\"]}, \"text/plain+tuple:[1, 3]\": {\"origin\": [\"text/plain+float:41.625\", \"text/plain+float:174.19916144143576\"], \"perimeter\": [\"text/plain+float:41.625\", \"text/plain+float:204.82416144143576\"]}, \"text/plain+tuple:[1, 4]\": {\"origin\": [\"text/plain+float:41.625\", \"text/plain+float:236.76949686486148\"], \"perimeter\": [\"text/plain+float:41.625\", \"text/plain+float:267.3944968648615\"]}, \"text/plain+tuple:[2, 1]\": {\"origin\": [\"text/plain+float:113.875\", \"text/plain+float:49.05849059458437\"], \"perimeter\": [\"text/plain+float:113.875\", \"text/plain+float:79.68349059458437\"]}, \"text/plain+tuple:[2, 2]\": {\"origin\": [\"text/plain+float:113.875\", \"text/plain+float:111.62882601801006\"], \"perimeter\": [\"text/plain+float:113.875\", \"text/plain+float:142.25382601801005\"]}, \"text/plain+tuple:[2, 3]\": {\"origin\": [\"text/plain+float:113.875\", \"text/plain+float:174.19916144143576\"], \"perimeter\": [\"text/plain+float:113.875\", \"text/plain+float:204.82416144143576\"]}, \"text/plain+tuple:[2, 4]\": {\"origin\": [\"text/plain+float:113.875\", \"text/plain+float:236.76949686486148\"], \"perimeter\": [\"text/plain+float:113.875\", \"text/plain+float:267.3944968648615\"]}, \"text/plain+tuple:[3, 1]\": {\"origin\": [\"text/plain+float:186.125\", \"text/plain+float:49.05849059458437\"], \"perimeter\": [\"text/plain+float:186.125\", \"text/plain+float:79.68349059458437\"]}, \"text/plain+tuple:[3, 2]\": {\"origin\": [\"text/plain+float:186.125\", \"text/plain+float:111.62882601801006\"], \"perimeter\": [\"text/plain+float:186.125\", \"text/plain+float:142.25382601801005\"]}, \"text/plain+tuple:[3, 3]\": {\"origin\": [\"text/plain+float:186.125\", \"text/plain+float:174.19916144143576\"], \"perimeter\": [\"text/plain+float:186.125\", \"text/plain+float:204.82416144143576\"]}, \"text/plain+tuple:[3, 4]\": {\"origin\": [\"text/plain+float:186.125\", \"text/plain+float:236.76949686486148\"], \"perimeter\": [\"text/plain+float:186.125\", \"text/plain+float:267.3944968648615\"]}, \"text/plain+tuple:[4, 1]\": {\"origin\": [\"text/plain+float:258.375\", \"text/plain+float:49.05849059458437\"], \"perimeter\": [\"text/plain+float:258.375\", \"text/plain+float:79.68349059458437\"]}, \"text/plain+tuple:[4, 2]\": {\"origin\": [\"text/plain+float:258.375\", \"text/plain+float:111.62882601801006\"], \"perimeter\": [\"text/plain+float:258.375\", \"text/plain+float:142.25382601801005\"]}, \"text/plain+tuple:[4, 3]\": {\"origin\": [\"text/plain+float:258.375\", \"text/plain+float:174.19916144143576\"], \"perimeter\": [\"text/plain+float:258.375\", \"text/plain+float:204.82416144143576\"]}, \"text/plain+tuple:[4, 4]\": {\"origin\": [\"text/plain+float:258.375\", \"text/plain+float:236.76949686486148\"], \"perimeter\": [\"text/plain+float:258.375\", \"text/plain+float:267.3944968648615\"]}}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
       "code_hash": null,
       "outputs": [],
       "console": []

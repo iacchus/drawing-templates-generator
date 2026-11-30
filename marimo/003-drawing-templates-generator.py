@@ -8,6 +8,8 @@ app = marimo.App(width="medium")
 def _():
     import marimo as mo
 
+    return (mo,)
+
 
 @app.cell
 def _():
@@ -25,13 +27,13 @@ def _():
 def _():
     attrs = {
         #"spacing": 3,
-        "columns": 3,
+        "columns": 4,
         "background_color": "black",
         "stroke_width": 1,
         "stroke_color": "white",
         "fill_color": "none",
         "dont_interlace": True,
-        "dont_interlace": False,
+        #dont_interlace": False,
         "dont_center": False,
         #"dont_center": True,
         "equidistant": True,
@@ -57,8 +59,8 @@ def _(dtg):
 
 
 @app.cell
-def _(ddmo, dtg):
-    ddmo.image(src=dtg.png)
+def _(dtg, mo):
+    mo.image(src=dtg.png)
 
 
 @app.cell
@@ -75,7 +77,10 @@ def _(dtg):
 def _(dtg):
     dtg.squares_coordinates
 
-    return
+
+@app.cell
+def _(dtg):
+    dtg.circles_coordinates
 
 
 @app.cell

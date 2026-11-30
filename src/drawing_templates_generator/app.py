@@ -194,7 +194,7 @@ class DrawingTemplatesGenerator:
 
 
     def draw_circle(self):
-        DEBUG = True
+        #  DEBUG = True
 
         squares = self.squares
         spacing = self.spacing
@@ -220,6 +220,22 @@ class DrawingTemplatesGenerator:
                 continue
 
 
+            sq2 = get_square_geometry(**square_data,
+                                                  dont_interlace=dont_interlace,
+                                                  line_size=line_size,
+                                                  equidistant=equidistant,
+                                                  vertical_offset=vertical_offset)
+            circ2 = {
+                    "origin": (
+                        (sq2['left']+sq2['right']) / 2,
+                        (sq2['top']+sq2['bottom']) / 2,
+                    ),
+                    "perimeter": (
+                        (sq2['left']+sq2['right']) / 2,
+                        sq2['top'],
+                    ),
+            }
+
             circle_geometry = get_circle_geometry(**square_data,
                                            dont_interlace=dont_interlace,
                                                   line_size=line_size,
@@ -242,6 +258,7 @@ class DrawingTemplatesGenerator:
                                 equidistant, vertical_offset)
 
             self.drawing.circle(**circle_geometry) # origin, perimeter
+            #  self.drawing.circle(**circ2) # origin, perimeter
 
     def draw_dots(self):
 
