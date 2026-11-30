@@ -5,25 +5,25 @@ from wand.image import PAPERSIZE_MAP
 from .defaults import attribute_dict
 
 from .defaults import (
-    WIDTH,
-    HEIGHT,
-    SPACING,
-    COLUMNS,
-    PAGE,
-    RESOLUTION,
-    SHAPE,
-    DONT_INTERLACE,
-    NUMBER_OF_DOTS,
-    FILE_FORMAT,
-    STROKE_WIDTH,
-    STROKE_COLOR,
-    FILL_COLOR,
-    BACKGROUND_COLOR,
-    EQUIDISTANT,
-    FILENAME,
-    FOOTER,
-    DONT_CENTER,
-    JSON,
+    DEFAULT_WIDTH,
+    DEFAULT_HEIGHT,
+    DEFAULT_SPACING,
+    DEFAULT_COLUMNS,
+    DEFAULT_PAGE,
+    DEFAULT_RESOLUTION,
+    DEFAULT_SHAPE,
+    DEFAULT_DONT_INTERLACE,
+    DEFAULT_NUMBER_OF_DOTS,
+    DEFAULT_FILE_FORMAT,
+    DEFAULT_STROKE_WIDTH,
+    DEFAULT_STROKE_COLOR,
+    DEFAULT_FILL_COLOR,
+    DEFAULT_BACKGROUND_COLOR,
+    DEFAULT_EQUIDISTANT,
+    DEFAULT_FILENAME,
+    DEFAULT_FOOTER,
+    DEFAULT_DONT_CENTER,
+    DEFAULT_JSON,
 )
 
 
@@ -49,21 +49,21 @@ from .defaults import (
 
 width_option = click.option("--width",
                             type=int,
-                            default=WIDTH,
+                            default=DEFAULT_WIDTH,
                             metavar="<width>",
                             show_default=True,
                             help="Width for the generated png image")
 
 height_option = click.option("--height",
                              type=int,
-                             default=HEIGHT,
+                             default=DEFAULT_HEIGHT,
                              metavar="<height>",
                              show_default=True,
                              help="Height for the generated png image")
 
 spacing_option = click.option("--spacing",
                               type=int,
-                              default=SPACING,
+                              default=DEFAULT_SPACING,
                               metavar="<spacing>",
                               show_default=True,
                               help="Margin/padding between the shapes, "
@@ -71,14 +71,14 @@ spacing_option = click.option("--spacing",
 
 columns_option = click.option("--columns",
                               type=int,
-                              default=COLUMNS,
+                              default=DEFAULT_COLUMNS,
                               metavar="<num_of_cols>",
                               show_default=True,
                               help="How many shapes to draw in a line")
 
 page_option = click.option("--page",
                            type=str,
-                           default=PAGE,
+                           default=DEFAULT_PAGE,
                            metavar="<page_type>",
                            show_default=True,
                            help="Page format for pdf "
@@ -86,7 +86,7 @@ page_option = click.option("--page",
 
 dpi_option = click.option("--dpi",
                           type=int,
-                          default=RESOLUTION,
+                          default=DEFAULT_RESOLUTION,
                           metavar="<resolution>",
                           show_default=True,
                           help="Resolution for the pdf "
@@ -96,14 +96,14 @@ square_option = click.option("--square",
                              "shape",
                              is_flag=True,
                              flag_value="square",
-                             default=SHAPE,
+                             default=DEFAULT_SHAPE,
                              show_default=True,
                              help="[shape] Use squares as shape")
 
 dont_interlace_option = click.option("--dont-interlace", "dont_interlace_flag",
                              is_flag=True,
                              flag_value=True,
-                             default=DONT_INTERLACE,
+                             default=DEFAULT_DONT_INTERLACE,
                              show_default=True,
                              help="[--circle only] Don't interlace when using "
                                   "circles as shape; align all lines instead")
@@ -112,7 +112,7 @@ equidistant_option = click.option("--equidistant", "equidistant_flag",
                              is_flag=True,
                              flag_value=True,
                              #  flag_value=True,
-                             default=EQUIDISTANT,
+                             default=DEFAULT_EQUIDISTANT,
                              show_default=True,
                              help="[--circle only] Make circles' origins "
                                   "equidistant with the line below.")
@@ -142,7 +142,7 @@ dots_option = click.option("--dots",
 
 number_of_dots_option = click.option("--number-of-dots",
                               type=int,
-                              default=NUMBER_OF_DOTS,
+                              default=DEFAULT_NUMBER_OF_DOTS,
                               metavar="<number_of_dots>",
                               show_default=True,
                               help="[--dots only] How many random dots to draw")
@@ -151,7 +151,7 @@ png_option = click.option("--png",
                           "file_format",
                           is_flag=True,
                           flag_value="png",
-                          default=FILE_FORMAT,
+                          default=DEFAULT_FILE_FORMAT,
                           show_default=True,
                           help="[format] Generates a png image "
                                "(for digital art)")
@@ -166,7 +166,7 @@ pdf_option = click.option("--pdf",
 
 fill_color_option = click.option("--fill-color",
                                  type=str,
-                                 default=FILL_COLOR,
+                                 default=DEFAULT_FILL_COLOR,
                                  metavar="<color>",
                                  show_default=True,
                                  help="Color to fill the shapes (see below)"
@@ -174,7 +174,7 @@ fill_color_option = click.option("--fill-color",
 
 stroke_color_option = click.option("--stroke-color",
                                    type=str,
-                                   default=STROKE_COLOR,
+                                   default=DEFAULT_STROKE_COLOR,
                                    metavar="<color>",
                                    show_default=True,
                                    help="Color of the shapes' outline "
@@ -182,7 +182,7 @@ stroke_color_option = click.option("--stroke-color",
 
 background_color_option = click.option("--background-color",
                                        type=str,
-                                       default=BACKGROUND_COLOR,
+                                       default=DEFAULT_BACKGROUND_COLOR,
                                        metavar="<color>",
                                        show_default=True,
                                        help="Background color of the page "
@@ -190,14 +190,14 @@ background_color_option = click.option("--background-color",
 
 stroke_width_option = click.option("--stroke-width",
                                    type=int,
-                                   default=STROKE_WIDTH,
+                                   default=DEFAULT_STROKE_WIDTH,
                                    metavar="<width>",
                                    show_default=True,
                                    help="Width of the shapes' outline")
 
 filename_option = click.option("--filename",
                               type=str,
-                              default=FILENAME,
+                              default=DEFAULT_FILENAME,
                               metavar="<filename>",
                               show_default=False,
                               help="Choose a filename different from the "
@@ -207,13 +207,13 @@ footer_option = click.option("--footer",
                              is_flag=True,
                              flag_value=True,
                              show_default=True,
-                             default=FOOTER,
+                             default=DEFAULT_FOOTER,
                              help="Show footer")
 
 dont_center_option = click.option("--dont-center", "dont_center_flag",
                                   is_flag=True,
                                   flag_value=True,
-                                  default=DONT_CENTER,
+                                  default=DEFAULT_DONT_CENTER,
                                   show_default=True,
                                   help="Don't center the content vertically "
                                        "(align the content to top, leaving the "
@@ -222,7 +222,7 @@ dont_center_option = click.option("--dont-center", "dont_center_flag",
 json_option = click.option("--json", "json_flag",
                              is_flag=True,
                              flag_value=True,
-                             default=JSON,
+                             default=DEFAULT_JSON,
                              show_default=True,
                              help="Output parameters as json")
 
