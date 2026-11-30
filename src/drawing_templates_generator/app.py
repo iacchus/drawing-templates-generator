@@ -8,53 +8,56 @@ from wand.image import Image
 from wand.drawing import Drawing
 from wand.color import Color
 
-from ._version import __version__
+from .misc import (
+        ATTRIBUTES,
+        create_filename,
+        )
 
 
 DEBUG = True if os.environ.get("DEBUG") else False
 
-ATTRIBUTES = """
-Width: {width}
-Height: {height}
-Spacing: {spacing}
-Columns: {columns}
-Resolution: {resolution}
-Shape: {shape}
-Don't Interlace: {dont_interlace}
-File Format: {file_format}
-Stroke Width: {stroke_width}
-Stroke Color: {stroke_color}
-Fill Color: {fill_color}
-Background Color: {background_color}
-Equidistant: {equidistant}
-Filename: {filename}
-Footer: {footer}
-Don't Center (vertically): {dont_center}
-"""
+#  ATTRIBUTES = """
+#  Width: {width}
+#  Height: {height}
+#  Spacing: {spacing}
+#  Columns: {columns}
+#  Resolution: {resolution}
+#  Shape: {shape}
+#  Don't Interlace: {dont_interlace}
+#  File Format: {file_format}
+#  Stroke Width: {stroke_width}
+#  Stroke Color: {stroke_color}
+#  Fill Color: {fill_color}
+#  Background Color: {background_color}
+#  Equidistant: {equidistant}
+#  Filename: {filename}
+#  Footer: {footer}
+#  Don't Center (vertically): {dont_center}
+#  """
 
 
-def get_filename_number(filename):
-    filename_without_extension = filename.split(".")[0]
-    number = filename_without_extension.split("-")[1]
+#  def get_filename_number(filename):
+#      filename_without_extension = filename.split(".")[0]
+#      number = filename_without_extension.split("-")[1]
+#
+#      return number if number.isdecimal() else -1
 
-    return number if number.isdecimal() else -1
 
-
-def create_filename(prefix, extension):
-
-    if DEBUG:
-        filename = f"{prefix}-debug.{extension}"
-        return filename
-
-    filename_wildcard = f"{prefix}-*.{extension}"
-    files = glob.glob(filename_wildcard)
-    numbers = [int(get_filename_number(filename)) for filename in files]
-    next_number = 0
-    if numbers:
-        next_number = max(numbers) + 1
-    next_number_str = str(next_number).zfill(3)
-    filename = f"{prefix}-{next_number_str}.{extension}"
-    return filename
+#  def create_filename(prefix, extension):
+#
+#      if DEBUG:
+#          filename = f"{prefix}-debug.{extension}"
+#          return filename
+#
+#      filename_wildcard = f"{prefix}-*.{extension}"
+#      files = glob.glob(filename_wildcard)
+#      numbers = [int(get_filename_number(filename)) for filename in files]
+#      next_number = 0
+#      if numbers:
+#          next_number = max(numbers) + 1
+#      next_number_str = str(next_number).zfill(3)
+#      filename = f"{prefix}-{next_number_str}.{extension}"
+#      return filename
 
 
 def get_line_size(square_size, spacing, equidistant):
