@@ -120,6 +120,7 @@ def generate_template(width, height, spacing, columns, page, dpi, shape,
                    )
 
     dtg.do_draw()
+    dtg.generate_filename()
     dtg.write_file()
     dtg.generate_text()
 

@@ -119,25 +119,26 @@ class DrawingTemplatesGenerator:
 
         self.squares = [(x+1, y+1) for x in range(columns) for y in range(self.lines)]
 
-        attribute_dict = {
-            "width": self.width,
-            "height": self.height,
-            "spacing": self.spacing,
-            "columns": self.columns,
-            "resolution": self.resolution,
-            "shape": self.shape,
-            "dont_interlace": self.dont_interlace,
-            "file_format": self.file_format,
-            "stroke_width": self.stroke_width,
-            "stroke_color": self.stroke_color,
-            "fill_color": self.fill_color,
-            "background_color": self.background_color,
-            "equidistant": self.equidistant,
-            "filename": self.filename,
-            "footer": self.footer,
-            "dont_center": self.dont_center,
-        }
-        self.attribute_dict = attribute_dict
+        self.generate_attribute_dict()
+        #  attribute_dict = {
+        #      "width": self.width,
+        #      "height": self.height,
+        #      "spacing": self.spacing,
+        #      "columns": self.columns,
+        #      "resolution": self.resolution,
+        #      "shape": self.shape,
+        #      "dont_interlace": self.dont_interlace,
+        #      "file_format": self.file_format,
+        #      "stroke_width": self.stroke_width,
+        #      "stroke_color": self.stroke_color,
+        #      "fill_color": self.fill_color,
+        #      "background_color": self.background_color,
+        #      "equidistant": self.equidistant,
+        #      "filename": self.filename,
+        #      "footer": self.footer,
+        #      "dont_center": self.dont_center,
+        #  }
+        #  self.attribute_dict = attribute_dict
 
     def write_file(self):
         filename = self.filename
@@ -274,6 +275,28 @@ class DrawingTemplatesGenerator:
         return self.filename
 
     def generate_image_blob(self):
-        #  self.img.make_blob(format=self.file_format)
         self.png = self.img.make_blob(format="png")
+        return self.png
+
+    def generate_attribute_dict(self):
+        attribute_dict = {
+            "width": self.width,
+            "height": self.height,
+            "spacing": self.spacing,
+            "columns": self.columns,
+            "resolution": self.resolution,
+            "shape": self.shape,
+            "dont_interlace": self.dont_interlace,
+            "file_format": self.file_format,
+            "stroke_width": self.stroke_width,
+            "stroke_color": self.stroke_color,
+            "fill_color": self.fill_color,
+            "background_color": self.background_color,
+            "equidistant": self.equidistant,
+            "filename": self.filename,
+            "footer": self.footer,
+            "dont_center": self.dont_center,
+        }
+        self.attribute_dict = attribute_dict
+        return self.attribute_dict
 
