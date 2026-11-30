@@ -297,7 +297,7 @@ Don't Center (vertically): {dont_center}
                 print("Error creating", filename)
 
 
-class DrawingTemplateGenerator:
+class DrawingTemplatesGenerator:
 
     def __init__(self, width, height, spacing, columns, resolution, shape,
                  dont_interlace, file_format, stroke_width, stroke_color,
@@ -306,6 +306,19 @@ class DrawingTemplateGenerator:
 
         self.width = width
         self.height = height
+        self.spacing = spacing
+        self.columns = columns
+        self.resolution = resolution
+        self.shape = shape
+
+        self.dont_interlace = dont_interlace
+        self.file_format = file_format
+        self.equidistant = equidistant
+        self.num_of_dots = number_of_dots
+        self.filename = filename
+        self.footer = footer
+        self.dont_center = dont_center
+        self.json_output = json_output
 
         self.draw = Drawing()
         self.img = Image(width=width, height=height,
@@ -314,6 +327,35 @@ class DrawingTemplateGenerator:
         self.draw.fill_color = fill_color
         self.draw.stroke_color = stroke_color
         self.draw.stroke_width = stroke_width
+
+        self.square_size = get_square_size(page_size=width, spacing=spacing,
+                                           columns=columns)
+
+        self.line_size = get_line_size(square_size, spacing, equidistant)
+
+        self.lines = get_max_lines(page_height=height, spacing=spacing,
+                                   line_size=line_size)
+
+        #  vertical_offset = (height % square_size) / 2
+        if dont_center:
+            self.vertical_offset = 0
+        else:
+            self.vertical_offset = (height % line_size) / 2
+
+        self.squares = [(x+1, y+1) for x in range(columns) for y in range(lines)]
+
+    def draw(self):
+        shape = self.shape
+
+        if shape == "square":
+            self.draw_square()
+        elif shape == "circle":
+            self.draw_circle()
+        elif shape == "dots":
+            self.draw_dots()
+        else:
+            except(f"Unknown `shape` '{shape}'")
+
 
 width_option = click.option("--width",
                             type=int,
