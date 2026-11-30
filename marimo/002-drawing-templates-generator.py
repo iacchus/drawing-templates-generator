@@ -31,6 +31,7 @@ def _():
         "stroke_width": 1,
         "stroke_color": "white",
         "fill_color": "none",
+        "dont_interlace": True,
         "dont_interlace": False,
         "dont_center": False,
         #"dont_center": True,

@@ -14,14 +14,7 @@
     {
       "id": "MJUe",
       "code_hash": "6478411e436262a9e5e1767532f45603",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
@@ -32,7 +25,7 @@
     },
     {
       "id": "bkHC",
-      "code_hash": "ada4adbbc837c8db682c151244d9a73e",
+      "code_hash": "4d269a8faa362e7f972f1ad383fc237d",
       "outputs": [
         {
           "type": "data",

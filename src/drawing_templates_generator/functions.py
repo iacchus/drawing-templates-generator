@@ -3,6 +3,7 @@ import math
 #  import os
 import random
 
+from .misc import is_pair
 #  DEBUG = True if os.environ.get("DEBUG") else False
 
 
@@ -45,8 +46,11 @@ def get_square_geometry(x, y, spacing, square_size, dont_interlace,
     line_size = get_line_size(square_size=square_size, spacing=spacing,
                               equidistant=equidistant)
 
-    interlacing_offset = (square_size/2) if (y % 2 == 0) \
-                                            and not dont_interlace else 0
+    if is_pair(y) and not dont_interlace:
+        interlacing_offset = square_size / 2
+    else:
+        interlacing_offset = 0  # dont_interlace
+
     left = spacing * x + (x-1)*square_size + interlacing_offset
     right = spacing * x + interlacing_offset + (x)*square_size  # FIXME: ioffset order
 
@@ -79,7 +83,7 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
 
     #  interlacing_offset = (square_size/2) if (y % 2 == 0) \
     #                                          and not dont_interlace else 0
-    if (y % 2 == 0) and not dont_interlace:
+    if is_pair(y) and not dont_interlace:
         interlacing_offset = square_size / 2
     else:
         interlacing_offset = 0  # dont_interlace

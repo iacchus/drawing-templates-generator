@@ -41,3 +41,6 @@ def create_filename(prefix, extension):
 
     return filename
 
+def is_pair(var):
+    return bool(var%2==0)
+
