@@ -40,10 +40,6 @@ def get_filename_number(filename):
 
 def create_filename(prefix, extension):
 
-    if DEBUG:
-        filename = f"{prefix}-debug.{extension}"
-        return filename
-
     filename_wildcard = f"{prefix}-*.{extension}"
     files = glob.glob(filename_wildcard)
     numbers = [int(get_filename_number(filename)) for filename in files]
