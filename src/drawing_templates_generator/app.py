@@ -112,14 +112,15 @@ class DrawingTemplatesGenerator:
         line_size = self.line_size
         lines = self.lines
 
-        #  vertical_offset = (height % square_size) / 2
         if dont_center:
             self.vertical_offset = 0
         else:
-            #  self.vertical_offset = (height % self.line_size) / 2
             self.vertical_offset = (height - (lines * line_size)) /2
 
         self.squares = [(x+1, y+1) for x in range(columns) for y in range(self.lines)]
+        self.squares_coordinates = dict()
+
+        self.circles_coordinates = dict()
 
 
     def write_file(self, filename=DEFAULT_FILENAME):
@@ -177,10 +178,14 @@ class DrawingTemplatesGenerator:
             if is_pair(square_y) and (square_x == columns) and interlace:
                 continue
 
+
             square_geometry = get_square_geometry(**square_data,
                                                   dont_interlace=dont_interlace,
                                                   equidistant=equidistant,
                                                   vertical_offset=vertical_offset)
+
+            self.squares_coordinates.update({(square_x, square_y):
+                                             square_geometry})
 
             self.drawing.rectangle(**square_geometry)
 
@@ -208,9 +213,6 @@ class DrawingTemplatesGenerator:
 
             if is_pair(square_y) and (square_x == columns) and interlace:
                 continue
-            #  if ((square_y % 2) == 0) and ((square_x) == columns) \
-            #          and not dont_interlace:
-            #      continue
 
 
             circle_geometry = get_circle_geometry(**square_data,
@@ -218,7 +220,17 @@ class DrawingTemplatesGenerator:
                                                   equidistant=equidistant,
                                                   vertical_offset=vertical_offset)
 
+            self.circles_coordinates.update({(square_x, square_y):
+                                              circle_geometry})
             if DEBUG:
+                square_geometry = get_square_geometry(**square_data,
+                                                      dont_interlace=dont_interlace,
+                                                      equidistant=equidistant,
+                                                      vertical_offset=vertical_offset)
+
+                self.squares_coordinates.update({(square_x, square_y):
+                                                 square_geometry})
+
                 self.draw_debug(square_data, dont_interlace, equidistant,
                                 vertical_offset)
 
