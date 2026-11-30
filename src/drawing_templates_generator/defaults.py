@@ -1,0 +1,20 @@
+
+attribute_dict = {
+    "width": 1200,
+    "height": 2000,
+    "spacing": 11,
+    "columns": 6,
+    "page": "a4",
+    "resolution": 288,
+    "shape": "square",
+    "dont_interlace": False,
+    "file_format": "png",
+    "stroke_width": 2,
+    "stroke_color": "black",
+    "fill_color": "white",
+    "background_color": "white",
+    "equidistant": True,
+    "filename": "",
+    "footer": "",
+    "dont_center": False,
+}
