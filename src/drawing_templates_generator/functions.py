@@ -62,10 +62,16 @@ def get_square_geometry(x, y, spacing, square_size, dont_interlace,
 
     geometry = dict(
             left=left,
-            top=top + vertical_offset,
+            top=top,
             right=right,
-            bottom=bottom + vertical_offset
+            bottom=bottom
             )
+    #  geometry = dict(
+    #          left=left,
+    #          top=top + vertical_offset,
+    #          right=right,
+    #          bottom=bottom + vertical_offset
+    #          )
 
     return geometry
 
