@@ -15,6 +15,26 @@ from ._version import __version__
 
 DEBUG = True if os.environ.get("DEBUG") else False
 
+ATTRIBUTES = """
+Width: {width}
+Height: {height}
+Spacing: {spacing}
+Columns: {columns}
+Resolution: {resolution}
+Shape: {shape}
+Don't Interlace: {dont_interlace}
+File Format: {file_format}
+Stroke Width: {stroke_width}
+Stroke Color: {stroke_color}
+Fill Color: {fill_color}
+Background Color: {background_color}
+Equidistant: {equidistant}
+Filename: {filename}
+Footer: {footer}
+Don't Center (vertically): {dont_center}
+"""
+
+
 def get_filename_number(filename):
     filename_without_extension = filename.split(".")[0]
     number = filename_without_extension.split("-")[1]
@@ -155,50 +175,33 @@ def get_max_lines(page_height, spacing, line_size):
 
     return max_lines
 
-#  ATTRIBUTES = f"""
-#  Width: {width}
-#  Height: {height}
-#  Spacing: {spacing}
-#  Columns: {columns}
-#  Resolution: {resolution}
-#  Shape: {shape}
-#  Don't Interlace: {dont_interlace}
-#  File Format: {file_format}
-#  Stroke Width: {stroke_width}
-#  Stroke Color: {stroke_color}
-#  Fill Color: {fill_color}
-#  Background Color: {background_color}
-#  Equidistant: {equidistant}
-#  Filename: {filename}
-#  Footer: {footer}
-#  """
 
 
-def draw_and_write(width, height, spacing, columns, resolution, shape,
-                   dont_interlace, file_format, stroke_width, stroke_color,
-                   fill_color, background_color, equidistant, number_of_dots, filename,
-                   footer, dont_center, json_output):
+#  def draw_and_write(width, height, spacing, columns, resolution, shape,
+#                     dont_interlace, file_format, stroke_width, stroke_color,
+#                     fill_color, background_color, equidistant, number_of_dots, filename,
+#                     footer, dont_center, json_output):
 
-    with Drawing() as draw:
-        draw.fill_color = fill_color
-        draw.stroke_color = stroke_color
-        draw.stroke_width = stroke_width
+    #  with Drawing() as draw:
+    #      draw.fill_color = fill_color
+    #      draw.stroke_color = stroke_color
+    #      draw.stroke_width = stroke_width
 
-        square_size = get_square_size(page_size=width, spacing=spacing,
-                                      columns=columns)
+        #  square_size = get_square_size(page_size=width, spacing=spacing,
+        #                                columns=columns)
 
-        line_size = get_line_size(square_size, spacing, equidistant)
+        #  line_size = get_line_size(square_size, spacing, equidistant)
 
-        lines = get_max_lines(page_height=height, spacing=spacing,
-                              line_size=line_size)
+        #  lines = get_max_lines(page_height=height, spacing=spacing,
+        #                        line_size=line_size)
 
         #  vertical_offset = (height % square_size) / 2
-        if dont_center:
-            vertical_offset = 0
-        else:
-            vertical_offset = (height % line_size) / 2
+        #  if dont_center:
+        #      vertical_offset = 0
+        #  else:
+        #      vertical_offset = (height % line_size) / 2
 
-        squares = [(x+1, y+1) for x in range(columns) for y in range(lines)]
+        #  squares = [(x+1, y+1) for x in range(columns) for y in range(lines)]
 
         #  for square_x, square_y in squares:
         #      square_data = dict(x=square_x,
@@ -352,6 +355,20 @@ class DrawingTemplatesGenerator:
 
         self.squares = [(x+1, y+1) for x in range(columns) for y in range(self.lines)]
 
+    def write_file(self):
+        filename = self.filename
+        shape = self.shape
+        file_format = self.file_format
+
+        if filename == "":
+            filename = create_filename(prefix=shape, extension=file_format)
+
+        self.img.save(filename=filename)
+        if os.path.isfile(filename):
+            print("Created", file_format, "file", filename)
+        else:
+            print("Error creating", filename)
+
     def do_draw(self):
         shape = self.shape
 
@@ -363,6 +380,8 @@ class DrawingTemplatesGenerator:
             self.draw_dots()
         else:
             raise Exception(f"Unknown `shape` '{shape}'")
+
+        self.drawing(self.img)
 
     def draw_square(self):
         squares = self.squares
