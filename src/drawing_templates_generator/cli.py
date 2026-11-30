@@ -402,6 +402,29 @@ class DrawingTemplatesGenerator:
             for _ in range(number_of_dots):
                 random_dot(draw, width, height, stroke_width)
 
+    def generate_json(self):# type: ignore
+        attribute_dict = {
+            "width": self.width,
+            "height": self.height,
+            "spacing": self.spacing,
+            "columns": self.columns,
+            "resolution": self.resolution,
+            "shape": self.shape,
+            "dont_interlace": self.dont_interlace,
+            "file_format": self.file_format,
+            "stroke_width": self.stroke_width,
+            "stroke_color": self.stroke_color,
+            "fill_color": self.fill_color,
+            "background_color": self.background_color,
+            "equidistant": self.equidistant,
+            "filename": self.filename,
+            "footer": self.footer,
+            "dont_center": self.dont_center,
+        }
+
+        self.attribute_json = json.dumps(attribute_dict)
+
+        return self.attribute_json
 
 width_option = click.option("--width",
                             type=int,
