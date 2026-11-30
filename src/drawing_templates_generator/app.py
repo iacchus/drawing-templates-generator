@@ -56,6 +56,7 @@ class DrawingTemplatesGenerator:
 
     def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
                  spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
+                 page=DEFAULT_PAGE,
                  resolution=DEFAULT_RESOLUTION, shape=DEFAULT_SHAPE,
                  dont_interlace=DEFAULT_DONT_INTERLACE,
                  file_format=DEFAULT_FILE_FORMAT,
@@ -74,6 +75,7 @@ class DrawingTemplatesGenerator:
         self.height = height
         self.spacing = spacing
         self.columns = columns
+        self.page = page
         self.resolution = resolution
         self.shape = shape
 
@@ -139,11 +141,10 @@ class DrawingTemplatesGenerator:
 
     def write_file(self):
         filename = self.filename
-        shape = self.shape
         file_format = self.file_format
 
         if filename == "":
-            filename = create_filename(prefix=shape, extension=file_format)
+            raise Exception("No `filename` given")
 
         self.img.save(filename=filename)
         if os.path.isfile(filename):
@@ -262,4 +263,17 @@ class DrawingTemplatesGenerator:
         self.attribute_text = ATTRIBUTES.format(**self.attribute_dict)
 
         return self.attribute_text
+
+    def generate_filename(self):
+        shape = self.shape
+        file_format = self.file_format
+
+        filename = create_filename(prefix=shape, extension=file_format)
+
+        self.filename = filename
+        return self.filename
+
+    def generate_image_blob(self):
+        #  self.img.make_blob(format=self.file_format)
+        self.png = self.img.make_blob(format="png")
 
