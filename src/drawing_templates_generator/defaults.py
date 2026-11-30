@@ -1,6 +1,3 @@
-#  from . import MODE
-#  MODE = "circle"
-
 MODE_DEFAULT = {
 
     "square": {
@@ -18,8 +15,7 @@ MODE_DEFAULT = {
         "stroke_width": 2
         }
     }
-def get_mode_default(mode, option):
-    return MODE_DEFAULT[mode][option]
+
 
 DEFAULT_WIDTH = 1200
 DEFAULT_HEIGHT = 2000
