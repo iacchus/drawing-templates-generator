@@ -4,25 +4,48 @@ from wand.image import PAPERSIZE_MAP
 
 from .defaults import attribute_dict
 
+from .defaults import (
+    WIDTH,
+    HEIGHT,
+    SPACING,
+    COLUMNS,
+    PAGE,
+    RESOLUTION,
+    SHAPE,
+    DONT_INTERLACE,
+    NUMBER_OF_DOTS,
+    FILE_FORMAT,
+    STROKE_WIDTH,
+    STROKE_COLOR,
+    FILL_COLOR,
+    BACKGROUND_COLOR,
+    EQUIDISTANT,
+    FILENAME,
+    FOOTER,
+    DONT_CENTER,
+    JSON,
+)
 
 
-WIDTH = 1200
-HEIGHT = 2000
-SPACING = 11
-COLUMNS = 6
-PAGE = "a4"
-RESOLUTION = 288
-SHAPE = "square"
-DONT_INTERLACE = False
-FILE_FORMAT = "png"
-STROKE_WIDTH = 2
-STROKE_COLOR = "black"
-FILL_COLOR = "white"
-BACKGROUND_COLOR = "white"
-EQUIDISTANT = True
-FILENAME = ""
-FOOTER = ""
-DONT_CENTER = False
+#  WIDTH = 1200
+#  HEIGHT = 2000
+#  SPACING = 11
+#  COLUMNS = 6
+#  PAGE = "a4"
+#  RESOLUTION = 288
+#  SHAPE = "square"
+#  DONT_INTERLACE = False
+#  NUMBER_OF_DOTS = 6
+#  FILE_FORMAT = "png"
+#  STROKE_WIDTH = 2
+#  STROKE_COLOR = "black"
+#  FILL_COLOR = "white"
+#  BACKGROUND_COLOR = "white"
+#  EQUIDISTANT = True
+#  FILENAME = ""
+#  FOOTER = ""
+#  DONT_CENTER = False
+#  JSON = False
 
 width_option = click.option("--width",
                             type=int,
@@ -119,7 +142,7 @@ dots_option = click.option("--dots",
 
 number_of_dots_option = click.option("--number-of-dots",
                               type=int,
-                              default=6,
+                              default=NUMBER_OF_DOTS,
                               metavar="<number_of_dots>",
                               show_default=True,
                               help="[--dots only] How many random dots to draw")
@@ -128,7 +151,7 @@ png_option = click.option("--png",
                           "file_format",
                           is_flag=True,
                           flag_value="png",
-                          default="png",
+                          default=FILE_FORMAT,
                           show_default=True,
                           help="[format] Generates a png image "
                                "(for digital art)")
@@ -143,7 +166,7 @@ pdf_option = click.option("--pdf",
 
 fill_color_option = click.option("--fill-color",
                                  type=str,
-                                 default="white",
+                                 default=FILL_COLOR,
                                  metavar="<color>",
                                  show_default=True,
                                  help="Color to fill the shapes (see below)"
@@ -151,7 +174,7 @@ fill_color_option = click.option("--fill-color",
 
 stroke_color_option = click.option("--stroke-color",
                                    type=str,
-                                   default="black",
+                                   default=STROKE_COLOR,
                                    metavar="<color>",
                                    show_default=True,
                                    help="Color of the shapes' outline "
@@ -159,7 +182,7 @@ stroke_color_option = click.option("--stroke-color",
 
 background_color_option = click.option("--background-color",
                                        type=str,
-                                       default="white",
+                                       default=BACKGROUND_COLOR,
                                        metavar="<color>",
                                        show_default=True,
                                        help="Background color of the page "
@@ -167,14 +190,14 @@ background_color_option = click.option("--background-color",
 
 stroke_width_option = click.option("--stroke-width",
                                    type=int,
-                                   default=2,
+                                   default=STROKE_WIDTH,
                                    metavar="<width>",
                                    show_default=True,
                                    help="Width of the shapes' outline")
 
 filename_option = click.option("--filename",
                               type=str,
-                              default="",
+                              default=FILENAME,
                               metavar="<filename>",
                               show_default=False,
                               help="Choose a filename different from the "
@@ -184,13 +207,13 @@ footer_option = click.option("--footer",
                              is_flag=True,
                              flag_value=True,
                              show_default=True,
-                             default=False,
+                             default=FOOTER,
                              help="Show footer")
 
 dont_center_option = click.option("--dont-center", "dont_center_flag",
                                   is_flag=True,
                                   flag_value=True,
-                                  default=False,
+                                  default=DONT_CENTER,
                                   show_default=True,
                                   help="Don't center the content vertically "
                                        "(align the content to top, leaving the "
@@ -199,7 +222,7 @@ dont_center_option = click.option("--dont-center", "dont_center_flag",
 json_option = click.option("--json", "json_flag",
                              is_flag=True,
                              flag_value=True,
-                             default=False,
+                             default=JSON,
                              show_default=True,
                              help="Output parameters as json")
 
