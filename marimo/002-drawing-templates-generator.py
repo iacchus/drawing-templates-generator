@@ -33,6 +33,7 @@ def _():
         "fill_color": "none",
         "dont_interlace": False,
         "dont_center": False,
+        #"dont_center": True,
         #"equidistant": True,
         "equidistant": False,
     }

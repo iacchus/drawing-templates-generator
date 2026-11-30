@@ -67,14 +67,7 @@ def get_square_geometry(x, y, spacing, square_size, dont_interlace,
             #  top=top,
             right=right,
             bottom=bottom + vertical_offset
-            #  bottom=bottom
             )
-    #  geometry = dict(
-    #          left=left,
-    #          top=top + vertical_offset,
-    #          right=right,
-    #          bottom=bottom + vertical_offset
-    #          )
 
     return geometry
 
@@ -84,30 +77,25 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
     line_size = get_line_size(square_size=square_size, spacing=spacing,
                               equidistant=equidistant)
 
-    interlacing_offset = (square_size/2) if (y % 2 == 0) \
-                                            and not dont_interlace else 0
-    left = spacing * x + (x-1)*square_size + interlacing_offset
-    if equidistant:
-        #  top = spacing + (y-1)*line_size
-        top = spacing + (y-1)*line_size
-        #  top = spacing + (y-1)*line_size + 4  # FIXME: this +4
+    #  interlacing_offset = (square_size/2) if (y % 2 == 0) \
+    #                                          and not dont_interlace else 0
+    if (y % 2 == 0) and not dont_interlace:
+        interlacing_offset = square_size / 2
     else:
-        top = spacing * y + (y-1)*square_size + vertical_offset/4
+        interlacing_offset = 0  # dont_interlace
 
-    #  origin_x = left + (square_size/2)
-    #  origin_y = top + (square_size/2)
+    left = spacing * x + (x-1) * square_size + interlacing_offset
+    if equidistant:
+        top = spacing + (y-1) * line_size
+    else:
+        top = spacing * y + (y-1)*square_size + vertical_offset
+
     origin_x = left + (square_size/2)
-    #  origin_y = top + (square_size/2) + (vertical_offset) - spacing
-    origin_y = top + (square_size/2) + (vertical_offset) - spacing
+    origin_y = top + (square_size/2) + (vertical_offset)
 
-    #  perimeter_x = left + (square_size/2)
-    #  perimeter_y = top
     perimeter_x = left + (square_size/2)
-    #  perimeter_x = left + (square_size/2) + (vertical_offset)
-    perimeter_y = top + (vertical_offset) - spacing
-    #  perimeter_y = top
+    perimeter_y = top + (vertical_offset)
 
-    #  perimeter_y = top + vertical_offset
 
     geometry = dict(
             origin=(origin_x, origin_y),
