@@ -22,15 +22,53 @@ from .functions import (
         get_random_dot_geometry,
         )
 
+from .defaults import (
+    DEFAULT_WIDTH,
+    DEFAULT_HEIGHT,
+    DEFAULT_SPACING,
+    DEFAULT_COLUMNS,
+    DEFAULT_PAGE,
+    DEFAULT_RESOLUTION,
+    DEFAULT_SHAPE,
+    DEFAULT_DONT_INTERLACE,
+    DEFAULT_NUMBER_OF_DOTS,
+    DEFAULT_FILE_FORMAT,
+    DEFAULT_STROKE_WIDTH,
+    DEFAULT_STROKE_COLOR,
+    DEFAULT_FILL_COLOR,
+    DEFAULT_BACKGROUND_COLOR,
+    DEFAULT_EQUIDISTANT,
+    DEFAULT_FILENAME,
+    DEFAULT_FOOTER,
+    DEFAULT_DONT_CENTER,
+    DEFAULT_JSON,
+)
+
 DEBUG = True if os.environ.get("DEBUG") else False
 
 
 class DrawingTemplatesGenerator:
 
-    def __init__(self, width, height, spacing, columns, resolution, shape,
-                 dont_interlace, file_format, stroke_width, stroke_color,
-                 fill_color, background_color, equidistant, number_of_dots,
-                 filename, footer, dont_center, json_output):
+    #  def __init__(self, width, height, spacing, columns, resolution, shape,
+    #               dont_interlace, file_format, stroke_width, stroke_color,
+    #               fill_color, background_color, equidistant, number_of_dots,
+    #               filename, footer, dont_center, json_output):
+
+    def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
+                 spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
+                 resolution=DEFAULT_RESOLUTION, shape=DEFAULT_SHAPE,
+                 dont_interlace=DEFAULT_DONT_INTERLACE,
+                 file_format=DEFAULT_FILE_FORMAT,
+                 stroke_width=DEFAULT_STROKE_WIDTH,
+                 stroke_color=DEFAULT_STROKE_COLOR,
+                 fill_color=DEFAULT_FILL_COLOR,
+                 background_color=DEFAULT_BACKGROUND_COLOR,
+                 equidistant=DEFAULT_EQUIDISTANT,
+                 number_of_dots=DEFAULT_NUMBER_OF_DOTS,
+                 filename=DEFAULT_FILENAME,
+                 footer=DEFAULT_FOOTER,
+                 dont_center=DEFAULT_DONT_CENTER,
+                 json_output=DEFAULT_JSON):
 
         self.width = width
         self.height = height
