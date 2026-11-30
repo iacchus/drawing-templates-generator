@@ -31,7 +31,7 @@ here are some examples
 drawing-templates-generator.py --square --columns 6
 ```
 
-![](https://github.com/iacchus/drawing-templates-generator/blob/main/square-000.png?raw=true)
+![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/square-000.png?raw=true)
 
 ---
 
@@ -39,7 +39,7 @@ drawing-templates-generator.py --square --columns 6
 drawing-templates-generator.py --circle --columns 8
 ```
 
-![](https://github.com/iacchus/drawing-templates-generator/blob/main/circle-000.png?raw=true)
+![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/circle-000.png?raw=true)
 
 ---
 
@@ -47,7 +47,7 @@ drawing-templates-generator.py --circle --columns 8
 drawing-templates-generator.py --circle --columns 6 --dont-interlace --spacing 33
 ```
 
-![](https://github.com/iacchus/drawing-templates-generator/blob/main/circle-001.png?raw=true)
+![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/circle-001.png?raw=true)
 
 ---
 
@@ -55,52 +55,73 @@ drawing-templates-generator.py --circle --columns 6 --dont-interlace --spacing 3
 drawing-templates-generator.py --square --columns 7 --spacing=0 --stroke-width 1 --stroke-color "#000000"
 ```
 
-![](https://github.com/iacchus/drawing-templates-generator/blob/main/square-001.png?raw=true)
+![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/square-001.png?raw=true)
 
 ### Features
 
-* generates a template with squares or circles (for Loomis' style heads)
-* generates png, for digital art
-* generates pdf, for printing the template
-* pdf paper size can be changed via a set of predefined sizes
-* colors can be changed (fill, outline and background)
-* template's margin/padding can be changed
+* Generates a template with squares or circles (for Loomis' style heads)
+* Generates png, for digital art
+* Generates pdf, for printing the template
+* PDF paper size can be changed via a set of predefined sizes
+* Colors can be changed (fill, outline and background)
+* Template's margin/padding can be changed
 
 ### Usage
 
+```sh
+drawing-templates-generator --help
 ```
-$ ./drawing-templates-generator.py --help
 
-Usage: drawing-templates-generator.py [options]
+```
+Usage: drawing-templates-generator [options]
 
   Generate drawing templates in png (for digital art) and pdf (to be printed)
 
 Options:
-  --width <width>             Width for the generated png image  [default:
-                              1200]
-  --height <height>           Height for the generated png image  [default:
-                              2000]
-  --spacing <spacing>         Margin/padding between the shapes, in pixels
-                              [default: 11]
-  --columns <num_of_cols>     How many shapes to draw in a line  [default: 6]
-  --page <page_type>          Page format for pdf (see below)  [default: a4]
-  --dpi <resolution>          Resolution for the pdf document  [default: 288]
-  --square                    [shape] Use squares as shape  [default: square]
-  --circle                    [shape] Use circles as shape  [default: square]
-  --dont-interlace            [--circle only] Don't interlace when using
-                              circles as shape; align all lines instead
-  --png                       [format] Generates a png image (for digital art)
-                              [default: png]
-  --pdf                       [format] Generates a pdf document, useful for
-                              printing  [default: png]
-  --stroke-width <width>      Width of the shapes' outline  [default: 2]
-  --stroke-color <color>      Color of the shapes' outline (see below)
-                              [default: black]
-  --fill-color <color>        Color to fill the shapes (see below)  [default:
-                              white]
-  --background-color <color>  Background color of the page (see below)
-                              [default: white]
-  --help                      Show this message and exit.
+  --version                       Show the version and exit.
+  --width <width>                 Width for the generated png image  [default:
+                                  1200]
+  --height <height>               Height for the generated png image
+                                  [default: 2000]
+  --spacing <spacing>             Margin/padding between the shapes, in pixels
+                                  [default: 11]
+  --columns <num_of_cols>         How many shapes to draw in a line  [default:
+                                  6]
+  --page <page_type>              Page format for pdf (see below)  [default:
+                                  a4]
+  --dpi <resolution>              Resolution for the pdf document  [default:
+                                  288]
+  --square                        [shape] Use squares as shape  [default:
+                                  square]
+  --circle                        [shape] Use circles as shape
+  --dots                          [shape] Use random dots as shape
+  --number-of-dots <number_of_dots>
+                                  [--dots only] How many random dots to draw
+                                  [default: 6]
+  --dont-interlace                [--circle only] Don't interlace when using
+                                  circles as shape; align all lines instead
+  --equidistant                   [--circle only] Make circles' origins
+                                  equidistant with the line below.  [default:
+                                  True]
+  --png                           [format] Generates a png image (for digital
+                                  art)  [default: png]
+  --pdf                           [format] Generates a pdf document, useful
+                                  for printing
+  --stroke-width <width>          Width of the shapes' outline  [default: 2]
+  --stroke-color <color>          Color of the shapes' outline (see below)
+                                  [default: black]
+  --fill-color <color>            Color to fill the shapes (see below)
+                                  [default: white]
+  --background-color <color>      Background color of the page (see below)
+                                  [default: white]
+  --filename <filename>           Choose a filename different from the default
+                                  one.
+  --footer                        Show footer
+  --dont-center                   Don't center the content vertically (align
+                                  the content to top, leaving the whitespace
+                                  below)
+  --json                          Output parameters as json
+  --help                          Show this message and exit.
 
   Generates a template given the options.
 
