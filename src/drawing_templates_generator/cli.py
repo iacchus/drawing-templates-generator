@@ -296,10 +296,13 @@ class DrawingTemplatesGenerator:
 
         if shape == "square":
             self.draw_square()
+
         elif shape == "circle":
             self.draw_circle()
+
         elif shape == "dots":
             self.draw_dots()
+
         else:
             raise Exception(f"Unknown `shape` '{shape}'")
 
