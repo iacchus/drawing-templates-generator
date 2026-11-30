@@ -119,7 +119,6 @@ class DrawingTemplatesGenerator:
 
         self.squares = [(x+1, y+1) for x in range(columns) for y in range(self.lines)]
 
-        #  self.generate_attribute_dict()
 
     def write_file(self, filename=DEFAULT_FILENAME):
         #  filename = self.filename
