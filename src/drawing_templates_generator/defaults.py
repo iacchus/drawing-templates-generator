@@ -18,6 +18,23 @@ DEFAULT_FOOTER = ""
 DEFAULT_DONT_CENTER = False
 DEFAULT_JSON = False
 
+mode_default = {
+
+    "square": {
+        "equidistant": False,
+        "shape": "square",
+        },
+
+    "circle": {
+        "equidistant": True,
+        "shape": "square",
+        },
+
+    "dots": {
+        "shape": "dots",
+        "stroke_width": 2
+        }
+    }
 
 attribute_dict = {
     "width": DEFAULT_WIDTH,

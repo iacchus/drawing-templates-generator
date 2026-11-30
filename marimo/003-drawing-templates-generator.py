@@ -8,8 +8,6 @@ app = marimo.App(width="medium")
 def _():
     import marimo as mo
 
-    return (mo,)
-
 
 @app.cell
 def _():
@@ -28,22 +26,22 @@ def _():
     attrs = {
         "columns": 3,
         "background_color": "black",
-        "stroke_width": 1,
+        "stroke_width": 3,
         "stroke_color": "white",
         "fill_color": "none",
         "dont_interlace": True,
         "dont_interlace": False,
         "dont_center": False,
         #"dont_center": True,
-        #"equidistant": True,
-        "equidistant": False,
+        "equidistant": True,
+        #"equidistant": False,
     }
     return (attrs,)
 
 
 @app.cell
 def _(DrawingTemplatesGenerator, attrs):
-    dtg = DrawingTemplatesGenerator(width=300, height=300, shape="circle", **attrs)
+    dtg = DrawingTemplatesGenerator(width=300, height=300, shape="dots", **attrs)
     return (dtg,)
 
 
@@ -58,23 +56,8 @@ def _(dtg):
 
 
 @app.cell
-def _(dtg):
-    dtg.vertical_offset
-
-
-@app.cell
-def _(dtg):
-    dtg.line_size
-
-
-@app.cell
-def _(dtg):
-    dtg.squares
-
-
-@app.cell
-def _(dtg, mo):
-    mo.image(src=dtg.png)
+def _(ddmo, dtg):
+    ddmo.image(src=dtg.png)
 
 
 @app.cell

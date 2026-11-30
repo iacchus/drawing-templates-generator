@@ -1,6 +1,8 @@
 import json
 import os
 
+DEBUG = True if os.environ.get("DEBUG") else False
+
 from wand.image import Image
 from wand.drawing import Drawing
 #  from wand.color import Color
@@ -44,8 +46,6 @@ from .defaults import (
     DEFAULT_DONT_CENTER,
     DEFAULT_JSON,
 )
-
-DEBUG = True if os.environ.get("DEBUG") else False
 
 
 class DrawingTemplatesGenerator:
@@ -191,8 +191,6 @@ class DrawingTemplatesGenerator:
 
 
     def draw_circle(self):
-        DEBUG = True
-
         squares = self.squares
         spacing = self.spacing
         square_size = self.square_size

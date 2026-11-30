@@ -1,7 +1,8 @@
 
 import math
-#  import os
 import random
+
+#  from . import DEBUG
 
 from .misc import is_pair
 #  DEBUG = True if os.environ.get("DEBUG") else False
@@ -9,9 +10,13 @@ from .misc import is_pair
 
 def get_square_size(page_size, spacing, columns):
     outer_margin = spacing * 2
+
     intermediary_total_padding = ((columns-1) * spacing)
+
     spacing_total_size = outer_margin + intermediary_total_padding
+
     square_total_size = page_size - spacing_total_size
+
     square_size = square_total_size / columns
 
     return square_size
@@ -70,7 +75,6 @@ def get_square_geometry(x, y, spacing, square_size, dont_interlace,
     geometry = dict(
             left=left,
             top=top + vertical_offset,
-            #  top=top,
             right=right,
             bottom=bottom + vertical_offset
             )
@@ -92,15 +96,16 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
 
     left = spacing * x + (x-1) * square_size + interlacing_offset
     if equidistant:
-        top = spacing + (y-1) * line_size
+        #  top = spacing + (y-1) * line_size + vertical_offset
+        top = spacing * y + (y-1)*line_size + vertical_offset
     else:
         top = spacing * y + (y-1)*square_size + vertical_offset
 
     origin_x = left + (square_size/2)
-    origin_y = top + (square_size/2) + (vertical_offset) - (line_size/2)
+    origin_y = top + (square_size/2) + (vertical_offset) - (line_size/2) - (spacing/2)
 
     perimeter_x = left + (square_size/2)
-    perimeter_y = top + (vertical_offset) - ((line_size)/2)
+    perimeter_y = top + (vertical_offset) - ((line_size)/2) - (spacing/2)
 
 
     geometry = dict(
