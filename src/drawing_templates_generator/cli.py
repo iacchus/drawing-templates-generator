@@ -314,6 +314,11 @@ class DrawingTemplatesGenerator:
 
         self.dont_interlace = dont_interlace
         self.file_format = file_format
+
+        self.fill_color = fill_color
+        self.stroke_color = stroke_color
+        self.stroke_width = stroke_width
+
         self.equidistant = equidistant
         self.num_of_dots = number_of_dots
         self.filename = filename
