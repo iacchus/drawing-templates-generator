@@ -1,6 +1,7 @@
 import glob
 import math
 import os
+import random
 
 import click
 
@@ -52,6 +53,18 @@ def get_line_size(square_size, spacing, equidistant):
         line_size = square_size + spacing
 
     return line_size
+
+
+def random_dot(drawing, width, height, stroke_width):
+    x = random.randint(a=0, b=width-1)
+    y = random.randint(a=0, b=height-1)
+
+    origin_x = x
+    origin_y = y
+    perimeter_x = x-stroke_width/2
+    perimeter_y = y
+
+    drawing.circle(origin=(origin_x, origin_y), perimeter=(perimeter_x, perimeter_y))
 
 
 def get_square_geometry(x, y, spacing, square_size, dont_interlace,
@@ -156,7 +169,7 @@ def get_max_lines(page_height, spacing, line_size):
 
 def draw_and_write(width, height, spacing, columns, resolution, shape,
                    dont_interlace, file_format, stroke_width, stroke_color,
-                   fill_color, background_color, equidistant, filename,
+                   fill_color, background_color, equidistant, number_of_dots, filename,
                    footer, dont_center):
 
     with Drawing() as draw:
@@ -211,6 +224,9 @@ def draw_and_write(width, height, spacing, columns, resolution, shape,
                                                           vertical_offset=vertical_offset)
                     draw.rectangle(**square_geometry)
                 draw.circle(**circle_geometry) # origin, perimeter
+            elif shape == "dots":
+                for _ in range(number_of_dots):
+                    random_dot(draw, width, height, stroke_width)
 
         with Image(width=width,
                    height=height,
@@ -335,6 +351,20 @@ circle_option = click.option("--circle",
                              show_default=True,
                              help="[shape] Use circles as shape")
 
+dots_option = click.option("--dots",
+                             "shape",
+                             is_flag=True,
+                             flag_value="dots",
+                             show_default=True,
+                             help="[shape] Use random dots as shape")
+
+number_of_dots_option = click.option("--number-of-dots",
+                              type=int,
+                              default=6,
+                              metavar="<num_of_dots>",
+                              show_default=True,
+                              help="[--dots only] How many random dots to draw")
+
 png_option = click.option("--png",
                           "file_format",
                           is_flag=True,
@@ -438,6 +468,8 @@ https://imagemagick.org/script/color.php
 @dpi_option
 @square_option
 @circle_option
+@dots_option
+@number_of_dots_option
 @dont_interlace_option
 @equidistant_option
 @png_option
@@ -451,7 +483,7 @@ https://imagemagick.org/script/color.php
 @dont_center_option
 def generate_template(width, height, spacing, columns, page, dpi, shape,
                       dont_interlace_flag, file_format, stroke_width, stroke_color,
-                      fill_color, background_color, equidistant_flag, filename,
+                      fill_color, background_color, equidistant_flag, number_of_dots, filename,
                       footer, dont_center_flag):
     resolution_factor = dpi / 72
 
@@ -488,6 +520,7 @@ def generate_template(width, height, spacing, columns, page, dpi, shape,
                    shape=shape,
                    dont_interlace=dont_interlace,
                    equidistant=equidistant,
+                   number_of_dots=number_of_dots,
                    file_format=file_format,
                    stroke_width=stroke_width,
                    stroke_color=Color(stroke_color),
