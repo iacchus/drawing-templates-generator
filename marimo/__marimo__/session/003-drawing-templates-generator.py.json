@@ -1,0 +1,154 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "6478411e436262a9e5e1767532f45603",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "ImportError",
+          "evalue": "cannot import name 'DrawingTemplatesGenerator' from 'drawing_templates_generator' (/home/iacchus/git-stuff/drawing-templates-generator/src/drawing_templates_generator/__init__.py)",
+          "traceback": [
+            "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">&quot;/tmp/marimo_838591/__marimo__cell_MJUe_.py&quot;</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">drawing_templates_generator</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">DrawingTemplatesGenerator</span>\n<span class=\"gr\">ImportError</span>: <span class=\"n\">cannot import name &#39;DrawingTemplatesGenerator&#39; from &#39;drawing_templates_generator&#39; (/home/iacchus/git-stuff/drawing-templates-generator/src/drawing_templates_generator/__init__.py)</span>\n</pre></div>\n</span>"
+          ],
+          "code": "from drawing_templates_generator import DrawingTemplatesGenerator"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">&quot;/tmp/marimo_838591/__marimo__cell_MJUe_.py&quot;</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">drawing_templates_generator</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">DrawingTemplatesGenerator</span>\n<span class=\"gr\">ImportError</span>: <span class=\"n\">cannot import name &#39;DrawingTemplatesGenerator&#39; from &#39;drawing_templates_generator&#39; (/home/iacchus/git-stuff/drawing-templates-generator/src/drawing_templates_generator/__init__.py)</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback",
+          "code": "from drawing_templates_generator import DrawingTemplatesGenerator"
+        }
+      ]
+    },
+    {
+      "id": "vblA",
+      "code_hash": "8f53600d2af53ad5aa31ad432c457238",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "dd7283ea3411d8bf0acba18fd70f80d3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "542982a1f2e75aa6dfc9095c7c0fc701",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ImportError): ",
+          "traceback": [],
+          "code": "dtg = DrawingTemplatesGenerator(width=300, height=300, shape=\"circle\", **attrs)"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "22ae412fb454af39495cdcddf61d277d",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ImportError): ",
+          "traceback": [],
+          "code": "dtg.do_draw()"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "2816d6eafe446e72d8d75b54cdfc782c",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ImportError): ",
+          "traceback": [],
+          "code": "dtg.generate_image_blob()"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "67c091f38ccd71ab664adf656d6a3cdb",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "4f14a6ce8b0cd5cc42be8081cb0cbc1b",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ImportError): ",
+          "traceback": [],
+          "code": "dtg.height"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qpLQ",
+      "code_hash": "b6f0ad703bc2070f24a5980c7fea0305",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ImportError): ",
+          "traceback": [],
+          "code": "dtg.line_size"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qhhU",
+      "code_hash": "7aa5d5567214d44f82cf6449fa21c56b",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ImportError): ",
+          "traceback": [],
+          "code": "dtg.squares_coordinates\n"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "grzf",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
