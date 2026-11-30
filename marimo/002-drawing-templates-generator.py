@@ -20,11 +20,21 @@ def _():
 
 @app.cell
 def _():
+    DEBUG = True
+
+
+@app.cell
+def _():
     attrs = {
+        "columns": 3,
         "background_color": "black",
         "stroke_width": 1,
         "stroke_color": "white",
         "fill_color": "none",
+        "dont_interlace": False,
+        "dont_center": False,
+        #"equidistant": True,
+        "equidistant": False,
     }
     return (attrs,)
 
@@ -43,6 +53,18 @@ def _(dtg):
 @app.cell
 def _(dtg):
     dtg.generate_image_blob()
+
+
+@app.cell
+def _(dtg):
+    dtg.vertical_offset
+
+    return
+
+
+@app.cell
+def _(dtg):
+    dtg.line_size
 
 
 @app.cell

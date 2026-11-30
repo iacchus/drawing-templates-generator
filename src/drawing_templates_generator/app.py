@@ -49,11 +49,6 @@ DEBUG = True if os.environ.get("DEBUG") else False
 
 class DrawingTemplatesGenerator:
 
-    #  def __init__(self, width, height, spacing, columns, resolution, shape,
-    #               dont_interlace, file_format, stroke_width, stroke_color,
-    #               fill_color, background_color, equidistant, number_of_dots,
-    #               filename, footer, dont_center, json_output):
-
     def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
                  spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
                  page=DEFAULT_PAGE,
@@ -111,11 +106,15 @@ class DrawingTemplatesGenerator:
         self.lines = get_max_lines(page_height=height, spacing=spacing,
                                    line_size=self.line_size)
 
+        line_size = self.line_size
+        lines = self.lines
+
         #  vertical_offset = (height % square_size) / 2
         if dont_center:
             self.vertical_offset = 0
         else:
-            self.vertical_offset = (height % self.line_size) / 2
+            #  self.vertical_offset = (height % self.line_size) / 2
+            self.vertical_offset = (height - (lines * line_size)) /2
 
         self.squares = [(x+1, y+1) for x in range(columns) for y in range(self.lines)]
 
@@ -183,6 +182,8 @@ class DrawingTemplatesGenerator:
 
 
     def draw_circle(self):
+        DEBUG = True
+
         squares = self.squares
         spacing = self.spacing
         square_size = self.square_size
@@ -258,9 +259,11 @@ class DrawingTemplatesGenerator:
         self.filename = filename
         return self.filename
 
-    def generate_image_blob(self):
+    def generate_image_blob(self, output=False):
         self.png = self.image.make_blob(format="png")
-        return self.png
+
+        if output:
+            return self.png
 
     def generate_attribute_dict(self):
         attribute_dict = {
