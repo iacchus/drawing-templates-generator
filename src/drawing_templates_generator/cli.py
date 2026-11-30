@@ -32,7 +32,7 @@ from .options import (
         epilog
         )
 
-from .app import DrawingTemplatesGenerator
+from . import DrawingTemplatesGenerator
 
 DEBUG = True if os.environ.get("DEBUG") else False
 
@@ -120,8 +120,11 @@ def generate_template(width, height, spacing, columns, page, dpi, shape,
                    )
 
     dtg.do_draw()
-    dtg.generate_filename()
-    result = dtg.write_file()
+
+    if not filename:
+        filename = dtg.generate_filename()
+    result = dtg.write_file(filename=filename)
+
     dtg.generate_text()
 
     if result:
