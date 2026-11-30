@@ -24,9 +24,10 @@ def _():
 @app.cell
 def _():
     attrs = {
+        #"spacing": 3,
         "columns": 3,
         "background_color": "black",
-        "stroke_width": 3,
+        "stroke_width": 1,
         "stroke_color": "white",
         "fill_color": "none",
         "dont_interlace": True,
@@ -41,7 +42,7 @@ def _():
 
 @app.cell
 def _(DrawingTemplatesGenerator, attrs):
-    dtg = DrawingTemplatesGenerator(width=300, height=300, shape="dots", **attrs)
+    dtg = DrawingTemplatesGenerator(width=300, height=300, shape="circle", **attrs)
     return (dtg,)
 
 
@@ -58,6 +59,23 @@ def _(dtg):
 @app.cell
 def _(ddmo, dtg):
     ddmo.image(src=dtg.png)
+
+
+@app.cell
+def _(dtg):
+    dtg.height
+
+
+@app.cell
+def _(dtg):
+    dtg.line_size
+
+
+@app.cell
+def _(dtg):
+    dtg.squares_coordinates
+
+    return
 
 
 @app.cell

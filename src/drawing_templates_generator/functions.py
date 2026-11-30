@@ -47,9 +47,9 @@ def get_max_lines(page_height, spacing, line_size):
 
 
 def get_square_geometry(x, y, spacing, square_size, dont_interlace,
-                        equidistant, vertical_offset):
-    line_size = get_line_size(square_size=square_size, spacing=spacing,
-                              equidistant=equidistant)
+                        line_size, equidistant, vertical_offset):
+    #  line_size = get_line_size(square_size=square_size, spacing=spacing,
+                              #  equidistant=equidistant)
 
     interlace = not dont_interlace
 
@@ -72,22 +72,35 @@ def get_square_geometry(x, y, spacing, square_size, dont_interlace,
             top = spacing + (y-1) * line_size
             bottom = spacing + (y-1) * line_size + square_size
 
+    if vertical_offset:
+        resulting_offset = vertical_offset - (spacing/2)
+        resulting_offset = vertical_offset - (spacing)
+    else:
+        #  resulting_offset = spacing
+        resulting_offset = 0
+
     geometry = dict(
             left=left,
-            top=top + vertical_offset,
+            top=top + resulting_offset,
             right=right,
-            bottom=bottom + vertical_offset
+            bottom=bottom + resulting_offset
             )
 
     return geometry
 
 
 def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
-                        equidistant, vertical_offset):
-    line_size = get_line_size(square_size=square_size, spacing=spacing,
-                              equidistant=equidistant)
+                        line_size, equidistant, vertical_offset):
+    #  line_size = get_line_size(square_size=square_size, spacing=spacing,
+    #                            equidistant=equidistant)
 
     interlace = not dont_interlace
+
+    if vertical_offset:
+        resulting_offset = vertical_offset - (spacing/2)
+    else:
+        #  resulting_offset = spacing
+        resulting_offset = 0
 
     if is_pair(y) and interlace:
         interlacing_offset = square_size / 2
@@ -97,15 +110,19 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
     left = spacing * x + (x-1) * square_size + interlacing_offset
     if equidistant:
         #  top = spacing + (y-1) * line_size + vertical_offset
-        top = spacing * y + (y-1)*line_size + vertical_offset
+        top = spacing + (y-1) * line_size + vertical_offset
+        #  top = spacing + (y-1) * line_size + resulting_offset
+        #  top = spacing * y + (y-1)*line_size + vertical_offset
     else:
         top = spacing * y + (y-1)*square_size + vertical_offset
 
     origin_x = left + (square_size/2)
-    origin_y = top + (square_size/2) + (vertical_offset) - (line_size/2) - (spacing/2)
+    #  origin_y = top + (square_size/2) + (vertical_offset) - (line_size/2) - (spacing/2)
+    origin_y = top + (square_size/2) + resulting_offset - (line_size/2)
 
     perimeter_x = left + (square_size/2)
-    perimeter_y = top + (vertical_offset) - ((line_size)/2) - (spacing/2)
+    #  perimeter_y = top + (vertical_offset) - ((line_size)/2) - (spacing/2)
+    perimeter_y = top + resulting_offset - (line_size/2)
 
 
     geometry = dict(

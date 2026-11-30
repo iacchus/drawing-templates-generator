@@ -67,6 +67,17 @@ class DrawingTemplatesGenerator:
                  dont_center=DEFAULT_DONT_CENTER,
                  json_output=DEFAULT_JSON):
 
+        self.square_size = get_square_size(page_size=width, spacing=spacing,
+                                           columns=columns)
+
+        self.line_size = get_line_size(self.square_size, spacing, equidistant)
+
+        self.lines = get_max_lines(page_height=height, spacing=spacing,
+                                   line_size=self.line_size)
+
+        line_size = self.line_size
+        lines = self.lines
+
         self.width = width
         self.height = height
         self.spacing = spacing
@@ -101,16 +112,6 @@ class DrawingTemplatesGenerator:
         self.drawing.stroke_color = stroke_color
         self.drawing.stroke_width = stroke_width
 
-        self.square_size = get_square_size(page_size=width, spacing=spacing,
-                                           columns=columns)
-
-        self.line_size = get_line_size(self.square_size, spacing, equidistant)
-
-        self.lines = get_max_lines(page_height=height, spacing=spacing,
-                                   line_size=self.line_size)
-
-        line_size = self.line_size
-        lines = self.lines
 
         if dont_center:
             self.vertical_offset = 0
@@ -164,6 +165,7 @@ class DrawingTemplatesGenerator:
 
         dont_interlace = self.dont_interlace
         interlace = self.interlace
+        line_size = self.line_size
 
         equidistant = self.equidistant
         vertical_offset = self.vertical_offset
@@ -181,6 +183,7 @@ class DrawingTemplatesGenerator:
 
             square_geometry = get_square_geometry(**square_data,
                                                   dont_interlace=dont_interlace,
+                                                  line_size=line_size,
                                                   equidistant=equidistant,
                                                   vertical_offset=vertical_offset)
 
@@ -191,6 +194,8 @@ class DrawingTemplatesGenerator:
 
 
     def draw_circle(self):
+        DEBUG = True
+
         squares = self.squares
         spacing = self.spacing
         square_size = self.square_size
@@ -199,6 +204,7 @@ class DrawingTemplatesGenerator:
 
         dont_interlace = self.dont_interlace
         interlace = self.interlace
+        line_size = self.line_size
 
         equidistant = self.equidistant
         vertical_offset = self.vertical_offset
@@ -209,12 +215,14 @@ class DrawingTemplatesGenerator:
                                spacing=spacing,
                                square_size=square_size)
 
-            if is_pair(square_y) and (square_x == columns) and interlace:
+            #  if is_pair(square_y) and ((square_x) == columns) and not dont_interlace:
+            if is_pair(square_y) and ((square_x) == columns) and interlace:
                 continue
 
 
             circle_geometry = get_circle_geometry(**square_data,
                                            dont_interlace=dont_interlace,
+                                                  line_size=line_size,
                                                   equidistant=equidistant,
                                                   vertical_offset=vertical_offset)
 
@@ -223,14 +231,15 @@ class DrawingTemplatesGenerator:
             if DEBUG:
                 square_geometry = get_square_geometry(**square_data,
                                                       dont_interlace=dont_interlace,
+                                                      line_size=line_size,
                                                       equidistant=equidistant,
                                                       vertical_offset=vertical_offset)
 
                 self.squares_coordinates.update({(square_x, square_y):
                                                  square_geometry})
 
-                self.draw_debug(square_data, dont_interlace, equidistant,
-                                vertical_offset)
+                self.draw_debug(square_data, dont_interlace, line_size,
+                                equidistant, vertical_offset)
 
             self.drawing.circle(**circle_geometry) # origin, perimeter
 
@@ -246,11 +255,12 @@ class DrawingTemplatesGenerator:
                                                           stroke_width)
             self.drawing.circle(**random_dot_geometry) # origin, perimeter
 
-    def draw_debug(self, square_data, dont_interlace, equidistant,
+    def draw_debug(self, square_data, dont_interlace, line_size, equidistant,
                    vertical_offset):
 
         square_geometry = get_square_geometry(**square_data,
                                               dont_interlace=dont_interlace,
+                                              line_size=line_size,
                                               equidistant=equidistant,
                                               vertical_offset=vertical_offset)
 
