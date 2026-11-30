@@ -297,6 +297,24 @@ Don't Center (vertically): {dont_center}
                 print("Error creating", filename)
 
 
+class DrawingTemplateGenerator:
+
+    def __init__(self, width, height, spacing, columns, resolution, shape,
+                 dont_interlace, file_format, stroke_width, stroke_color,
+                 fill_color, background_color, equidistant, number_of_dots,
+                 filename, footer, dont_center, json_output):
+
+        self.width = width
+        self.height = height
+
+        self.draw = Drawing()
+        self.img = Image(width=width, height=height,
+                         background=background_color)
+
+        self.draw.fill_color = fill_color
+        self.draw.stroke_color = stroke_color
+        self.draw.stroke_width = stroke_width
+
 width_option = click.option("--width",
                             type=int,
                             default=1200,
