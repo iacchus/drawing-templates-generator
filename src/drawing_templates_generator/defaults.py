@@ -1,24 +1,7 @@
-DEFAULT_WIDTH = 1200
-DEFAULT_HEIGHT = 2000
-DEFAULT_SPACING = 11
-DEFAULT_COLUMNS = 6
-DEFAULT_PAGE = "a4"
-DEFAULT_RESOLUTION = 288
-DEFAULT_SHAPE = "square"
-DEFAULT_DONT_INTERLACE = False
-DEFAULT_NUMBER_OF_DOTS = 6
-DEFAULT_FILE_FORMAT = "png"
-DEFAULT_STROKE_WIDTH = 2
-DEFAULT_STROKE_COLOR = "black"
-DEFAULT_FILL_COLOR = "white"
-DEFAULT_BACKGROUND_COLOR = "white"
-DEFAULT_EQUIDISTANT = True
-DEFAULT_FILENAME = ""
-DEFAULT_FOOTER = ""
-DEFAULT_DONT_CENTER = False
-DEFAULT_JSON = False
+#  from . import MODE
+#  MODE = "circle"
 
-mode_default = {
+MODE_DEFAULT = {
 
     "square": {
         "equidistant": False,
@@ -35,6 +18,30 @@ mode_default = {
         "stroke_width": 2
         }
     }
+def get_mode_default(mode, option):
+    return MODE_DEFAULT[mode][option]
+
+DEFAULT_WIDTH = 1200
+DEFAULT_HEIGHT = 2000
+DEFAULT_SPACING = 11
+DEFAULT_COLUMNS = 6
+DEFAULT_PAGE = "a4"
+DEFAULT_RESOLUTION = 288
+DEFAULT_SHAPE = "square"
+DEFAULT_DONT_INTERLACE = False
+DEFAULT_NUMBER_OF_DOTS = 6
+DEFAULT_FILE_FORMAT = "png"
+DEFAULT_STROKE_WIDTH = 2
+DEFAULT_STROKE_COLOR = "black"
+DEFAULT_FILL_COLOR = "white"
+DEFAULT_BACKGROUND_COLOR = "white"
+DEFAULT_EQUIDISTANT = True
+#  DEFAULT_EQUIDISTANT = get_mode_default(mode=MODE, option="equidistant")
+DEFAULT_FILENAME = ""
+DEFAULT_FOOTER = ""
+DEFAULT_DONT_CENTER = False
+DEFAULT_JSON = False
+
 
 attribute_dict = {
     "width": DEFAULT_WIDTH,
