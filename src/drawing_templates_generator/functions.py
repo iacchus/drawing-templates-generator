@@ -46,7 +46,9 @@ def get_square_geometry(x, y, spacing, square_size, dont_interlace,
     line_size = get_line_size(square_size=square_size, spacing=spacing,
                               equidistant=equidistant)
 
-    if is_pair(y) and not dont_interlace:
+    interlace = not dont_interlace
+
+    if is_pair(y) and interlace:
         interlacing_offset = square_size / 2
     else:
         interlacing_offset = 0  # dont_interlace
@@ -81,9 +83,9 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
     line_size = get_line_size(square_size=square_size, spacing=spacing,
                               equidistant=equidistant)
 
-    #  interlacing_offset = (square_size/2) if (y % 2 == 0) \
-    #                                          and not dont_interlace else 0
-    if is_pair(y) and not dont_interlace:
+    interlace = not dont_interlace
+
+    if is_pair(y) and interlace:
         interlacing_offset = square_size / 2
     else:
         interlacing_offset = 0  # dont_interlace
@@ -95,10 +97,10 @@ def get_circle_geometry(x, y, spacing, square_size, dont_interlace,
         top = spacing * y + (y-1)*square_size + vertical_offset
 
     origin_x = left + (square_size/2)
-    origin_y = top + (square_size/2) + (vertical_offset)
+    origin_y = top + (square_size/2) + (vertical_offset) - (line_size/2)
 
     perimeter_x = left + (square_size/2)
-    perimeter_y = top + (vertical_offset)
+    perimeter_y = top + (vertical_offset) - ((line_size)/2)
 
 
     geometry = dict(
@@ -118,29 +120,10 @@ def get_random_dot_geometry(width, height, stroke_width):
     perimeter_x = x-stroke_width/2
     perimeter_y = y
 
-    #  drawing.circle(origin=(origin_x, origin_y), perimeter=(perimeter_x, perimeter_y))
     geometry = dict(
             origin=(origin_x, origin_y),
             perimeter=(perimeter_x, perimeter_y)
             )
 
     return geometry
-
-#  def get_square_size(page_size, spacing, columns):
-#      outer_margin = spacing * 2
-#      intermediary_total_padding = ((columns-1) * spacing)
-#      spacing_total_size = outer_margin + intermediary_total_padding
-#      square_total_size = page_size - spacing_total_size
-#      square_size = square_total_size / columns
-#
-#      return square_size
-
-
-#  def get_max_lines(page_height, spacing, line_size):
-#      page_height_without_outer_margins = page_height - (spacing*2)
-#      max_lines = int(page_height_without_outer_margins / line_size)  # floor
-#
-#      return max_lines
-
-
 

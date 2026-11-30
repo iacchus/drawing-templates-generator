@@ -61,8 +61,6 @@ def _(dtg):
 def _(dtg):
     dtg.vertical_offset
 
-    return
-
 
 @app.cell
 def _(dtg):
