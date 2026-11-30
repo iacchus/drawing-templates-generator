@@ -200,40 +200,41 @@ def draw_and_write(width, height, spacing, columns, resolution, shape,
 
         squares = [(x+1, y+1) for x in range(columns) for y in range(lines)]
 
-        for square_x, square_y in squares:
-            square_data = dict(x=square_x,
-                               y=square_y,
-                               spacing=spacing,
-                               square_size=square_size)
+        #  for square_x, square_y in squares:
+        #      square_data = dict(x=square_x,
+        #                         y=square_y,
+        #                         spacing=spacing,
+        #                         square_size=square_size)
 
-            if shape == "square":
-                if ((square_y % 2) == 0) and ((square_x) == columns) \
-                        and not dont_interlace:
-                    continue
-                square_geometry = get_square_geometry(**square_data,
-                                                      dont_interlace=dont_interlace,
-                                                      equidistant=equidistant,
-                                                      vertical_offset=vertical_offset)
-                draw.rectangle(**square_geometry)
+            #  if shape == "square":
+            #      if ((square_y % 2) == 0) and ((square_x) == columns) \
+            #              and not dont_interlace:
+            #          continue
+            #      square_geometry = get_square_geometry(**square_data,
+            #                                            dont_interlace=dont_interlace,
+            #                                            equidistant=equidistant,
+            #                                            vertical_offset=vertical_offset)
+            #      draw.rectangle(**square_geometry)
 
-            elif shape == "circle":
-                if ((square_y % 2) == 0) and ((square_x) == columns) \
-                        and not dont_interlace:
-                    continue
-                circle_geometry = get_circle_geometry(**square_data,
-                                               dont_interlace=dont_interlace,
-                                                      equidistant=equidistant,
-                                                      vertical_offset=vertical_offset)
-                if DEBUG:
-                    square_geometry = get_square_geometry(**square_data,
-                                               dont_interlace=dont_interlace,
-                                                          equidistant=equidistant,
-                                                          vertical_offset=vertical_offset)
-                    draw.rectangle(**square_geometry)
-                draw.circle(**circle_geometry) # origin, perimeter
-            elif shape == "dots":
-                for _ in range(number_of_dots):
-                    random_dot(draw, width, height, stroke_width)
+            #  elif shape == "circle":
+            #      if ((square_y % 2) == 0) and ((square_x) == columns) \
+            #              and not dont_interlace:
+            #          continue
+            #      circle_geometry = get_circle_geometry(**square_data,
+            #                                     dont_interlace=dont_interlace,
+            #                                            equidistant=equidistant,
+            #                                            vertical_offset=vertical_offset)
+            #      if DEBUG:
+            #          square_geometry = get_square_geometry(**square_data,
+            #                                     dont_interlace=dont_interlace,
+            #                                                equidistant=equidistant,
+            #                                                vertical_offset=vertical_offset)
+            #          draw.rectangle(**square_geometry)
+            #      draw.circle(**circle_geometry) # origin, perimeter
+
+            #  elif shape == "dots":
+            #      for _ in range(number_of_dots):
+            #          random_dot(draw, width, height, stroke_width)
 
         with Image(width=width,
                    height=height,
@@ -354,7 +355,52 @@ class DrawingTemplatesGenerator:
         elif shape == "dots":
             self.draw_dots()
         else:
-            except(f"Unknown `shape` '{shape}'")
+            raise Exception(f"Unknown `shape` '{shape}'")
+
+    def draw_square(self):
+        for square_x, square_y in squares:
+            square_data = dict(x=square_x,
+                               y=square_y,
+                               spacing=spacing,
+                               square_size=square_size)
+
+            if shape == "square":
+                if ((square_y % 2) == 0) and ((square_x) == columns) \
+                        and not dont_interlace:
+                    continue
+                square_geometry = get_square_geometry(**square_data,
+                                                      dont_interlace=dont_interlace,
+                                                      equidistant=equidistant,
+                                                      vertical_offset=vertical_offset)
+                draw.rectangle(**square_geometry)
+
+    def draw_circle(self):
+        for square_x, square_y in squares:
+            square_data = dict(x=square_x,
+                               y=square_y,
+                               spacing=spacing,
+                               square_size=square_size)
+
+            elif shape == "circle":
+                if ((square_y % 2) == 0) and ((square_x) == columns) \
+                        and not dont_interlace:
+                    continue
+                circle_geometry = get_circle_geometry(**square_data,
+                                               dont_interlace=dont_interlace,
+                                                      equidistant=equidistant,
+                                                      vertical_offset=vertical_offset)
+                if DEBUG:
+                    square_geometry = get_square_geometry(**square_data,
+                                               dont_interlace=dont_interlace,
+                                                          equidistant=equidistant,
+                                                          vertical_offset=vertical_offset)
+                    draw.rectangle(**square_geometry)
+                draw.circle(**circle_geometry) # origin, perimeter
+
+    def draw_dots(self):
+        elif shape == "dots":
+            for _ in range(number_of_dots):
+                random_dot(draw, width, height, stroke_width)
 
 
 width_option = click.option("--width",
