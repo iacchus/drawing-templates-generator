@@ -51,6 +51,7 @@ from .defaults import (
     DEFAULT_FOOTER,
     #  DEFAULT_DONT_CENTER,
     #  DEFAULT_JSON_OUTPUT,
+    BASE_DEFAULTS,
 )
 
 
@@ -76,101 +77,132 @@ class DrawingTemplatesGenerator:
     #               #  json_output=DEFAULT_JSON, **kwargs):
     #  def __init__(self, **kwargs):
         #  print(kwargs)
-    def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
-                 spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
-                 page=DEFAULT_PAGE, dpi=DEFAULT_DPI,
-                 shape=DEFAULT_SHAPE, dont_interlace=None,
-                 file_format=DEFAULT_FILE_FORMAT,
+    #  def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
+    #               spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
+    #               page=DEFAULT_PAGE, dpi=DEFAULT_DPI,
+    #               shape=DEFAULT_SHAPE, dont_interlace=None,
+    #               file_format=DEFAULT_FILE_FORMAT,
+    #               stroke_width=None,
+    #               stroke_color=None,
+    #               fill_color=None,
+    #               background_color=None,
+    #               equidistant=None,
+    #               number_of_dots=None,
+    #               filename=DEFAULT_FILENAME,
+    #               footer=DEFAULT_FOOTER,
+    #               dont_center=None,
+    #               json_output=None,
+    #               ):
+
+    def __init__(self,
+                 width=None,
+                 height=None,
+                 spacing=None,
+                 columns=None,
+                 page=None,
+                 dpi=None,
+                 shape=DEFAULT_SHAPE,
+                 dont_interlace=None,
+                 file_format=None,
                  stroke_width=None,
                  stroke_color=None,
                  fill_color=None,
                  background_color=None,
                  equidistant=None,
                  number_of_dots=None,
-                 filename=DEFAULT_FILENAME,
-                 footer=DEFAULT_FOOTER,
+                 filename=None,
+                 footer=None,
                  dont_center=None,
                  json_output=None,
-                 ):
+             ):
+
+        params = {k: v for k, v in locals().items() if k != "self"}
+        resolved = resolve_options(**params)
+
+        for key, value in resolved.items():
+            setattr(self, key, value)
+
+        #  resolved = resolve_options(
+        #          shape=shape,
+        #          stroke_width=stroke_width,
+        #          stroke_color=stroke_color,
+        #          fill_color=fill_color,
+        #          background_color=background_color,
+        #          dont_interlace=dont_interlace,
+        #          equidistant=equidistant,
+        #          number_of_dots=number_of_dots,
+        #          dont_center=dont_center,
+        #          json_output=json_output,
+        #          )
 
 
-        resolved = resolve_options(
-                shape=shape,
-                stroke_width=stroke_width,
-                stroke_color=stroke_color,
-                fill_color=fill_color,
-                background_color=background_color,
-                dont_interlace=dont_interlace,
-                equidistant=equidistant,
-                number_of_dots=number_of_dots,
-                dont_center=dont_center,
-                json_output=json_output,
-                )
-
-
-        if file_format == "pdf" and dpi:
-            resolution_factor = dpi / 72
+        if self.file_format == "pdf" and self.dpi:
+            resolution_factor = self.dpi / 72
             self.resolution_factor = resolution_factor
-            page_w, page_h = PAPERSIZE_MAP[page]  # this size is for 72dpi
+            page_w, page_h = PAPERSIZE_MAP[self.page]  # this size is for 72dpi
             width = int(page_w * resolution_factor)
             height = int(page_h * resolution_factor)
 
-        self.width = width
-        self.height = height
-        self.spacing = spacing
-        self.columns = columns
-        self.page = page
-        self.dpi = dpi
-        self.shape = shape
+        #  self.width = width
+        #  self.height = height
+        #  self.spacing = spacing
+        #  self.columns = columns
+        #  self.page = page
+        #  self.dpi = dpi
+        #  self.shape = shape
 
-        self.dont_interlace = resolved["dont_interlace"]
+        #  self.dont_interlace = resolved["dont_interlace"]
         self.interlace = not self.dont_interlace
 
-        self.file_format = file_format
+        #  self.file_format = file_format
 
-        #  self.stroke_width = stroke_width
-        #  self.stroke_color = stroke_color
-        #  self.fill_color = fill_color'
-        self.stroke_width = resolved["stroke_width"]
-        self.stroke_color = resolved["stroke_color"]
-        self.fill_color = resolved["fill_color"]
-        self.background_color = resolved["background_color"]
+        #  self.stroke_width = resolved["stroke_width"]
+        #  self.stroke_color = resolved["stroke_color"]
+        #  self.fill_color = resolved["fill_color"]
+        #  self.background_color = resolved["background_color"]
 
-        stroke_width = self.stroke_width
-        stroke_color = self.stroke_color
-        fill_color = self.fill_color
-        background_color = self.background_color
+        #  stroke_width = self.stroke_width
+        #  stroke_color = self.stroke_color
+        #  fill_color = self.fill_color
+        #  background_color = self.background_color
 
-        self.equidistant = resolved["equidistant"]
-        self.number_of_dots = resolved["number_of_dots"]
-        self.filename = filename
-        self.footer = footer
+        #  self.equidistant = resolved["equidistant"]
+        #  self.number_of_dots = resolved["number_of_dots"]
+        #  self.filename = filename
+        #  self.footer = footer
 
-        dont_center = resolved["dont_center"]
-        self.dont_center = dont_center
+        #  dont_center = resolved["dont_center"]
+        #  self.dont_center = dont_center
+        dont_center = self.dont_center
 
-        json_output = resolved["json_output"]
-        self.json_output = json_output
+        #  json_output = resolved["json_output"]
+        #  self.json_output = json_output
+        #  json_output = self.json_output
 
         self.drawing = Drawing()
 
-        self.image = Image(width=width, height=height,
-                           background=background_color)
+        self.image = Image(width=self.width,
+                           height=self.height,
+                           background=self.background_color)
 
-        self.drawing.fill_color = fill_color
-        self.drawing.stroke_color = stroke_color
-        self.drawing.stroke_width = stroke_width
+        self.drawing.fill_color = self.fill_color
+        self.drawing.stroke_color = self.stroke_color
+        self.drawing.stroke_width = self.stroke_width
 
         #  dont_center = resolved["dont_center"]
 
-        self.square_size = get_square_size(page_size=width, spacing=spacing,
-                                           columns=columns)
+        #  self.square_size = get_square_size(page_size=width, spacing=spacing,
+        #                                     columns=columns)
+        self.square_size = get_square_size(page_size=self.width,
+                                           spacing=self.spacing,
+                                           columns=self.columns)
 
         self.line_size = get_line_size(square_size=self.square_size,
-                                       spacing=spacing,
+                                       spacing=self.spacing,
                                        equidistant=self.equidistant)
 
-        self.lines = get_max_lines(page_height=height, spacing=spacing,
+        self.lines = get_max_lines(page_height=self.height,
+                                   spacing=self.spacing,
                                    line_size=self.line_size)
 
         square_size = self.square_size
@@ -180,15 +212,18 @@ class DrawingTemplatesGenerator:
         if dont_center:
             self.vertical_offset = 0
         else:
-            self.vertical_offset = (height - (lines * line_size)) /2
+            self.vertical_offset = (self.height -
+                                    (self.lines * self.line_size)) /2
 
-        self.squares = [(x+1, y+1) for x in range(columns) for y in range(self.lines)]
+        self.squares = [(x+1, y+1)
+                        for x in range(self.columns)
+                        for y in range(self.lines)]
+
         self.squares_coordinates = dict()
-
         self.circles_coordinates = dict()
 
 
-    def write_file(self, filename=DEFAULT_FILENAME):
+    def write_file(self, filename=None):
         #  filename = self.filename
         #  file_format = self.file_format
 
@@ -378,26 +413,27 @@ class DrawingTemplatesGenerator:
             return self.png
 
     def generate_attribute_dict(self):
-        attribute_dict = {
-            "width": self.width,
-            "height": self.height,
-            "spacing": self.spacing,
-            "columns": self.columns,
-            "page": self.page,
-            "dpi": self.dpi,
-            "shape": self.shape,
-            "dont_interlace": self.dont_interlace,
-            "file_format": self.file_format,
-            "stroke_width": self.stroke_width,
-            "stroke_color": self.stroke_color,
-            "fill_color": self.fill_color,
-            "background_color": self.background_color,
-            "equidistant": self.equidistant,
-            "filename": self.filename,
-            "footer": self.footer,
-            "dont_center": self.dont_center,
-            "number_of_dots": self.number_of_dots,
-        }
-        self.attribute_dict = attribute_dict
+        #  attribute_dict = {
+        #      "width": self.width,
+        #      "height": self.height,
+        #      "spacing": self.spacing,
+        #      "columns": self.columns,
+        #      "page": self.page,
+        #      "dpi": self.dpi,
+        #      "shape": self.shape,
+        #      "dont_interlace": self.dont_interlace,
+        #      "file_format": self.file_format,
+        #      "stroke_width": self.stroke_width,
+        #      "stroke_color": self.stroke_color,
+        #      "fill_color": self.fill_color,
+        #      "background_color": self.background_color,
+        #      "equidistant": self.equidistant,
+        #      "filename": self.filename,
+        #      "footer": self.footer,
+        #      "dont_center": self.dont_center,
+        #      "number_of_dots": self.number_of_dots,
+        #  }
+        self.attribute_dict = { key: getattr(self, key) for key in BASE_DEFAULTS }
+        #  self.attribute_dict = attribute_dict
         return self.attribute_dict
 

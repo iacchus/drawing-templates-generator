@@ -3,6 +3,7 @@ import glob
 from .defaults import (
         attribute_dict,
         DEFAULT_SHAPE,
+        BASE_DEFAULTS,
         MODE_DEFAULT
     )
 
@@ -52,22 +53,35 @@ def is_pair(var):
     return bool(var%2==0)
 
 
-def get_mode_default(option, shape=DEFAULT_SHAPE):
-    """Retorna o padrão de `option` para um `shape`, caindo no padrão global."""
-    mode_cfg = MODE_DEFAULT.get(shape, {})
-    if option in mode_cfg:
-        return mode_cfg[option]
-    return attribute_dict[option]
+#  def get_mode_default(option, shape=DEFAULT_SHAPE):
+#      """Retorna o padrão de `option` para um `shape`, caindo no padrão global."""
+#      mode_cfg = MODE_DEFAULT.get(shape, {})
+#      if option in mode_cfg:
+#          return mode_cfg[option]
+#      return attribute_dict[option]
 
+
+#  def resolve_options(shape=DEFAULT_SHAPE, **overrides):
+#      """Combina defaults globais, defaults do `shape` e valores explícitos (não None)."""
+#      if shape not in MODE_DEFAULT:
+#          raise ValueError(f"Unknown `shape`: {shape!r}")
+#
+#      resolved = {**attribute_dict, **MODE_DEFAULT[shape]}
+#      for key, value in overrides.items():
+#          if value is not None:
+#              resolved[key] = value
+#      return resolved
 
 def resolve_options(shape=DEFAULT_SHAPE, **overrides):
-    """Combina defaults globais, defaults do `shape` e valores explícitos (não None)."""
     if shape not in MODE_DEFAULT:
         raise ValueError(f"Unknown `shape`: {shape!r}")
 
-    resolved = {**attribute_dict, **MODE_DEFAULT[shape]}
+    unknown = set(overrides) - set(BASE_DEFAULTS)
+    if unknown:
+        raise TypeError(f"Unknown option(s): {', '.join(sorted(unknown))}")
+
+    resolved = {**BASE_DEFAULTS, **MODE_DEFAULT[shape]}
     for key, value in overrides.items():
         if value is not None:
             resolved[key] = value
     return resolved
-

@@ -2,47 +2,47 @@ import click
 
 from wand.image import PAPERSIZE_MAP
 
-from .defaults import (
-    DEFAULT_WIDTH,
-    DEFAULT_HEIGHT,
-    DEFAULT_SPACING,
-    DEFAULT_COLUMNS,
-    DEFAULT_PAGE,
-    #  DEFAULT_RESOLUTION,
-    DEFAULT_DPI,
-    #  DEFAULT_SHAPE,
-    #  DEFAULT_DONT_INTERLACE,
-    DEFAULT_NUMBER_OF_DOTS,
-    DEFAULT_FILE_FORMAT,
-    DEFAULT_STROKE_WIDTH,
-    DEFAULT_STROKE_COLOR,
-    DEFAULT_FILL_COLOR,
-    DEFAULT_BACKGROUND_COLOR,
-    #  DEFAULT_EQUIDISTANT,
-    DEFAULT_FILENAME,
-    DEFAULT_FOOTER,
-    #  DEFAULT_DONT_CENTER,
-    #  DEFAULT_JSON_OUTPUT,
-)
+#  from .defaults import (
+#      DEFAULT_WIDTH,
+#      DEFAULT_HEIGHT,
+#      DEFAULT_SPACING,
+#      DEFAULT_COLUMNS,
+#      DEFAULT_PAGE,
+#      #  DEFAULT_RESOLUTION,
+#      DEFAULT_DPI,
+#      #  DEFAULT_SHAPE,
+#      #  DEFAULT_DONT_INTERLACE,
+#      DEFAULT_NUMBER_OF_DOTS,
+#      DEFAULT_FILE_FORMAT,
+#      DEFAULT_STROKE_WIDTH,
+#      DEFAULT_STROKE_COLOR,
+#      DEFAULT_FILL_COLOR,
+#      DEFAULT_BACKGROUND_COLOR,
+#      #  DEFAULT_EQUIDISTANT,
+#      DEFAULT_FILENAME,
+#      DEFAULT_FOOTER,
+#      #  DEFAULT_DONT_CENTER,
+#      #  DEFAULT_JSON_OUTPUT,
+#  )
 
 
 width_option = click.option("--width",
                             type=int,
-                            default=DEFAULT_WIDTH,
+                            default=None,
                             metavar="<width>",
                             show_default=True,
                             help="Width for the generated png image")
 
 height_option = click.option("--height",
                              type=int,
-                             default=DEFAULT_HEIGHT,
+                             default=None,
                              metavar="<height>",
                              show_default=True,
                              help="Height for the generated png image")
 
 spacing_option = click.option("--spacing",
                               type=int,
-                              default=DEFAULT_SPACING,
+                              default=None,
                               metavar="<spacing>",
                               show_default=True,
                               help="Margin/padding between the shapes, "
@@ -50,14 +50,14 @@ spacing_option = click.option("--spacing",
 
 columns_option = click.option("--columns",
                               type=int,
-                              default=DEFAULT_COLUMNS,
+                              default=None,
                               metavar="<num_of_cols>",
                               show_default=True,
                               help="How many shapes to draw in a line")
 
 page_option = click.option("--page",
                            type=str,
-                           default=DEFAULT_PAGE,
+                           default=None,
                            metavar="<page_type>",
                            show_default=True,
                            help="Page format for pdf "
@@ -65,7 +65,7 @@ page_option = click.option("--page",
 
 dpi_option = click.option("--dpi",
                           type=int,
-                          default=DEFAULT_DPI,
+                          default=None,
                           metavar="<dpi_resolution>",
                           show_default=True,
                           help="Resolution for the PDF document")
@@ -116,7 +116,7 @@ equidistant_option = click.option("--equidistant/--no-equidistant",
 
 number_of_dots_option = click.option("--number-of-dots",
                               type=int,
-                              default=DEFAULT_NUMBER_OF_DOTS,
+                              default=None,
                               metavar="<number_of_dots>",
                               show_default=True,
                               help="[`dots` only] How many random dots to draw")
@@ -125,7 +125,7 @@ png_option = click.option("--png",
                           "file_format",
                           is_flag=True,
                           flag_value="png",
-                          default=DEFAULT_FILE_FORMAT,
+                          default=None,
                           show_default=True,
                           help="[format] Generates a png image "
                                "(for digital art)")
@@ -140,7 +140,7 @@ pdf_option = click.option("--pdf",
 
 #  fill_color_option = click.option("--fill-color",
 #                                   type=str,
-#                                   default=DEFAULT_FILL_COLOR,
+#                                   default=None,
 #                                   metavar="<color>",
 #                                   show_default=True,
 #                                   help="Color to fill the shapes (see below)"
@@ -155,7 +155,7 @@ fill_color_option = click.option("--fill-color",
 
 #  stroke_color_option = click.option("--stroke-color",
 #                                     type=str,
-#                                     default=DEFAULT_STROKE_COLOR,
+#                                     default=None,
 #                                     metavar="<color>",
 #                                     show_default=True,
 #                                     help="Color of the shapes' outline "
@@ -170,7 +170,7 @@ stroke_color_option = click.option("--stroke-color",
 
 #  background_color_option = click.option("--background-color",
 #                                         type=str,
-#                                         default=DEFAULT_BACKGROUND_COLOR,
+#                                         default=None,
 #                                         metavar="<color>",
 #                                         show_default=True,
 #                                         help="Background color of the page "
@@ -185,7 +185,7 @@ background_color_option = click.option("--background-color",
 
 #  stroke_width_option = click.option("--stroke-width",
 #                                     type=int,
-#                                     default=DEFAULT_STROKE_WIDTH,
+#                                     default=None,
 #                                     metavar="<width>",
 #                                     show_default=True,
 #                                     help="Width of the shapes' outline")
@@ -198,7 +198,7 @@ stroke_width_option = click.option("--stroke-width",
 
 filename_option = click.option("--filename",
                               type=str,
-                              default=DEFAULT_FILENAME,
+                              default=None,
                               metavar="<filename>",
                               show_default=False,
                               help="Choose a filename different from the "
@@ -209,7 +209,7 @@ footer_option = click.option("--footer",
                              is_flag=True,
                              flag_value=True,
                              show_default=True,
-                             default=DEFAULT_FOOTER,
+                             default=None,
                              help="Show footer")
 
 

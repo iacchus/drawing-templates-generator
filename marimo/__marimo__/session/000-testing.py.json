@@ -14,7 +14,14 @@
     {
       "id": "QmOD",
       "code_hash": "6478411e436262a9e5e1767532f45603",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
