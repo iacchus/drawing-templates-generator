@@ -6,6 +6,7 @@ DEBUG = True if os.environ.get("DEBUG") else False
 from wand.image import Image
 from wand.drawing import Drawing
 #  from wand.color import Color
+from wand.image import PAPERSIZE_MAP
 
 from .misc import (
         ATTRIBUTES,
@@ -93,6 +94,7 @@ class DrawingTemplatesGenerator:
                  json_output=DEFAULT_JSON,
                  dpi=None):
 
+
         resolved = resolve_options(
                 shape=shape,
                 dont_interlace=dont_interlace,
@@ -111,6 +113,13 @@ class DrawingTemplatesGenerator:
         line_size = self.line_size
         lines = self.lines
 
+        if file_format == "pdf" and dpi:
+            resolution_factor = dpi / 72
+            self.resolution_factor = resolution_factor
+            page_w, page_h = PAPERSIZE_MAP[page]  # this size is for 72dpi
+            width = int(page_w * resolution_factor)
+            height = int(page_h * resolution_factor)
+
         self.width = width
         self.height = height
         self.spacing = spacing
@@ -119,9 +128,7 @@ class DrawingTemplatesGenerator:
         self.resolution = resolution
         self.shape = shape
 
-        #  self.dont_interlace = dont_interlace
         self.dont_interlace = resolved["dont_interlace"]
-        print(self.dont_interlace)
         self.interlace = not self.dont_interlace
 
         self.file_format = file_format
@@ -131,9 +138,7 @@ class DrawingTemplatesGenerator:
         self.fill_color = fill_color
         self.background_color = background_color
 
-        #  self.equidistant = equidistant
         self.equidistant = resolved["equidistant"]
-        #  self.number_of_dots = number_of_dots
         self.number_of_dots = resolved["number_of_dots"]
         self.filename = filename
         self.footer = footer
