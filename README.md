@@ -1,5 +1,20 @@
 ## drawing-templates-generator
 
+### Features
+
+* Three modes: `square`, `circle` and `dots`.
+* Generates a template with squares or circles (for Loomis' style heads).
+* Generates a sheet with random dots for risk practicing.
+* Generates PNG, for digital art.
+* Generates PDF, for printing the template.
+* PDF paper size can be changed via a set of predefined sizes.
+* Colors can be changed (fill, outline and background).
+* Template's margin/padding can be changed.
+
+### More examples
+
+For fore examples, check our [wiki](https://github.com/iacchus/drawing-templates-generator/wiki)
+
 ### Dependencies
 
 * python 3 with pip
@@ -66,17 +81,6 @@ drawing-templates-generator dots --number-of-dots 12 --stroke-width 3
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/dots-000.png?raw=true)
 
 ---
-
-### Features
-
-* Three modes: `square`, `circle` and `dots`.
-* Generates a template with squares or circles (for Loomis' style heads).
-* Generates a sheet with random dots for risk practicing.
-* Generates PNG, for digital art.
-* Generates PDF, for printing the template.
-* PDF paper size can be changed via a set of predefined sizes.
-* Colors can be changed (fill, outline and background).
-* Template's margin/padding can be changed.
 
 ### Usage
 
