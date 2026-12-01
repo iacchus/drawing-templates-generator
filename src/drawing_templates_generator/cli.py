@@ -39,7 +39,9 @@ from . import DrawingTemplatesGenerator
 
 DEBUG = True if os.environ.get("DEBUG") else False
 
+
 def _run_template(shape, **kwargs):
+    print(f"from cli: {kwargs}")
 
     dtg = DrawingTemplatesGenerator(shape=shape, **kwargs)
 
