@@ -57,42 +57,26 @@ from .defaults import (
 
 class DrawingTemplatesGenerator:
 
-    #  def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
-    #               spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
-    #               page=DEFAULT_PAGE,
-    #               resolution=DEFAULT_RESOLUTION, shape=DEFAULT_SHAPE,
-    #               dont_interlace=DEFAULT_DONT_INTERLACE,
-    #               file_format=DEFAULT_FILE_FORMAT,
-    #               stroke_width=DEFAULT_STROKE_WIDTH,
-    #               stroke_color=DEFAULT_STROKE_COLOR,
-    #               fill_color=DEFAULT_FILL_COLOR,
-    #               background_color=DEFAULT_BACKGROUND_COLOR,
-    #               equidistant=DEFAULT_EQUIDISTANT,
-    #               number_of_dots=DEFAULT_NUMBER_OF_DOTS,
-    #               filename=DEFAULT_FILENAME,
-    #               footer=DEFAULT_FOOTER,
-    #               dont_center=DEFAULT_DONT_CENTER,
-    #               json_output=DEFAULT_JSON,
-    #               dpi=None):
-    #               #  json_output=DEFAULT_JSON, **kwargs):
-    #  def __init__(self, **kwargs):
-        #  print(kwargs)
-    #  def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
-    #               spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
-    #               page=DEFAULT_PAGE, dpi=DEFAULT_DPI,
-    #               shape=DEFAULT_SHAPE, dont_interlace=None,
-    #               file_format=DEFAULT_FILE_FORMAT,
-    #               stroke_width=None,
-    #               stroke_color=None,
-    #               fill_color=None,
-    #               background_color=None,
-    #               equidistant=None,
-    #               number_of_dots=None,
-    #               filename=DEFAULT_FILENAME,
-    #               footer=DEFAULT_FOOTER,
-    #               dont_center=None,
-    #               json_output=None,
-    #               ):
+    width: int
+    height: int
+    spacing: int
+    columns: int
+    page: str
+    dpi: int
+    shape: str
+    dont_interlace: bool
+    file_format: str
+    stroke_width: int | float
+    stroke_color: str
+    fill_color: str
+    background_color: str
+    equidistant: bool
+    number_of_dots: int
+    filename: str
+    footer: bool
+    dont_center: bool
+    json_output: bool
+
 
     def __init__(self,
                  width=None,
@@ -116,32 +100,40 @@ class DrawingTemplatesGenerator:
                  json_output=None,
              ):
 
-        params = {k: v for k, v in locals().items() if k != "self"}
+        params = {k: v for k, v in locals().items() if k != "self"}  # jic i forget adding below
         resolved = resolve_options(**params)
+
+        resolved = resolve_options(
+                 width=width,
+                 height=height,
+                 spacing=spacing,
+                 columns=columns,
+                 page=page,
+                 dpi=dpi,
+                 shape=shape,
+                 dont_interlace=dont_interlace,
+                 file_format=file_format,
+                 stroke_width=stroke_width,
+                 stroke_color=stroke_color,
+                 fill_color=fill_color,
+                 background_color=background_color,
+                 equidistant=equidistant,
+                 number_of_dots=number_of_dots,
+                 filename=filename,
+                 footer=footer,
+                 dont_center=dont_center,
+                 json_output=json_output,
+             )
 
         for key, value in resolved.items():
             setattr(self, key, value)
-
-        #  resolved = resolve_options(
-        #          shape=shape,
-        #          stroke_width=stroke_width,
-        #          stroke_color=stroke_color,
-        #          fill_color=fill_color,
-        #          background_color=background_color,
-        #          dont_interlace=dont_interlace,
-        #          equidistant=equidistant,
-        #          number_of_dots=number_of_dots,
-        #          dont_center=dont_center,
-        #          json_output=json_output,
-        #          )
-
 
         if self.file_format == "pdf" and self.dpi:
             resolution_factor = self.dpi / 72
             self.resolution_factor = resolution_factor
             page_w, page_h = PAPERSIZE_MAP[self.page]  # this size is for 72dpi
-            width = int(page_w * resolution_factor)
-            height = int(page_h * resolution_factor)
+            self.width = int(page_w * resolution_factor)
+            self.height = int(page_h * resolution_factor)
 
         #  self.width = width
         #  self.height = height
@@ -322,21 +314,21 @@ class DrawingTemplatesGenerator:
                 continue
 
 
-            sq2 = get_square_geometry(**square_data,
-                                                  dont_interlace=dont_interlace,
-                                                  line_size=line_size,
-                                                  equidistant=equidistant,
-                                                  vertical_offset=vertical_offset)
-            circ2 = {
-                    "origin": (
-                        (sq2['left']+sq2['right']) / 2,
-                        (sq2['top']+sq2['bottom']) / 2,
-                    ),
-                    "perimeter": (
-                        (sq2['left']+sq2['right']) / 2,
-                        sq2['top'],
-                    ),
-            }
+            #  sq2 = get_square_geometry(**square_data,
+            #                                        dont_interlace=dont_interlace,
+            #                                        line_size=line_size,
+            #                                        equidistant=equidistant,
+            #                                        vertical_offset=vertical_offset)
+            #  circ2 = {
+            #          "origin": (
+            #              (sq2['left']+sq2['right']) / 2,
+            #              (sq2['top']+sq2['bottom']) / 2,
+            #          ),
+            #          "perimeter": (
+            #              (sq2['left']+sq2['right']) / 2,
+            #              sq2['top'],
+            #          ),
+            #  }
 
             circle_geometry = get_circle_geometry(**square_data,
                                                   dont_interlace=dont_interlace,
