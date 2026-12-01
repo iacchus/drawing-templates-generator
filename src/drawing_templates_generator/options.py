@@ -26,7 +26,7 @@ from .defaults import (
     DEFAULT_JSON,
 )
 
-from .defaults import get_mode_default
+from .misc import get_mode_default
 
 
 #  WIDTH = 1200
@@ -102,40 +102,42 @@ square_option = click.option("--square",
                              show_default=True,
                              help="[shape] Use squares as shape")
 
-dont_interlace_option = click.option("--interlace/--dont-interlace", "dont_interlace_flag",
-                             is_flag=True,
-                             flag_value=True,
-                             default=DEFAULT_DONT_INTERLACE,
-                             show_default=True,
-                             help="[--circle only] Don't interlace when using "
-                                  "circles as shape; align all lines instead")
-
-square_dont_interlace_option = click.option("--interlace/--dont-interlace", "dont_interlace_flag",
-                             is_flag=True,
-                             flag_value=True,
-                             default=None,
-                             show_default=True,
-                             help="[--circle only] Don't interlace when using "
-                                  "circles as shape; align all lines instead")
-
-circle_dont_interlace_option = click.option("--interlace/--dont-interlace", "dont_interlace_flag",
-                             is_flag=True,
-                             flag_value=True,
-                             default=None,
-                             show_default=True,
-                             help="[--circle only] Don't interlace when using "
-                                  "circles as shape; align all lines instead")
-
-equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant_flag",
-                             is_flag=True,
-                             flag_value=True,
+dont_interlace_option = click.option("--dont-interlace/--interlace", "dont_interlace",
+                             #  is_flag=True,
                              #  flag_value=True,
-                             default=DEFAULT_EQUIDISTANT,
+                             #  default=DEFAULT_DONT_INTERLACE,
+                             default=None,
+                             show_default=True,
+                             help="[--circle only] Don't interlace when using "
+                                  "circles as shape; align all lines instead")
+
+square_dont_interlace_option = click.option("--dont-interlace/--interlace", "dont_interlace",
+                             #  is_flag=True,
+                             #  flag_value=True,
+                             default=None,
+                             show_default=True,
+                             help="[--circle only] Don't interlace when using "
+                                  "circles as shape; align all lines instead")
+
+circle_dont_interlace_option = click.option("--dont-interlace/--interlace", "dont_interlace",
+                             #  is_flag=True,
+                             #  flag_value=True,
+                             default=None,
+                             show_default=True,
+                             help="[--circle only] Don't interlace when using "
+                                  "circles as shape; align all lines instead")
+
+equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant",
+                             #  is_flag=True,
+                             #  flag_value=True,
+                             #  flag_value=True,
+                             #  default=DEFAULT_EQUIDISTANT,
+                             default=None,
                              show_default=True,
                              help="[--circle only] Make circles' origins "
                                   "equidistant with the line below.")
 
-square_equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant_flag",
+square_equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant",
                              #  is_flag=True,
                              #  flag_value=True,
                              #  flag_value=True,
@@ -144,7 +146,7 @@ square_equidistant_option = click.option("--equidistant/--no-equidistant", "equi
                              help="[--circle only] Make circles' origins "
                                   "equidistant with the line below.")
 
-circle_equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant_flag",
+circle_equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant",
                              #  is_flag=True,
                              #  flag_value=True,
                              #  flag_value=True,
@@ -162,19 +164,19 @@ circle_equidistant_option = click.option("--equidistant/--no-equidistant", "equi
 #                               help="[--circle only] Make circles' origins "
 #                                    "equidistant with the line below.")
 #
-circle_option = click.option("--circle",
-                             "shape",
-                             is_flag=True,
-                             flag_value="circle",
-                             show_default=True,
-                             help="[shape] Use circles as shape")
+#  circle_option = click.option("--circle",
+#                               "shape",
+#                               is_flag=True,
+#                               flag_value="circle",
+#                               show_default=True,
+#                               help="[shape] Use circles as shape")
 
-dots_option = click.option("--dots",
-                             "shape",
-                             is_flag=True,
-                             flag_value="dots",
-                             show_default=True,
-                             help="[shape] Use random dots as shape")
+#  dots_option = click.option("--dots",
+#                               "shape",
+#                               is_flag=True,
+#                               flag_value="dots",
+#                               show_default=True,
+#                               help="[shape] Use random dots as shape")
 
 number_of_dots_option = click.option("--number-of-dots",
                               type=int,
@@ -248,20 +250,22 @@ footer_option = click.option("--footer",
                              help="Show footer")
 
 
-dont_center_option = click.option("--dont-center", "dont_center_flag",
-                                  is_flag=True,
-                                  flag_value=True,
-                                  default=DEFAULT_DONT_CENTER,
+dont_center_option = click.option("--dont-center/--center", "dont_center",
+                                  #  is_flag=True,
+                                  #  flag_value=True,
+                                  #  default=DEFAULT_DONT_CENTER,
+                                  default=None,
                                   show_default=True,
                                   help="Don't center the content vertically "
                                        "(align the content to top, leaving the "
                                        "whitespace below)")
 
 
-json_option = click.option("--json", "json_flag",
-                             is_flag=True,
-                             flag_value=True,
-                             default=DEFAULT_JSON,
+json_option = click.option("--json/--no-json", "json_output",
+                             #  is_flag=True,
+                             #  flag_value=True,
+                             #  default=DEFAULT_JSON,
+                             default=None,
                              show_default=True,
                              help="Output parameters as json")
 

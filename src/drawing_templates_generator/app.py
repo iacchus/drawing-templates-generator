@@ -51,22 +51,26 @@ from .defaults import (
 
 class DrawingTemplatesGenerator:
 
-    def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
-                 spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
-                 page=DEFAULT_PAGE,
-                 resolution=DEFAULT_RESOLUTION, shape=DEFAULT_SHAPE,
-                 dont_interlace=DEFAULT_DONT_INTERLACE,
-                 file_format=DEFAULT_FILE_FORMAT,
-                 stroke_width=DEFAULT_STROKE_WIDTH,
-                 stroke_color=DEFAULT_STROKE_COLOR,
-                 fill_color=DEFAULT_FILL_COLOR,
-                 background_color=DEFAULT_BACKGROUND_COLOR,
-                 equidistant=DEFAULT_EQUIDISTANT,
-                 number_of_dots=DEFAULT_NUMBER_OF_DOTS,
-                 filename=DEFAULT_FILENAME,
-                 footer=DEFAULT_FOOTER,
-                 dont_center=DEFAULT_DONT_CENTER,
-                 json_output=DEFAULT_JSON, **kwargs):
+    #  def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
+    #               spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
+    #               page=DEFAULT_PAGE,
+    #               resolution=DEFAULT_RESOLUTION, shape=DEFAULT_SHAPE,
+    #               dont_interlace=DEFAULT_DONT_INTERLACE,
+    #               file_format=DEFAULT_FILE_FORMAT,
+    #               stroke_width=DEFAULT_STROKE_WIDTH,
+    #               stroke_color=DEFAULT_STROKE_COLOR,
+    #               fill_color=DEFAULT_FILL_COLOR,
+    #               background_color=DEFAULT_BACKGROUND_COLOR,
+    #               equidistant=DEFAULT_EQUIDISTANT,
+    #               number_of_dots=DEFAULT_NUMBER_OF_DOTS,
+    #               filename=DEFAULT_FILENAME,
+    #               footer=DEFAULT_FOOTER,
+    #               dont_center=DEFAULT_DONT_CENTER,
+    #               json_output=DEFAULT_JSON,
+    #               dpi=None):
+    #               #  json_output=DEFAULT_JSON, **kwargs):
+    def __init__(self, **kwargs):
+        print(kwargs)
 
         self.square_size = get_square_size(page_size=width, spacing=spacing,
                                            columns=columns)
