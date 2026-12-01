@@ -279,46 +279,46 @@ https://imagemagick.org/script/color.php
 <https://github.com/iacchus/drawing-templates-generator>
 """
 
-COMMON_OPTIONS = [
-    width_option,
-    height_option,
-    spacing_option,
-    columns_option,
-    page_option,
-    dpi_option,
-    png_option,
-    pdf_option,
-    stroke_width_option,
-    stroke_color_option,
-    fill_color_option,
-    background_color_option,
-    filename_option,
-    footer_option,
-    dont_center_option,
-    json_option,
-]
+#  COMMON_OPTIONS = [
+#      width_option,
+#      height_option,
+#      spacing_option,
+#      columns_option,
+#      page_option,
+#      dpi_option,
+#      png_option,
+#      pdf_option,
+#      stroke_width_option,
+#      stroke_color_option,
+#      fill_color_option,
+#      background_color_option,
+#      filename_option,
+#      footer_option,
+#      dont_center_option,
+#      json_option,
+#  ]
 
-def apply_options(options):
-    def decorator(func):
-        for option in reversed(options):
-            func = option(func)
-        return func
-    return decorator
+#  def apply_options(options):
+#      def decorator(func):
+#          for option in reversed(options):
+#              func = option(func)
+#          return func
+#      return decorator
 
-def make_equidistant_option(shape):
-    return click.option(
-        "--equidistant/--no-equidistant",
-        "equidistant",
-        default=get_mode_default("equidistant", shape),
-        show_default=True,
-        help="Make circles' origins equidistant with the line below.",
-    )
+#  def make_equidistant_option(shape):
+#      return click.option(
+#          "--equidistant/--no-equidistant",
+#          "equidistant",
+#          default=get_mode_default("equidistant", shape),
+#          show_default=True,
+#          help="Make circles' origins equidistant with the line below.",
+#      )
 
-def make_dont_interlace_option(shape):
-    return click.option(
-        "--dont-interlace/--interlace",
-        "dont_interlace",
-        default=get_mode_default("dont_interlace", shape),
-        show_default=True,
-        help="Don't interlace shapes; align all lines instead.",
-    )
+#  def make_dont_interlace_option(shape):
+#      return click.option(
+#          "--dont-interlace/--interlace",
+#          "dont_interlace",
+#          default=get_mode_default("dont_interlace", shape),
+#          show_default=True,
+#          help="Don't interlace shapes; align all lines instead.",
+#      )

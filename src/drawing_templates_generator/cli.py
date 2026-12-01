@@ -13,9 +13,6 @@ from .options import (
         columns_option,
         page_option,
         dpi_option,
-        square_option,
-        circle_option,
-        dots_option,
         number_of_dots_option,
         dont_interlace_option,
         square_dont_interlace_option,
@@ -36,12 +33,6 @@ from .options import (
         epilog
         )
 
-from .options import apply_options, COMMON_OPTIONS
-
-from .options import (
-        make_dont_interlace_option,
-        make_equidistant_option
-        )
 
 from . import DrawingTemplatesGenerator
 
@@ -76,7 +67,7 @@ def _run_template(shape, **kwargs):
     #      width = int(page_w * resolution_factor)
     #      height = int(page_h * resolution_factor)
 
-    dtg = DrawingTemplatesGenerator(**kwargs)
+    dtg = DrawingTemplatesGenerator(shape=shape, **kwargs)
     #  dtg = DrawingTemplatesGenerator(width=width,
     #                 height=height,
     #                 spacing=spacing,
@@ -122,18 +113,12 @@ def generate_template():
     pass
 
 @generate_template.command("square")
-@make_dont_interlace_option("square")
-@make_equidistant_option("square")
-#  @apply_options(COMMON_OPTIONS)
 @width_option
 @height_option
 @spacing_option
 @columns_option
 @page_option
 @dpi_option
-@square_option
-@circle_option
-@dots_option
 @number_of_dots_option
 @square_dont_interlace_option
 @square_equidistant_option
@@ -151,16 +136,12 @@ def square_cmd(**kwargs):
     _run_template(shape="square", **kwargs)
 
 @generate_template.command("circle")
-#  @apply_options(COMMON_OPTIONS)
 @width_option
 @height_option
 @spacing_option
 @columns_option
 @page_option
 @dpi_option
-@square_option
-@circle_option
-@dots_option
 @number_of_dots_option
 @circle_dont_interlace_option
 @circle_equidistant_option
@@ -174,22 +155,16 @@ def square_cmd(**kwargs):
 @footer_option
 @dont_center_option
 @json_option
-#  @make_dont_interlace_option("circle")
-#  @make_equidistant_option("circle")
 def circle_cmd(**kwargs):
     _run_template(shape="circle", **kwargs)
 
 @generate_template.command("dots")
-#  @apply_options(COMMON_OPTIONS)
 @width_option
 @height_option
 @spacing_option
 @columns_option
 @page_option
 @dpi_option
-@square_option
-@circle_option
-@dots_option
 @number_of_dots_option
 @circle_dont_interlace_option
 @circle_equidistant_option
