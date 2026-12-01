@@ -8,7 +8,8 @@ from .defaults import (
     DEFAULT_SPACING,
     DEFAULT_COLUMNS,
     DEFAULT_PAGE,
-    DEFAULT_RESOLUTION,
+    #  DEFAULT_RESOLUTION,
+    DEFAULT_DPI,
     DEFAULT_SHAPE,
     DEFAULT_DONT_INTERLACE,
     DEFAULT_NUMBER_OF_DOTS,
@@ -21,7 +22,7 @@ from .defaults import (
     DEFAULT_FILENAME,
     DEFAULT_FOOTER,
     DEFAULT_DONT_CENTER,
-    DEFAULT_JSON,
+    DEFAULT_JSON_OUTPUT,
 )
 
 
@@ -64,7 +65,7 @@ page_option = click.option("--page",
 
 dpi_option = click.option("--dpi",
                           type=int,
-                          default=DEFAULT_RESOLUTION,
+                          default=DEFAULT_DPI,
                           metavar="<dpi_resolution>",
                           show_default=True,
                           help="Resolution for the PDF document")
