@@ -14,6 +14,12 @@
     {
       "id": "QmOD",
       "code_hash": "6478411e436262a9e5e1767532f45603",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "tBFk",
+      "code_hash": "733069eebd628a837595272aa2aab4d6",
       "outputs": [
         {
           "type": "data",
@@ -22,12 +28,6 @@
           }
         }
       ],
-      "console": []
-    },
-    {
-      "id": "tBFk",
-      "code_hash": "29d92ebc4b16db2abda7fba857cebed4",
-      "outputs": [],
       "console": []
     },
     {
@@ -72,37 +72,6 @@
     {
       "id": "OMLe",
       "code_hash": "b81be7f2e9ae8a22c3363cfef7793180",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "IDBS",
-      "code_hash": "f57b7a04ddb2bf4410790774eaf1ca56",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<pre class='text-xs'>0.5</pre>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "fCxI",
-      "code_hash": null,
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "mfKx",
-      "code_hash": null,
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "AVey",
-      "code_hash": null,
       "outputs": [],
       "console": []
     }

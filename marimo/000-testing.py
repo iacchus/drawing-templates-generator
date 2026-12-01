@@ -21,8 +21,8 @@ def _():
 @app.cell
 def _():
     attributes = {
-        "width": 1920,
-        "height": 1080,
+        "width": 1024,
+        "height":768,
         "columns": 11,
         "spacing": 0,
         "stroke_width": 0.5,
@@ -34,7 +34,7 @@ def _():
 
 
 @app.cell
-def _(DrawingTemplatesGenerator, attributes):
+def _(DrawingTemplatesGenerator, attributes: dict[str, float | int | str]):
     dtg = DrawingTemplatesGenerator(shape="circle", **attributes)
     return (dtg,)
 
@@ -52,26 +52,6 @@ def _(dtg):
 @app.cell
 def _(dtg, mo):
     mo.image(dtg.png)
-
-
-@app.cell
-def _(dtg):
-    dtg.stroke_width
-
-
-@app.cell
-def _():
-    return
-
-
-@app.cell
-def _():
-    return
-
-
-@app.cell
-def _():
-    return
 
 
 if __name__ == "__main__":
