@@ -11,7 +11,7 @@ Width: {width}
 Height: {height}
 Spacing: {spacing}
 Columns: {columns}
-Resolution: {resolution}
+DPI: {dpi}
 Shape: {shape}
 Don't Interlace: {dont_interlace}
 File Format: {file_format}

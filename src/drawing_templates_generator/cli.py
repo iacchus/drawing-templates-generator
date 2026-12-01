@@ -29,7 +29,7 @@ from .options import (
         filename_option,
         footer_option,
         dont_center_option,
-        json_option,
+        json_output_option,
         main_epilog,
         epilog,
         )
@@ -41,8 +41,6 @@ DEBUG = True if os.environ.get("DEBUG") else False
 
 
 def _run_template(shape, **kwargs):
-    print(f"from cli: {kwargs}")
-
     dtg = DrawingTemplatesGenerator(shape=shape, **kwargs)
 
     dtg.do_draw()
@@ -74,8 +72,8 @@ def generate_template():
 @columns_option
 @page_option
 @dpi_option
-@square_dont_interlace_option
-@square_equidistant_option
+@dont_interlace_option
+@equidistant_option
 @png_option
 @pdf_option
 @stroke_width_option
@@ -85,7 +83,7 @@ def generate_template():
 @filename_option
 @footer_option
 @dont_center_option
-@json_option
+@json_output_option
 def square_cmd(**kwargs):
     _run_template(shape="square", **kwargs)
 
@@ -97,8 +95,8 @@ def square_cmd(**kwargs):
 @columns_option
 @page_option
 @dpi_option
-@circle_dont_interlace_option
-@circle_equidistant_option
+@dont_interlace_option
+@equidistant_option
 @png_option
 @pdf_option
 @stroke_width_option
@@ -108,7 +106,7 @@ def square_cmd(**kwargs):
 @filename_option
 @footer_option
 @dont_center_option
-@json_option
+@json_output_option
 def circle_cmd(**kwargs):
     _run_template(shape="circle", **kwargs)
 
@@ -129,8 +127,8 @@ def circle_cmd(**kwargs):
 @background_color_option
 @filename_option
 @footer_option
-@dont_center_option
-@json_option
+#  @dont_center_option
+@json_output_option
 def dots_cmd(**kwargs):
     _run_template(shape="dots", **kwargs)
 

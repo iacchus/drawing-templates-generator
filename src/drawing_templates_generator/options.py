@@ -65,60 +65,60 @@ page_option = click.option("--page",
 dpi_option = click.option("--dpi",
                           type=int,
                           default=DEFAULT_RESOLUTION,
-                          metavar="<resolution>",
+                          metavar="<dpi_resolution>",
                           show_default=True,
-                          help="Resolution for the pdf "
-                               "document")  # 72, 288 etc
+                          help="Resolution for the PDF document")
+                               # 72, 288 etc
 
 
 dont_interlace_option = click.option("--dont-interlace/--interlace",
                                      "dont_interlace",
                              default=None,
                              show_default=True,
-                             help="[--circle only] Don't interlace when using "
+                             help="[`circle` only] Don't interlace when using "
                                   "circles as shape; align all lines instead")
 
-square_dont_interlace_option = click.option("--dont-interlace/--interlace",
-                                            "dont_interlace",
-                             default=None,
-                             show_default=True,
-                             help="[--circle only] Don't interlace when using "
-                                  "circles as shape; align all lines instead")
+#  square_dont_interlace_option = click.option("--dont-interlace/--interlace",
+#                                              "dont_interlace",
+#                               default=None,
+#                               show_default=True,
+#                               help="[--circle only] Don't interlace when using "
+#                                    "circles as shape; align all lines instead")
 
-circle_dont_interlace_option = click.option("--dont-interlace/--interlace",
-                                            "dont_interlace",
-                             default=None,
-                             show_default=True,
-                             help="[--circle only] Don't interlace when using "
-                                  "circles as shape; align all lines instead")
+#  circle_dont_interlace_option = click.option("--dont-interlace/--interlace",
+#                                              "dont_interlace",
+#                               default=None,
+#                               show_default=True,
+#                               help="[--circle only] Don't interlace when using "
+#                                    "circles as shape; align all lines instead")
 
 equidistant_option = click.option("--equidistant/--no-equidistant",
                                   "equidistant",
                              default=None,
                              show_default=True,
-                             help="[--circle only] Make circles' origins "
+                             help="[`circle` only] Make circles' origins "
                                   "equidistant with the line below.")
 
-square_equidistant_option = click.option("--equidistant/--no-equidistant",
-                                         "equidistant",
-                             default=None,
-                             show_default=True,
-                             help="[--circle only] Make circles' origins "
-                                  "equidistant with the line below.")
+#  square_equidistant_option = click.option("--equidistant/--no-equidistant",
+#                                           "equidistant",
+#                               default=None,
+#                               show_default=True,
+#                               help="[--circle only] Make circles' origins "
+#                                    "equidistant with the line below.")
 
-circle_equidistant_option = click.option("--equidistant/--no-equidistant",
-                                         "equidistant",
-                             default=None,
-                             show_default=True,
-                             help="[--circle only] Make circles' origins "
-                                  "equidistant with the line below.")
+#  circle_equidistant_option = click.option("--equidistant/--no-equidistant",
+#                                           "equidistant",
+#                               default=None,
+#                               show_default=True,
+#                               help="[--circle only] Make circles' origins "
+#                                    "equidistant with the line below.")
 
 number_of_dots_option = click.option("--number-of-dots",
                               type=int,
                               default=DEFAULT_NUMBER_OF_DOTS,
                               metavar="<number_of_dots>",
                               show_default=True,
-                              help="[--dots only] How many random dots to draw")
+                              help="[`dots` only] How many random dots to draw")
 
 png_option = click.option("--png",
                           "file_format",
@@ -193,10 +193,10 @@ dont_center_option = click.option("--dont-center/--center", "dont_center",
                                        "whitespace below)")
 
 
-json_option = click.option("--json/--no-json", "json_output",
-                             default=None,
-                             show_default=True,
-                             help="Output parameters as json")
+json_output_option = click.option("--json-output/--no-json-output", "json_output",
+                                  default=None,
+                                  show_default=True,
+                                  help="Output parameters as JSON")
 
 
 main_epilog = f"""

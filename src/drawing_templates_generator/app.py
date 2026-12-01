@@ -38,6 +38,7 @@ from .defaults import (
     DEFAULT_COLUMNS,
     DEFAULT_PAGE,
     DEFAULT_RESOLUTION,
+    DEFAULT_DPI,
     DEFAULT_SHAPE,
     DEFAULT_DONT_INTERLACE,
     DEFAULT_NUMBER_OF_DOTS,
@@ -78,9 +79,9 @@ class DrawingTemplatesGenerator:
         #  print(kwargs)
     def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
                  spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
-                 page=DEFAULT_PAGE,
-                 resolution=DEFAULT_RESOLUTION, shape=DEFAULT_SHAPE,
-                 dont_interlace=None,
+                 page=DEFAULT_PAGE, dpi=DEFAULT_DPI,
+                 #  resolution=DEFAULT_RESOLUTION, dpi=DEFAULT_DPI,
+                 shape=DEFAULT_SHAPE, dont_interlace=None,
                  file_format=DEFAULT_FILE_FORMAT,
                  stroke_width=DEFAULT_STROKE_WIDTH,
                  stroke_color=DEFAULT_STROKE_COLOR,
@@ -91,27 +92,19 @@ class DrawingTemplatesGenerator:
                  filename=DEFAULT_FILENAME,
                  footer=DEFAULT_FOOTER,
                  dont_center=DEFAULT_DONT_CENTER,
-                 json_output=DEFAULT_JSON,
-                 dpi=None):
+                 json_output=None,
+                 ):
 
 
         resolved = resolve_options(
                 shape=shape,
                 dont_interlace=dont_interlace,
                 equidistant=equidistant,
-                number_of_dots=number_of_dots
+                number_of_dots=number_of_dots,
+                dont_center=dont_center,
+                json_output=json_output,
                 )
 
-        self.square_size = get_square_size(page_size=width, spacing=spacing,
-                                           columns=columns)
-
-        self.line_size = get_line_size(self.square_size, spacing, equidistant)
-
-        self.lines = get_max_lines(page_height=height, spacing=spacing,
-                                   line_size=self.line_size)
-
-        line_size = self.line_size
-        lines = self.lines
 
         if file_format == "pdf" and dpi:
             resolution_factor = dpi / 72
@@ -125,7 +118,8 @@ class DrawingTemplatesGenerator:
         self.spacing = spacing
         self.columns = columns
         self.page = page
-        self.resolution = resolution
+        self.dpi = dpi
+        #  self.resolution = resolution
         self.shape = shape
 
         self.dont_interlace = resolved["dont_interlace"]
@@ -154,6 +148,19 @@ class DrawingTemplatesGenerator:
         self.drawing.stroke_color = stroke_color
         self.drawing.stroke_width = stroke_width
 
+        dont_center = resolved["dont_center"]
+
+        self.square_size = get_square_size(page_size=width, spacing=spacing,
+                                           columns=columns)
+
+        self.line_size = get_line_size(self.square_size, spacing, equidistant)
+
+        self.lines = get_max_lines(page_height=height, spacing=spacing,
+                                   line_size=self.line_size)
+
+        square_size = self.square_size
+        line_size = self.line_size
+        lines = self.lines
 
         if dont_center:
             self.vertical_offset = 0
@@ -358,7 +365,8 @@ class DrawingTemplatesGenerator:
             "height": self.height,
             "spacing": self.spacing,
             "columns": self.columns,
-            "resolution": self.resolution,
+            #  "resolution": self.resolution,
+            "dpi": self.dpi,
             "shape": self.shape,
             "dont_interlace": self.dont_interlace,
             "file_format": self.file_format,

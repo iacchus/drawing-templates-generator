@@ -4,18 +4,21 @@ MODE_DEFAULT = {
         "shape": "square",
         "equidistant": False,
         "dont_interlace": True,
+        "dont_center": False,
         },
 
     "circle": {
         "shape": "circle",
         "equidistant": True,
         "dont_interlace": False,
+        "dont_center": False,
         },
 
     "dots": {
         "shape": "dots",
         "stroke_width": 2,
         "number_of_dots": 6,
+        "dont_center": False,
         }
     }
 
@@ -24,7 +27,8 @@ DEFAULT_HEIGHT = 2000
 DEFAULT_SPACING = 11
 DEFAULT_COLUMNS = 6
 DEFAULT_PAGE = "a4"
-DEFAULT_RESOLUTION = 288
+#  DEFAULT_RESOLUTION = 288
+DEFAULT_DPI = 288
 DEFAULT_SHAPE = "square"
 DEFAULT_DONT_INTERLACE = None
 DEFAULT_NUMBER_OF_DOTS = 6
@@ -39,7 +43,7 @@ DEFAULT_EQUIDISTANT = None
 DEFAULT_FILENAME = ""
 DEFAULT_FOOTER = ""
 DEFAULT_DONT_CENTER = False
-DEFAULT_JSON = False
+DEFAULT_JSON_OUTPUT = False
 
 
 attribute_dict = {
@@ -48,7 +52,8 @@ attribute_dict = {
     "spacing": DEFAULT_SPACING,
     "columns": DEFAULT_COLUMNS,
     "page": DEFAULT_PAGE,
-    "resolution": DEFAULT_RESOLUTION,
+    #  "resolution": DEFAULT_RESOLUTION,
+    "dpi": DEFAULT_DPI,
     "shape": DEFAULT_SHAPE,
     "dont_interlace": DEFAULT_DONT_INTERLACE,
     "file_format": DEFAULT_FILE_FORMAT,
@@ -60,6 +65,7 @@ attribute_dict = {
     "filename": DEFAULT_FILENAME,
     "footer": DEFAULT_FOOTER,
     "dont_center": DEFAULT_DONT_CENTER,
-    "number_of_dots": DEFAULT_NUMBER_OF_DOTS
+    "number_of_dots": DEFAULT_NUMBER_OF_DOTS,
+    "json_output": DEFAULT_JSON_OUTPUT
 }
 
