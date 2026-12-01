@@ -66,7 +66,7 @@ class DrawingTemplatesGenerator:
                  filename=DEFAULT_FILENAME,
                  footer=DEFAULT_FOOTER,
                  dont_center=DEFAULT_DONT_CENTER,
-                 json_output=DEFAULT_JSON):
+                 json_output=DEFAULT_JSON, **kwargs):
 
         self.square_size = get_square_size(page_size=width, spacing=spacing,
                                            columns=columns)
