@@ -94,15 +94,16 @@ dpi_option = click.option("--dpi",
                           help="Resolution for the pdf "
                                "document")  # 72, 288 etc
 
-square_option = click.option("--square",
-                             "shape",
-                             is_flag=True,
-                             flag_value="square",
-                             default=DEFAULT_SHAPE,
-                             show_default=True,
-                             help="[shape] Use squares as shape")
+#  square_option = click.option("--square",
+#                               "shape",
+#                               is_flag=True,
+#                               flag_value="square",
+#                               default=DEFAULT_SHAPE,
+#                               show_default=True,
+#                               help="[shape] Use squares as shape")
 
-dont_interlace_option = click.option("--dont-interlace/--interlace", "dont_interlace",
+dont_interlace_option = click.option("--dont-interlace/--interlace",
+                                     "dont_interlace",
                              #  is_flag=True,
                              #  flag_value=True,
                              #  default=DEFAULT_DONT_INTERLACE,
@@ -111,7 +112,8 @@ dont_interlace_option = click.option("--dont-interlace/--interlace", "dont_inter
                              help="[--circle only] Don't interlace when using "
                                   "circles as shape; align all lines instead")
 
-square_dont_interlace_option = click.option("--dont-interlace/--interlace", "dont_interlace",
+square_dont_interlace_option = click.option("--dont-interlace/--interlace",
+                                            "dont_interlace",
                              #  is_flag=True,
                              #  flag_value=True,
                              default=None,
@@ -119,7 +121,8 @@ square_dont_interlace_option = click.option("--dont-interlace/--interlace", "don
                              help="[--circle only] Don't interlace when using "
                                   "circles as shape; align all lines instead")
 
-circle_dont_interlace_option = click.option("--dont-interlace/--interlace", "dont_interlace",
+circle_dont_interlace_option = click.option("--dont-interlace/--interlace",
+                                            "dont_interlace",
                              #  is_flag=True,
                              #  flag_value=True,
                              default=None,
@@ -127,7 +130,8 @@ circle_dont_interlace_option = click.option("--dont-interlace/--interlace", "don
                              help="[--circle only] Don't interlace when using "
                                   "circles as shape; align all lines instead")
 
-equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant",
+equidistant_option = click.option("--equidistant/--no-equidistant",
+                                  "equidistant",
                              #  is_flag=True,
                              #  flag_value=True,
                              #  flag_value=True,
@@ -137,20 +141,24 @@ equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant
                              help="[--circle only] Make circles' origins "
                                   "equidistant with the line below.")
 
-square_equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant",
+square_equidistant_option = click.option("--equidistant/--no-equidistant",
+                                         "equidistant",
                              #  is_flag=True,
                              #  flag_value=True,
                              #  flag_value=True,
-                             default=False,
+                             #  default=False,
+                             default=None,
                              show_default=True,
                              help="[--circle only] Make circles' origins "
                                   "equidistant with the line below.")
 
-circle_equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant",
+circle_equidistant_option = click.option("--equidistant/--no-equidistant",
+                                         "equidistant",
                              #  is_flag=True,
                              #  flag_value=True,
                              #  flag_value=True,
-                             default=True,
+                             #  default=True,
+                             default=None,
                              show_default=True,
                              help="[--circle only] Make circles' origins "
                                   "equidistant with the line below.")

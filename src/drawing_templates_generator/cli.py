@@ -41,6 +41,7 @@ DEBUG = True if os.environ.get("DEBUG") else False
 
 def _run_template(shape, **kwargs):
 
+    print(kwargs)
     #  resolution_factor = dpi / 72
     
     #  dont_interlace = bool()
@@ -107,10 +108,12 @@ def _run_template(shape, **kwargs):
 
     print(dtg.attribute_text)
 
+
 @click.group (help="Generate drawing templates in png (for digital art)"
                    " and pdf (to be printed)", epilog=main_epilog)
 def generate_template():
     pass
+
 
 @generate_template.command("square", epilog=epilog)
 @width_option
@@ -119,7 +122,7 @@ def generate_template():
 @columns_option
 @page_option
 @dpi_option
-@number_of_dots_option
+#  @number_of_dots_option
 @square_dont_interlace_option
 @square_equidistant_option
 @png_option
@@ -135,6 +138,7 @@ def generate_template():
 def square_cmd(**kwargs):
     _run_template(shape="square", **kwargs)
 
+
 @generate_template.command("circle", epilog=epilog)
 @width_option
 @height_option
@@ -142,7 +146,7 @@ def square_cmd(**kwargs):
 @columns_option
 @page_option
 @dpi_option
-@number_of_dots_option
+#  @number_of_dots_option
 @circle_dont_interlace_option
 @circle_equidistant_option
 @png_option
@@ -158,6 +162,7 @@ def square_cmd(**kwargs):
 def circle_cmd(**kwargs):
     _run_template(shape="circle", **kwargs)
 
+
 @generate_template.command("dots", epilog=epilog)
 @width_option
 @height_option
@@ -166,8 +171,8 @@ def circle_cmd(**kwargs):
 @page_option
 @dpi_option
 @number_of_dots_option
-@circle_dont_interlace_option
-@circle_equidistant_option
+#  @circle_dont_interlace_option
+#  @circle_equidistant_option
 @png_option
 @pdf_option
 @stroke_width_option
@@ -178,7 +183,6 @@ def circle_cmd(**kwargs):
 @footer_option
 @dont_center_option
 @json_option
-@number_of_dots_option
 def dots_cmd(**kwargs):
     _run_template(shape="dots", **kwargs)
 

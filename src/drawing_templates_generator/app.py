@@ -22,8 +22,12 @@ from .functions import (
 from .functions import (
         get_square_geometry,
         get_circle_geometry,
-        get_circle_geometry2,
         get_random_dot_geometry,
+        )
+
+from .misc import (
+        get_mode_default,
+        resolve_options
         )
 
 from .defaults import (
@@ -69,8 +73,32 @@ class DrawingTemplatesGenerator:
     #               json_output=DEFAULT_JSON,
     #               dpi=None):
     #               #  json_output=DEFAULT_JSON, **kwargs):
-    def __init__(self, **kwargs):
-        print(kwargs)
+    #  def __init__(self, **kwargs):
+        #  print(kwargs)
+    def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
+                 spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
+                 page=DEFAULT_PAGE,
+                 resolution=DEFAULT_RESOLUTION, shape=DEFAULT_SHAPE,
+                 dont_interlace=None,
+                 file_format=DEFAULT_FILE_FORMAT,
+                 stroke_width=DEFAULT_STROKE_WIDTH,
+                 stroke_color=DEFAULT_STROKE_COLOR,
+                 fill_color=DEFAULT_FILL_COLOR,
+                 background_color=DEFAULT_BACKGROUND_COLOR,
+                 equidistant=None,
+                 number_of_dots=None,
+                 filename=DEFAULT_FILENAME,
+                 footer=DEFAULT_FOOTER,
+                 dont_center=DEFAULT_DONT_CENTER,
+                 json_output=DEFAULT_JSON,
+                 dpi=None):
+
+        resolved = resolve_options(
+                shape=shape,
+                dont_interlace=dont_interlace,
+                equidistant=equidistant,
+                number_of_dots=number_of_dots
+                )
 
         self.square_size = get_square_size(page_size=width, spacing=spacing,
                                            columns=columns)
@@ -91,8 +119,10 @@ class DrawingTemplatesGenerator:
         self.resolution = resolution
         self.shape = shape
 
-        self.dont_interlace = dont_interlace
-        self.interlace = not dont_interlace
+        #  self.dont_interlace = dont_interlace
+        self.dont_interlace = resolved["dont_interlace"]
+        print(self.dont_interlace)
+        self.interlace = not self.dont_interlace
 
         self.file_format = file_format
 
@@ -101,8 +131,10 @@ class DrawingTemplatesGenerator:
         self.fill_color = fill_color
         self.background_color = background_color
 
-        self.equidistant = equidistant
-        self.number_of_dots = number_of_dots
+        #  self.equidistant = equidistant
+        self.equidistant = resolved["equidistant"]
+        #  self.number_of_dots = number_of_dots
+        self.number_of_dots = resolved["number_of_dots"]
         self.filename = filename
         self.footer = footer
         self.dont_center = dont_center
@@ -241,8 +273,8 @@ class DrawingTemplatesGenerator:
                     ),
             }
 
-            circle_geometry = get_circle_geometry2(**square_data,
-                                           dont_interlace=dont_interlace,
+            circle_geometry = get_circle_geometry(**square_data,
+                                                  dont_interlace=dont_interlace,
                                                   line_size=line_size,
                                                   equidistant=equidistant,
                                                   vertical_offset=vertical_offset)

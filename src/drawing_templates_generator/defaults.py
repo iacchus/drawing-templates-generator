@@ -1,13 +1,15 @@
 MODE_DEFAULT = {
 
     "square": {
-        "equidistant": False,
         "shape": "square",
+        "equidistant": False,
+        "dont_interlace": True,
         },
 
     "circle": {
+        "shape": "circle",
         "equidistant": True,
-        "shape": "square",
+        "dont_interlace": False,
         },
 
     "dots": {
@@ -56,24 +58,6 @@ attribute_dict = {
     "filename": DEFAULT_FILENAME,
     "footer": DEFAULT_FOOTER,
     "dont_center": DEFAULT_DONT_CENTER,
+    "number_of_dots": DEFAULT_NUMBER_OF_DOTS
 }
-
-#  def get_mode_default(option, shape=DEFAULT_SHAPE):
-#      """Retorna o padrão de `option` para um `shape`, caindo no padrão global."""
-#      mode_cfg = MODE_DEFAULT.get(shape, {})
-#      if option in mode_cfg:
-#          return mode_cfg[option]
-#      return attribute_dict[option]
-
-
-#  def resolve_options(shape=DEFAULT_SHAPE, **overrides):
-#      """Combina defaults globais, defaults do `shape` e valores explícitos (não None)."""
-#      if shape	not in MODE_DEFAULT:
-#          raise ValueError(f"Unknown `shape`: {shape!r}")
-#
-#      resolved = {**attribute_dict, **MODE_DEFAULT[shape]}
-#      for key,	value in overrides.items():
-#          if value is not None:
-#              resolved[key] = value
-#      return resolved
 
