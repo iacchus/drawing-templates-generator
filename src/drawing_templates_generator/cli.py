@@ -47,12 +47,16 @@ def _run_template(shape, **kwargs):
 
     result = dtg.write_file(filename=filename)
 
-    dtg.generate_text()
+    if dtg.json_output:
+        output = dtg.generate_json()
+    else:
+        output = dtg.generate_text()
 
     if result:
         print(f"Created file `{dtg.filename}`.")
 
-    print(dtg.attribute_text)
+    #  print(dtg.attribute_text)
+    print(output)
 
 
 @click.group (help="Generate drawing templates in png (for digital art)"
