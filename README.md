@@ -43,7 +43,7 @@ pip install drawing-templates-generator
 here are some examples
 
 ```sh
-drawing-templates-generato --square --columns 6
+drawing-templates-generato square --columns 6
 ```
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/square-000.png?raw=true)
@@ -51,7 +51,7 @@ drawing-templates-generato --square --columns 6
 ---
 
 ```sh
-drawing-templates-generator --circle --columns 8
+drawing-templates-generator circle --columns 8
 ```
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/circle-000.png?raw=true)
@@ -59,7 +59,7 @@ drawing-templates-generator --circle --columns 8
 ---
 
 ```sh
-drawing-templates-generator --circle --columns 6 --dont-interlace --spacing 33 --no-equidistant
+drawing-templates-generator circle --columns 6 --dont-interlace --spacing 33 --no-equidistant
 ```
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/circle-001.png?raw=true)
@@ -67,7 +67,7 @@ drawing-templates-generator --circle --columns 6 --dont-interlace --spacing 33 -
 ---
 
 ```sh
-drawing-templates-generator --square --columns 7 --spacing=0 --stroke-width 1 --stroke-color "#000000"
+drawing-templates-generator square --columns 7 --spacing=0 --stroke-width 1 --stroke-color "#000000"
 ```
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/square-001.png?raw=true)
