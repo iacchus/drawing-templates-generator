@@ -1,5 +1,10 @@
-
 import glob
+
+from .defaults import (
+        attribute_dict,
+        DEFAULT_SHAPE,
+        MODE_DEFAULT
+    )
 
 ATTRIBUTES = """
 Width: {width}
@@ -19,7 +24,6 @@ Filename: {filename}
 Footer: {footer}
 Don't Center (vertically): {dont_center}
 """
-
 
 def get_filename_number(filename):
     filename_without_extension = filename.split(".")[0]
@@ -41,6 +45,27 @@ def create_filename(prefix, extension):
 
     return filename
 
+
 def is_pair(var):
     return bool(var%2==0)
+
+
+def get_mode_default(option, shape=DEFAULT_SHAPE):
+    """Retorna o padrão de `option` para um `shape`, caindo no padrão global."""
+    mode_cfg = MODE_DEFAULT.get(shape, {})
+    if option in mode_cfg:
+        return mode_cfg[option]
+    return attribute_dict[option]
+
+
+def resolve_options(shape=DEFAULT_SHAPE, **overrides):
+    """Combina defaults globais, defaults do `shape` e valores explícitos (não None)."""
+    if shape	not in MODE_DEFAULT:
+        raise ValueError(f"Unknown `shape`: {shape!r}")
+
+    resolved = {**attribute_dict, **MODE_DEFAULT[shape]}
+    for key,	value in overrides.items():
+        if value is not None:
+            resolved[key] = value
+    return resolved
 

@@ -126,7 +126,7 @@ circle_dont_interlace_option = click.option("--interlace/--dont-interlace", "don
                              help="[--circle only] Don't interlace when using "
                                   "circles as shape; align all lines instead")
 
-equidistant_option = click.option("--no-equidistant/--equidistant", "equidistant_flag",
+equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant_flag",
                              is_flag=True,
                              flag_value=True,
                              #  flag_value=True,
@@ -135,7 +135,7 @@ equidistant_option = click.option("--no-equidistant/--equidistant", "equidistant
                              help="[--circle only] Make circles' origins "
                                   "equidistant with the line below.")
 
-square_equidistant_option = click.option("--no-equidistant/--equidistant", "equidistant_flag",
+square_equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant_flag",
                              #  is_flag=True,
                              #  flag_value=True,
                              #  flag_value=True,
@@ -144,7 +144,7 @@ square_equidistant_option = click.option("--no-equidistant/--equidistant", "equi
                              help="[--circle only] Make circles' origins "
                                   "equidistant with the line below.")
 
-circle_equidistant_option = click.option("--no-equidistant/--equidistant", "equidistant_flag",
+circle_equidistant_option = click.option("--equidistant/--no-equidistant", "equidistant_flag",
                              #  is_flag=True,
                              #  flag_value=True,
                              #  flag_value=True,
@@ -239,12 +239,14 @@ filename_option = click.option("--filename",
                               help="Choose a filename different from the "
                                    "default one.")
 
+
 footer_option = click.option("--footer",
                              is_flag=True,
                              flag_value=True,
                              show_default=True,
                              default=DEFAULT_FOOTER,
                              help="Show footer")
+
 
 dont_center_option = click.option("--dont-center", "dont_center_flag",
                                   is_flag=True,
@@ -255,12 +257,18 @@ dont_center_option = click.option("--dont-center", "dont_center_flag",
                                        "(align the content to top, leaving the "
                                        "whitespace below)")
 
+
 json_option = click.option("--json", "json_flag",
                              is_flag=True,
                              flag_value=True,
                              default=DEFAULT_JSON,
                              show_default=True,
                              help="Output parameters as json")
+
+
+main_epilog = f"""
+<https://github.com/iacchus/drawing-templates-generator>
+"""
 
 
 epilog = f"""\
@@ -279,46 +287,3 @@ https://imagemagick.org/script/color.php
 <https://github.com/iacchus/drawing-templates-generator>
 """
 
-#  COMMON_OPTIONS = [
-#      width_option,
-#      height_option,
-#      spacing_option,
-#      columns_option,
-#      page_option,
-#      dpi_option,
-#      png_option,
-#      pdf_option,
-#      stroke_width_option,
-#      stroke_color_option,
-#      fill_color_option,
-#      background_color_option,
-#      filename_option,
-#      footer_option,
-#      dont_center_option,
-#      json_option,
-#  ]
-
-#  def apply_options(options):
-#      def decorator(func):
-#          for option in reversed(options):
-#              func = option(func)
-#          return func
-#      return decorator
-
-#  def make_equidistant_option(shape):
-#      return click.option(
-#          "--equidistant/--no-equidistant",
-#          "equidistant",
-#          default=get_mode_default("equidistant", shape),
-#          show_default=True,
-#          help="Make circles' origins equidistant with the line below.",
-#      )
-
-#  def make_dont_interlace_option(shape):
-#      return click.option(
-#          "--dont-interlace/--interlace",
-#          "dont_interlace",
-#          default=get_mode_default("dont_interlace", shape),
-#          show_default=True,
-#          help="Don't interlace shapes; align all lines instead.",
-#      )

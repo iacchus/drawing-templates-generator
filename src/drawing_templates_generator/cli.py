@@ -30,7 +30,8 @@ from .options import (
         footer_option,
         dont_center_option,
         json_option,
-        epilog
+        main_epilog,
+        epilog,
         )
 
 
@@ -107,12 +108,11 @@ def _run_template(shape, **kwargs):
     print(dtg.attribute_text)
 
 @click.group (help="Generate drawing templates in png (for digital art)"
-                    " and pdf (to be printed)",
-              epilog=epilog)
+                   " and pdf (to be printed)", epilog=main_epilog)
 def generate_template():
     pass
 
-@generate_template.command("square")
+@generate_template.command("square", epilog=epilog)
 @width_option
 @height_option
 @spacing_option
@@ -135,7 +135,7 @@ def generate_template():
 def square_cmd(**kwargs):
     _run_template(shape="square", **kwargs)
 
-@generate_template.command("circle")
+@generate_template.command("circle", epilog=epilog)
 @width_option
 @height_option
 @spacing_option
@@ -158,7 +158,7 @@ def square_cmd(**kwargs):
 def circle_cmd(**kwargs):
     _run_template(shape="circle", **kwargs)
 
-@generate_template.command("dots")
+@generate_template.command("dots", epilog=epilog)
 @width_option
 @height_option
 @spacing_option
