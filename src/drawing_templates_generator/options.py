@@ -10,19 +10,19 @@ from .defaults import (
     DEFAULT_PAGE,
     #  DEFAULT_RESOLUTION,
     DEFAULT_DPI,
-    DEFAULT_SHAPE,
-    DEFAULT_DONT_INTERLACE,
+    #  DEFAULT_SHAPE,
+    #  DEFAULT_DONT_INTERLACE,
     DEFAULT_NUMBER_OF_DOTS,
     DEFAULT_FILE_FORMAT,
     DEFAULT_STROKE_WIDTH,
     DEFAULT_STROKE_COLOR,
     DEFAULT_FILL_COLOR,
     DEFAULT_BACKGROUND_COLOR,
-    DEFAULT_EQUIDISTANT,
+    #  DEFAULT_EQUIDISTANT,
     DEFAULT_FILENAME,
     DEFAULT_FOOTER,
-    DEFAULT_DONT_CENTER,
-    DEFAULT_JSON_OUTPUT,
+    #  DEFAULT_DONT_CENTER,
+    #  DEFAULT_JSON_OUTPUT,
 )
 
 
@@ -138,33 +138,60 @@ pdf_option = click.option("--pdf",
                           help="[format] Generates a pdf document, "
                                "useful for printing")
 
+#  fill_color_option = click.option("--fill-color",
+#                                   type=str,
+#                                   default=DEFAULT_FILL_COLOR,
+#                                   metavar="<color>",
+#                                   show_default=True,
+#                                   help="Color to fill the shapes (see below)"
+#                                   )
 fill_color_option = click.option("--fill-color",
                                  type=str,
-                                 default=DEFAULT_FILL_COLOR,
+                                 default=None,
                                  metavar="<color>",
                                  show_default=True,
                                  help="Color to fill the shapes (see below)"
                                  )
 
+#  stroke_color_option = click.option("--stroke-color",
+#                                     type=str,
+#                                     default=DEFAULT_STROKE_COLOR,
+#                                     metavar="<color>",
+#                                     show_default=True,
+#                                     help="Color of the shapes' outline "
+#                                          "(see below)")
 stroke_color_option = click.option("--stroke-color",
                                    type=str,
-                                   default=DEFAULT_STROKE_COLOR,
+                                   default=None,
                                    metavar="<color>",
                                    show_default=True,
                                    help="Color of the shapes' outline "
                                         "(see below)")
 
+#  background_color_option = click.option("--background-color",
+#                                         type=str,
+#                                         default=DEFAULT_BACKGROUND_COLOR,
+#                                         metavar="<color>",
+#                                         show_default=True,
+#                                         help="Background color of the page "
+#                                         "(see below)")
 background_color_option = click.option("--background-color",
                                        type=str,
-                                       default=DEFAULT_BACKGROUND_COLOR,
+                                       default=None,
                                        metavar="<color>",
                                        show_default=True,
                                        help="Background color of the page "
                                        "(see below)")
 
+#  stroke_width_option = click.option("--stroke-width",
+#                                     type=int,
+#                                     default=DEFAULT_STROKE_WIDTH,
+#                                     metavar="<width>",
+#                                     show_default=True,
+#                                     help="Width of the shapes' outline")
 stroke_width_option = click.option("--stroke-width",
                                    type=int,
-                                   default=DEFAULT_STROKE_WIDTH,
+                                   default=None,
                                    metavar="<width>",
                                    show_default=True,
                                    help="Width of the shapes' outline")

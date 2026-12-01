@@ -11,6 +11,7 @@ Width: {width}
 Height: {height}
 Spacing: {spacing}
 Columns: {columns}
+Page: {page}
 DPI: {dpi}
 Shape: {shape}
 Don't Interlace: {dont_interlace}
@@ -19,6 +20,7 @@ Stroke Width: {stroke_width}
 Stroke Color: {stroke_color}
 Fill Color: {fill_color}
 Background Color: {background_color}
+Number of Dots: {number_of_dots}
 Equidistant: {equidistant}
 Filename: {filename}
 Footer: {footer}
@@ -60,11 +62,11 @@ def get_mode_default(option, shape=DEFAULT_SHAPE):
 
 def resolve_options(shape=DEFAULT_SHAPE, **overrides):
     """Combina defaults globais, defaults do `shape` e valores explícitos (não None)."""
-    if shape	not in MODE_DEFAULT:
+    if shape not in MODE_DEFAULT:
         raise ValueError(f"Unknown `shape`: {shape!r}")
 
     resolved = {**attribute_dict, **MODE_DEFAULT[shape]}
-    for key,	value in overrides.items():
+    for key, value in overrides.items():
         if value is not None:
             resolved[key] = value
     return resolved

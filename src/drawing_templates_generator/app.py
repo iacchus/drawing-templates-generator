@@ -27,7 +27,6 @@ from .functions import (
         )
 
 from .misc import (
-        get_mode_default,
         resolve_options
         )
 
@@ -40,18 +39,18 @@ from .defaults import (
     #  DEFAULT_RESOLUTION,
     DEFAULT_DPI,
     DEFAULT_SHAPE,
-    DEFAULT_DONT_INTERLACE,
-    DEFAULT_NUMBER_OF_DOTS,
+    #  DEFAULT_DONT_INTERLACE,
+    #  DEFAULT_NUMBER_OF_DOTS,
     DEFAULT_FILE_FORMAT,
     DEFAULT_STROKE_WIDTH,
     DEFAULT_STROKE_COLOR,
     DEFAULT_FILL_COLOR,
     DEFAULT_BACKGROUND_COLOR,
-    DEFAULT_EQUIDISTANT,
+    #  DEFAULT_EQUIDISTANT,
     DEFAULT_FILENAME,
     DEFAULT_FOOTER,
-    DEFAULT_DONT_CENTER,
-    DEFAULT_JSON_OUTPUT,
+    #  DEFAULT_DONT_CENTER,
+    #  DEFAULT_JSON_OUTPUT,
 )
 
 
@@ -80,24 +79,27 @@ class DrawingTemplatesGenerator:
     def __init__(self, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
                  spacing=DEFAULT_SPACING, columns=DEFAULT_COLUMNS,
                  page=DEFAULT_PAGE, dpi=DEFAULT_DPI,
-                 #  resolution=DEFAULT_RESOLUTION, dpi=DEFAULT_DPI,
                  shape=DEFAULT_SHAPE, dont_interlace=None,
                  file_format=DEFAULT_FILE_FORMAT,
-                 stroke_width=DEFAULT_STROKE_WIDTH,
-                 stroke_color=DEFAULT_STROKE_COLOR,
-                 fill_color=DEFAULT_FILL_COLOR,
-                 background_color=DEFAULT_BACKGROUND_COLOR,
+                 stroke_width=None,
+                 stroke_color=None,
+                 fill_color=None,
+                 background_color=None,
                  equidistant=None,
                  number_of_dots=None,
                  filename=DEFAULT_FILENAME,
                  footer=DEFAULT_FOOTER,
-                 dont_center=DEFAULT_DONT_CENTER,
+                 dont_center=None,
                  json_output=None,
                  ):
 
 
         resolved = resolve_options(
                 shape=shape,
+                stroke_width=stroke_width,
+                stroke_color=stroke_color,
+                fill_color=fill_color,
+                background_color=background_color,
                 dont_interlace=dont_interlace,
                 equidistant=equidistant,
                 number_of_dots=number_of_dots,
@@ -119,7 +121,6 @@ class DrawingTemplatesGenerator:
         self.columns = columns
         self.page = page
         self.dpi = dpi
-        #  self.resolution = resolution
         self.shape = shape
 
         self.dont_interlace = resolved["dont_interlace"]
@@ -127,16 +128,28 @@ class DrawingTemplatesGenerator:
 
         self.file_format = file_format
 
-        self.stroke_width = stroke_width
-        self.stroke_color = stroke_color
-        self.fill_color = fill_color
-        self.background_color = background_color
+        #  self.stroke_width = stroke_width
+        #  self.stroke_color = stroke_color
+        #  self.fill_color = fill_color'
+        self.stroke_width = resolved["stroke_width"]
+        self.stroke_color = resolved["stroke_color"]
+        self.fill_color = resolved["fill_color"]
+        self.background_color = resolved["background_color"]
+
+        stroke_width = self.stroke_width
+        stroke_color = self.stroke_color
+        fill_color = self.fill_color
+        background_color = self.background_color
 
         self.equidistant = resolved["equidistant"]
         self.number_of_dots = resolved["number_of_dots"]
         self.filename = filename
         self.footer = footer
+
+        dont_center = resolved["dont_center"]
         self.dont_center = dont_center
+
+        json_output = resolved["json_output"]
         self.json_output = json_output
 
         self.drawing = Drawing()
@@ -148,12 +161,14 @@ class DrawingTemplatesGenerator:
         self.drawing.stroke_color = stroke_color
         self.drawing.stroke_width = stroke_width
 
-        dont_center = resolved["dont_center"]
+        #  dont_center = resolved["dont_center"]
 
         self.square_size = get_square_size(page_size=width, spacing=spacing,
                                            columns=columns)
 
-        self.line_size = get_line_size(self.square_size, spacing, equidistant)
+        self.line_size = get_line_size(square_size=self.square_size,
+                                       spacing=spacing,
+                                       equidistant=self.equidistant)
 
         self.lines = get_max_lines(page_height=height, spacing=spacing,
                                    line_size=self.line_size)
@@ -177,16 +192,19 @@ class DrawingTemplatesGenerator:
         #  filename = self.filename
         #  file_format = self.file_format
 
-        if filename == "" and self.filename == "":
-            filename = self.generate_filename()
+        #  if filename == "" and self.filename == "":
+        if not filename:
+            filename = self.filename or self.generate_filename()
+
+        self.filename = filename
 
         self.image.save(filename=filename)
 
         if os.path.isfile(filename):
             #  print("Created", file_format, "file", filename)
-            return 0
+            return True
         else:
-            raise Exception("Coundn't create file `{filename}`.")
+            raise Exception(f"Couldn't create file `{filename}`.")
 
     def do_draw(self):
         shape = self.shape
@@ -365,7 +383,7 @@ class DrawingTemplatesGenerator:
             "height": self.height,
             "spacing": self.spacing,
             "columns": self.columns,
-            #  "resolution": self.resolution,
+            "page": self.page,
             "dpi": self.dpi,
             "shape": self.shape,
             "dont_interlace": self.dont_interlace,
@@ -378,6 +396,7 @@ class DrawingTemplatesGenerator:
             "filename": self.filename,
             "footer": self.footer,
             "dont_center": self.dont_center,
+            "number_of_dots": self.number_of_dots,
         }
         self.attribute_dict = attribute_dict
         return self.attribute_dict

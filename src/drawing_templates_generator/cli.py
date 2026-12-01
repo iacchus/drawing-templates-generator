@@ -52,7 +52,7 @@ def _run_template(shape, **kwargs):
     else:
         output = dtg.generate_text()
 
-    if result:
+    if result and not dtg.json_output:
         print(f"Created file `{dtg.filename}`.")
 
     #  print(dtg.attribute_text)
@@ -61,6 +61,7 @@ def _run_template(shape, **kwargs):
 
 @click.group (help="Generate drawing templates in png (for digital art)"
                    " and pdf (to be printed)", epilog=main_epilog)
+@click.version_option(version=__version__)
 def generate_template():
     pass
 
