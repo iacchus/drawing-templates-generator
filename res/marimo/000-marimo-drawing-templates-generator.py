@@ -21,17 +21,21 @@ def _():
 @app.cell
 def _():
     attrs = {
-        "background_color": "black",
-        "stroke_width": 1,
-        "stroke_color": "white",
-        "fill_color": "none",
+        "width": 1024,
+        "height": 600,
+        "columns": 11,
+        "spacing": 0,
+        "stroke_width": 0.5,
+        "background_color": "#666699",
+        "fill_color": "#666699",
+        "stroke_color": "#ffffffcc"  # colors support transparency
     }
     return (attrs,)
 
 
 @app.cell
-def _(DrawingTemplatesGenerator, attrs):
-    dtg = DrawingTemplatesGenerator(width=300, height=300, shape="circle", **attrs)
+def _(DrawingTemplatesGenerator, attrs: dict[str, float | int | str]):
+    dtg = DrawingTemplatesGenerator(shape="circle", **attrs)
     return (dtg,)
 
 
@@ -42,12 +46,12 @@ def _(dtg):
 
 @app.cell
 def _(dtg):
-    dtg.generate_image_blob()
+    dtg.generate_png_blob()
 
 
 @app.cell
 def _(dtg, mo):
-    mo.image(src=dtg.png)
+    mo.image(dtg.png)
 
 
 @app.cell

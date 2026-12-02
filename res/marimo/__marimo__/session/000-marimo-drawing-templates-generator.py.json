@@ -14,6 +14,12 @@
     {
       "id": "MJUe",
       "code_hash": "6478411e436262a9e5e1767532f45603",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "1b6e064accf2839d535315d7cc5f3321",
       "outputs": [
         {
           "type": "data",
@@ -25,14 +31,8 @@
       "console": []
     },
     {
-      "id": "vblA",
-      "code_hash": "8f53600d2af53ad5aa31ad432c457238",
-      "outputs": [],
-      "console": []
-    },
-    {
       "id": "bkHC",
-      "code_hash": "4d269a8faa362e7f972f1ad383fc237d",
+      "code_hash": "880195d9e3b00f7f78434a3d039665a5",
       "outputs": [
         {
           "type": "data",
@@ -45,19 +45,6 @@
     },
     {
       "id": "lEQa",
-      "code_hash": "542982a1f2e75aa6dfc9095c7c0fc701",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "PKri",
       "code_hash": "22ae412fb454af39495cdcddf61d277d",
       "outputs": [
         {
@@ -70,8 +57,8 @@
       "console": []
     },
     {
-      "id": "Xref",
-      "code_hash": "2816d6eafe446e72d8d75b54cdfc782c",
+      "id": "PKri",
+      "code_hash": "d9c4fc33c01dfe2de32deb4fca45fd53",
       "outputs": [
         {
           "type": "data",
@@ -83,39 +70,13 @@
       "console": []
     },
     {
-      "id": "Apou",
-      "code_hash": "c88fe176090f19f8a31db9c6ad630661",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<pre class='text-xs'>53.66666666666667</pre>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "vsIE",
-      "code_hash": "b6f0ad703bc2070f24a5980c7fea0305",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<pre class='text-xs'>96.33333333333333</pre>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "SFPL",
-      "code_hash": "7c7110076cbea82ef7a2f6f11648e32a",
+      "id": "Xref",
+      "code_hash": "b81be7f2e9ae8a22c3363cfef7793180",
       "outputs": [],
       "console": []
     },
     {
-      "id": "BYtC",
+      "id": "SFPL",
       "code_hash": null,
       "outputs": [],
       "console": []

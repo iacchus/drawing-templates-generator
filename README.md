@@ -38,7 +38,7 @@ sudo pacman -Syu python imagemagick
 pkg install python python-pip imagemagick imagemagick-static
 ```
 
-Termux is available for download in [F-Droid](https://f-droid.org/en/packages/com.termux/) or [Github](https://github.com/termux/termux-app/releases).
+Termux is available for download at [F-Droid](https://f-droid.org/en/packages/com.termux/) or [Github](https://github.com/termux/termux-app/releases).
 
 ### Installing
 
