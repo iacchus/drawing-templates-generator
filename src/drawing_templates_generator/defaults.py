@@ -42,7 +42,7 @@ MODE_DEFAULT = {
 
     "dots": {
         "shape": "dots",
-        "stroke_width": 2,
+        "stroke_width": 3,
         "number_of_dots": 6,
         "dont_center": False,
         "dont_interlace": None,
@@ -50,3 +50,4 @@ MODE_DEFAULT = {
         }
     }
 
+SUPPORTED_FORMATS = ("png", "pdf")

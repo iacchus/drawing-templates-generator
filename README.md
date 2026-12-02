@@ -115,27 +115,19 @@ drawing-templates-generator square --help
 Usage: drawing-templates-generator square [OPTIONS]
 
 Options:
-  --width <width>                 Width for the generated png image  [default:
-                                  1200]
+  --width <width>                 Width for the generated png image
   --height <height>               Height for the generated png image
-                                  [default: 2000]
   --spacing <spacing>             Margin/padding between the shapes, in pixels
-                                  [default: 11]
-  --columns <num_of_cols>         How many shapes to draw in a line  [default:
-                                  6]
-  --page <page_type>              Page format for pdf (see below)  [default:
-                                  a4]
-  --dpi <dpi_resolution>          Resolution for the PDF document  [default:
-                                  288]
-  --dont-interlace / --interlace  [`circle` only] Don't interlace when using
-                                  circles as shape; align all lines instead
+  --columns <num_of_cols>         How many shapes to draw in a line
+  --page <page_type>              Page format for pdf (see below)
+  --dpi <dpi_resolution>          Resolution for the PDF document
+  --dont-interlace / --interlace  Don't interlace when using circles as shape;
+                                  align all lines instead
   --equidistant / --no-equidistant
-                                  [`circle` only] Make circles' origins
-                                  equidistant with the line below.
-  --png                           [format] Generates a png image (for digital
-                                  art)  [default: png]
-  --pdf                           [format] Generates a pdf document, useful
-                                  for printing
+                                  Make circles' origins equidistant with the
+                                  line below.
+  -f, --format [png|pdf]          Output format. Values are ('png', 'pdf')
+                                  [default: png]
   --stroke-width <width>          Width of the shapes' outline
   --stroke-color <color>          Color of the shapes' outline (see below)
   --fill-color <color>            Color to fill the shapes (see below)
@@ -180,27 +172,19 @@ drawing-templates-generator dots --help
 Usage: drawing-templates-generator circle [OPTIONS]
 
 Options:
-  --width <width>                 Width for the generated png image  [default:
-                                  1200]
+  --width <width>                 Width for the generated png image
   --height <height>               Height for the generated png image
-                                  [default: 2000]
   --spacing <spacing>             Margin/padding between the shapes, in pixels
-                                  [default: 11]
-  --columns <num_of_cols>         How many shapes to draw in a line  [default:
-                                  6]
-  --page <page_type>              Page format for pdf (see below)  [default:
-                                  a4]
-  --dpi <dpi_resolution>          Resolution for the PDF document  [default:
-                                  288]
-  --dont-interlace / --interlace  [`circle` only] Don't interlace when using
-                                  circles as shape; align all lines instead
+  --columns <num_of_cols>         How many shapes to draw in a line
+  --page <page_type>              Page format for pdf (see below)
+  --dpi <dpi_resolution>          Resolution for the PDF document
+  --dont-interlace / --interlace  Don't interlace when using circles as shape;
+                                  align all lines instead
   --equidistant / --no-equidistant
-                                  [`circle` only] Make circles' origins
-                                  equidistant with the line below.
-  --png                           [format] Generates a png image (for digital
-                                  art)  [default: png]
-  --pdf                           [format] Generates a pdf document, useful
-                                  for printing
+                                  Make circles' origins equidistant with the
+                                  line below.
+  -f, --format [png|pdf]          Output format. Values are ('png', 'pdf')
+                                  [default: png]
   --stroke-width <width>          Width of the shapes' outline
   --stroke-color <color>          Color of the shapes' outline (see below)
   --fill-color <color>            Color to fill the shapes (see below)
@@ -245,25 +229,16 @@ drawing-templates-generator dots --help
 Usage: drawing-templates-generator dots [OPTIONS]
 
 Options:
-  --width <width>                 Width for the generated png image  [default:
-                                  1200]
+  --width <width>                 Width for the generated png image
   --height <height>               Height for the generated png image
-                                  [default: 2000]
   --spacing <spacing>             Margin/padding between the shapes, in pixels
-                                  [default: 11]
-  --columns <num_of_cols>         How many shapes to draw in a line  [default:
-                                  6]
-  --page <page_type>              Page format for pdf (see below)  [default:
-                                  a4]
-  --dpi <dpi_resolution>          Resolution for the PDF document  [default:
-                                  288]
+  --columns <num_of_cols>         How many shapes to draw in a line
+  --page <page_type>              Page format for pdf (see below)
+  --dpi <dpi_resolution>          Resolution for the PDF document
   --number-of-dots <number_of_dots>
                                   [`dots` only] How many random dots to draw
-                                  [default: 6]
-  --png                           [format] Generates a png image (for digital
-                                  art)  [default: png]
-  --pdf                           [format] Generates a pdf document, useful
-                                  for printing
+  -f, --format [png|pdf]          Output format. Values are ('png', 'pdf')
+                                  [default: png]
   --stroke-width <width>          Width of the shapes' outline
   --stroke-color <color>          Color of the shapes' outline (see below)
   --fill-color <color>            Color to fill the shapes (see below)
@@ -294,3 +269,14 @@ Options:
 
   <https://github.com/iacchus/drawing-templates-generator>
 ```
+
+
+### Interactive use
+
+#### As a Jupyter Notebook
+
+![](https://private-user-images.githubusercontent.com/881531/725083364-c956dece-dfb8-49d8-b09a-2d5e64aadfe6.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYxODQxMjgsIm5iZiI6MTc5NjE4MzgyOCwicGF0aCI6Ii84ODE1MzEvNzI1MDgzMzY0LWM5NTZkZWNlLWRmYjgtNDlkOC1iMDlhLTJkNWU2NGFhZGZlNi5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjAyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIwMlQwMzU3MDhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT04ODhlMmQ5ZjA5YzMzMDkyYjk4NWVmMzQ1YWIxMjNjYWE0ZmVmMDNiOTJmYjJjOWEyN2Q4OWU2YmRjM2RlNjNjJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.mVdGyS_-kkDxSeSUfby-tfun4wU44FkFXbBvSn4NkwA)
+
+#### As a Marimo Notebook
+
+![](https://private-user-images.githubusercontent.com/881531/725093548-e285a557-148c-4c1d-a589-e7c3eed21dc1.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYxODQzODgsIm5iZiI6MTc5NjE4NDA4OCwicGF0aCI6Ii84ODE1MzEvNzI1MDkzNTQ4LWUyODVhNTU3LTE0OGMtNGMxZC1hNTg5LWU3YzNlZWQyMWRjMS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjAyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIwMlQwNDAxMjhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT05YzMzNTNmNDAxYzQ4NDA0ZTYzMmE4NzU2N2EzMjM0NTJmYmQ5NzRhYzI0NWU4NTU5MzlkNzNkMjM0YWU1NDRiJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.9rtwFNxnY5erB8DXVkrGZlx1VTmpYcxCC30mxeb8Jaw)

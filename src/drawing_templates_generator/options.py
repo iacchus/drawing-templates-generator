@@ -2,6 +2,9 @@ import click
 
 from wand.image import PAPERSIZE_MAP
 
+from .defaults import SUPPORTED_FORMATS
+from .defaults import BASE_DEFAULTS
+
 
 width_option = click.option("--width",
                             type=int,
@@ -58,7 +61,8 @@ dont_interlace_option = click.option("--dont-interlace/--interlace",
                                      "dont_interlace",
                              default=None,
                              show_default=True,
-                             help="[`circle` only] Don't interlace when using "
+                             #  help="[`circle` only] Don't interlace when using "
+                             help="Don't interlace when using "
                                   "circles as shape; align all lines instead")
 
 
@@ -66,7 +70,7 @@ equidistant_option = click.option("--equidistant/--no-equidistant",
                                   "equidistant",
                              default=None,
                              show_default=True,
-                             help="[`circle` only] Make circles' origins "
+                             help="Make circles' origins "
                                   "equidistant with the line below.")
 
 
@@ -78,23 +82,36 @@ number_of_dots_option = click.option("--number-of-dots",
                               help="[`dots` only] How many random dots to draw")
 
 
-png_option = click.option("--png",
-                          "file_format",
-                          is_flag=True,
-                          flag_value="png",
-                          default=None,
-                          show_default=True,
-                          help="[format] Generates a png image "
-                               "(for digital art)")
+file_format_option = click.option("-f", "--format",
+                                  "file_format",
+                                  type=click.Choice(SUPPORTED_FORMATS,
+                                                    case_sensitive=False),
+                                  default=None,
+                                  show_default=True,
+                                  help=f"Output format. Values are "
+                                       f"{SUPPORTED_FORMATS} "
+                                       f"[default: "
+                                       f"{BASE_DEFAULTS['file_format']}]")
 
 
-pdf_option = click.option("--pdf",
-                          "file_format",
-                          is_flag=True,
-                          flag_value="pdf",
-                          show_default=True,
-                          help="[format] Generates a pdf document, "
-                               "useful for printing")
+#  png_option = click.option("--png",
+#                            "file_format",
+#                            is_flag=True,
+#                            flag_value="png",
+#                            default=None,
+#                            show_default=True,
+#                            help="[format] Generates a png image "
+#                                 "(for digital art)")
+
+
+#  pdf_option = click.option("--pdf",
+#                            "file_format",
+#                            is_flag=True,
+#                            flag_value="pdf",
+#                            default=None,
+#                            show_default=True,
+#                            help="[format] Generates a pdf document, "
+#                                 "useful for printing")
 
 
 fill_color_option = click.option("--fill-color",

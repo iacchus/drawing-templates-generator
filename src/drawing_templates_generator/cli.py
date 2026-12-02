@@ -14,8 +14,7 @@ from .options import (
         number_of_dots_option,
         dont_interlace_option,
         equidistant_option,
-        png_option,
-        pdf_option,
+        file_format_option,
         stroke_width_option,
         stroke_color_option,
         fill_color_option,
@@ -72,8 +71,7 @@ def generate_template():
 @dpi_option
 @dont_interlace_option
 @equidistant_option
-@png_option
-@pdf_option
+@file_format_option
 @stroke_width_option
 @stroke_color_option
 @fill_color_option
@@ -95,8 +93,7 @@ def square_cmd(**kwargs):
 @dpi_option
 @dont_interlace_option
 @equidistant_option
-@png_option
-@pdf_option
+@file_format_option
 @stroke_width_option
 @stroke_color_option
 @fill_color_option
@@ -117,15 +114,13 @@ def circle_cmd(**kwargs):
 @page_option
 @dpi_option
 @number_of_dots_option
-@png_option
-@pdf_option
+@file_format_option
 @stroke_width_option
 @stroke_color_option
 @fill_color_option
 @background_color_option
 @filename_option
 @footer_option
-#  @dont_center_option
 @json_output_option
 def dots_cmd(**kwargs):
     _run_template(shape="dots", **kwargs)
