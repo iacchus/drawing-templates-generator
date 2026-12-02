@@ -113,6 +113,8 @@ Commands:
   <https://github.com/iacchus/drawing-templates-generator>
 ```
 
+---
+
 #### `square` command
 
 ```sh
@@ -169,6 +171,8 @@ Options:
 
   <https://github.com/iacchus/drawing-templates-generator>
 ```
+
+---
 
 #### `circle` command
 
@@ -227,6 +231,8 @@ Options:
   <https://github.com/iacchus/drawing-templates-generator>
 ```
 
+---
+
 #### `dots` command
 
 ```sh
@@ -278,16 +284,19 @@ Options:
   <https://github.com/iacchus/drawing-templates-generator>
 ```
 
-
 ### Interactive use
 
 #### As a Jupyter Notebook
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/jupyter.png?raw=true)
 
+---
+
 #### As a Marimo Notebook
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/marimo.png?raw=true)
+
+---
 
 #### On Android, via Termux app and Firefox
 
