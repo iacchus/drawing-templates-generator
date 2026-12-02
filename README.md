@@ -13,7 +13,7 @@
 
 ### More examples
 
-For fore examples, check our [wiki](https://github.com/iacchus/drawing-templates-generator/wiki)
+For more examples, check our [wiki](https://github.com/iacchus/drawing-templates-generator/wiki).
 
 ### Dependencies
 
@@ -32,6 +32,14 @@ sudo apt-get install python3 python3-pip libmagickwand-dev
 sudo pacman -Syu python imagemagick
 ```
 
+#### Android (via Termux app)
+
+```
+pkg install python python-pip imagemagick imagemagick-static
+```
+
+Termux is available for download in [F-Droid](https://f-droid.org/en/packages/com.termux/) or [Github](https://github.com/termux/termux-app/releases).
+
 ### Installing
 
 ```
@@ -43,7 +51,7 @@ pip install drawing-templates-generator
 here are some examples
 
 ```sh
-drawing-templates-generato square --columns 6
+drawing-templates-generator square --columns 6
 ```
 
 ![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/square-000.png?raw=true)
@@ -275,8 +283,12 @@ Options:
 
 #### As a Jupyter Notebook
 
-![](https://private-user-images.githubusercontent.com/881531/725083364-c956dece-dfb8-49d8-b09a-2d5e64aadfe6.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYxODQxMjgsIm5iZiI6MTc5NjE4MzgyOCwicGF0aCI6Ii84ODE1MzEvNzI1MDgzMzY0LWM5NTZkZWNlLWRmYjgtNDlkOC1iMDlhLTJkNWU2NGFhZGZlNi5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjAyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIwMlQwMzU3MDhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT04ODhlMmQ5ZjA5YzMzMDkyYjk4NWVmMzQ1YWIxMjNjYWE0ZmVmMDNiOTJmYjJjOWEyN2Q4OWU2YmRjM2RlNjNjJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.mVdGyS_-kkDxSeSUfby-tfun4wU44FkFXbBvSn4NkwA)
+![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/jupyter.png?raw=true)
 
 #### As a Marimo Notebook
 
-![](https://private-user-images.githubusercontent.com/881531/725093548-e285a557-148c-4c1d-a589-e7c3eed21dc1.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTYxODQzODgsIm5iZiI6MTc5NjE4NDA4OCwicGF0aCI6Ii84ODE1MzEvNzI1MDkzNTQ4LWUyODVhNTU3LTE0OGMtNGMxZC1hNTg5LWU3YzNlZWQyMWRjMS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjAyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIwMlQwNDAxMjhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT05YzMzNTNmNDAxYzQ4NDA0ZTYzMmE4NzU2N2EzMjM0NTJmYmQ5NzRhYzI0NWU4NTU5MzlkNzNkMjM0YWU1NDRiJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.9rtwFNxnY5erB8DXVkrGZlx1VTmpYcxCC30mxeb8Jaw)
+![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/marimo.png?raw=true)
+
+#### On Android, via Termux app and Firefox
+
+![](https://github.com/iacchus/drawing-templates-generator/blob/main/res/android.png?raw=true)
