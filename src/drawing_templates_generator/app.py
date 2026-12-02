@@ -342,34 +342,20 @@ class DrawingTemplatesGenerator:
         self.filename = filename
         return self.filename
 
-    def generate_image_blob(self, output=False):
+    def generate_png_blob(self, output=False):
         self.png = self.image.make_blob(format="png")
 
         if output:
             return self.png
 
+    def generate_pdf_blob(self, output=False):
+        self.pdf = self.image.make_blob(format="pdf")
+
+        if output:
+            return self.pdf
+
     def generate_attribute_dict(self):
-        #  attribute_dict = {
-        #      "width": self.width,
-        #      "height": self.height,
-        #      "spacing": self.spacing,
-        #      "columns": self.columns,
-        #      "page": self.page,
-        #      "dpi": self.dpi,
-        #      "shape": self.shape,
-        #      "dont_interlace": self.dont_interlace,
-        #      "file_format": self.file_format,
-        #      "stroke_width": self.stroke_width,
-        #      "stroke_color": self.stroke_color,
-        #      "fill_color": self.fill_color,
-        #      "background_color": self.background_color,
-        #      "equidistant": self.equidistant,
-        #      "filename": self.filename,
-        #      "footer": self.footer,
-        #      "dont_center": self.dont_center,
-        #      "number_of_dots": self.number_of_dots,
-        #  }
         self.attribute_dict = { key: getattr(self, key) for key in BASE_DEFAULTS }
-        #  self.attribute_dict = attribute_dict
+
         return self.attribute_dict
 

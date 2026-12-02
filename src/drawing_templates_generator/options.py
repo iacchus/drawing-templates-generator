@@ -87,31 +87,13 @@ file_format_option = click.option("-f", "--format",
                                   type=click.Choice(SUPPORTED_FORMATS,
                                                     case_sensitive=False),
                                   default=None,
+                                  #  show_default=BASE_DEFAULTS['file_format'],
                                   show_default=True,
                                   help=f"Output format. Values are "
                                        f"{SUPPORTED_FORMATS} "
                                        f"[default: "
                                        f"{BASE_DEFAULTS['file_format']}]")
 
-
-#  png_option = click.option("--png",
-#                            "file_format",
-#                            is_flag=True,
-#                            flag_value="png",
-#                            default=None,
-#                            show_default=True,
-#                            help="[format] Generates a png image "
-#                                 "(for digital art)")
-
-
-#  pdf_option = click.option("--pdf",
-#                            "file_format",
-#                            is_flag=True,
-#                            flag_value="pdf",
-#                            default=None,
-#                            show_default=True,
-#                            help="[format] Generates a pdf document, "
-#                                 "useful for printing")
 
 
 fill_color_option = click.option("--fill-color",

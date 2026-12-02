@@ -57,9 +57,6 @@ def resolve_options(shape=DEFAULT_SHAPE, **overrides):
     if shape not in MODE_DEFAULT:
         raise ValueError(f"Unknown `shape`: {shape!r}")
 
-    file_format = overrides['file_format']
-    if file_format not in SUPPORTED_FORMATS:
-        raise ValueError(f"Unknown `file_format`: {file_format!r}")
 
     unknown = set(overrides) - set(BASE_DEFAULTS)
     if unknown:
@@ -69,4 +66,9 @@ def resolve_options(shape=DEFAULT_SHAPE, **overrides):
     for key, value in overrides.items():
         if value is not None:
             resolved[key] = value
+
+    file_format = resolved['file_format']
+    if file_format not in SUPPORTED_FORMATS:
+        raise ValueError(f"Unknown `file_format`: {file_format!r}")
+
     return resolved
