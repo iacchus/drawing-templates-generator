@@ -2,8 +2,6 @@ import os
 
 import click
 
-#  from wand.image import PAPERSIZE_MAP
-
 from ._version import __version__
 
 from .options import (
@@ -55,7 +53,6 @@ def _run_template(shape, **kwargs):
     if result and not dtg.json_output:
         print(f"Created file `{dtg.filename}`.")
 
-    #  print(dtg.attribute_text)
     print(output)
 
 

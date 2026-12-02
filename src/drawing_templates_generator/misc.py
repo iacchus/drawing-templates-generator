@@ -1,7 +1,6 @@
 import glob
 
 from .defaults import (
-        attribute_dict,
         DEFAULT_SHAPE,
         BASE_DEFAULTS,
         MODE_DEFAULT

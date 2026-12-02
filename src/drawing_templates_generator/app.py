@@ -31,26 +31,7 @@ from .misc import (
         )
 
 from .defaults import (
-    DEFAULT_WIDTH,
-    DEFAULT_HEIGHT,
-    DEFAULT_SPACING,
-    DEFAULT_COLUMNS,
-    DEFAULT_PAGE,
-    #  DEFAULT_RESOLUTION,
-    DEFAULT_DPI,
     DEFAULT_SHAPE,
-    #  DEFAULT_DONT_INTERLACE,
-    #  DEFAULT_NUMBER_OF_DOTS,
-    DEFAULT_FILE_FORMAT,
-    DEFAULT_STROKE_WIDTH,
-    DEFAULT_STROKE_COLOR,
-    DEFAULT_FILL_COLOR,
-    DEFAULT_BACKGROUND_COLOR,
-    #  DEFAULT_EQUIDISTANT,
-    DEFAULT_FILENAME,
-    DEFAULT_FOOTER,
-    #  DEFAULT_DONT_CENTER,
-    #  DEFAULT_JSON_OUTPUT,
     BASE_DEFAULTS,
 )
 
@@ -100,8 +81,9 @@ class DrawingTemplatesGenerator:
                  json_output=None,
              ):
 
-        params = {k: v for k, v in locals().items() if k != "self"}  # jic i forget adding below
-        resolved = resolve_options(**params)
+        # jic I forget adding a param below after adding an option
+        params = {k: v for k, v in locals().items() if k != "self"}
+        resolved_params = resolve_options(**params)
 
         resolved = resolve_options(
                  width=width,
@@ -125,6 +107,8 @@ class DrawingTemplatesGenerator:
                  json_output=json_output,
              )
 
+        resolved.update(resolved_params)
+
         for key, value in resolved.items():
             setattr(self, key, value)
 
@@ -135,41 +119,7 @@ class DrawingTemplatesGenerator:
             self.width = int(page_w * resolution_factor)
             self.height = int(page_h * resolution_factor)
 
-        #  self.width = width
-        #  self.height = height
-        #  self.spacing = spacing
-        #  self.columns = columns
-        #  self.page = page
-        #  self.dpi = dpi
-        #  self.shape = shape
-
-        #  self.dont_interlace = resolved["dont_interlace"]
         self.interlace = not self.dont_interlace
-
-        #  self.file_format = file_format
-
-        #  self.stroke_width = resolved["stroke_width"]
-        #  self.stroke_color = resolved["stroke_color"]
-        #  self.fill_color = resolved["fill_color"]
-        #  self.background_color = resolved["background_color"]
-
-        #  stroke_width = self.stroke_width
-        #  stroke_color = self.stroke_color
-        #  fill_color = self.fill_color
-        #  background_color = self.background_color
-
-        #  self.equidistant = resolved["equidistant"]
-        #  self.number_of_dots = resolved["number_of_dots"]
-        #  self.filename = filename
-        #  self.footer = footer
-
-        #  dont_center = resolved["dont_center"]
-        #  self.dont_center = dont_center
-        dont_center = self.dont_center
-
-        #  json_output = resolved["json_output"]
-        #  self.json_output = json_output
-        #  json_output = self.json_output
 
         self.drawing = Drawing()
 
@@ -181,10 +131,6 @@ class DrawingTemplatesGenerator:
         self.drawing.stroke_color = self.stroke_color
         self.drawing.stroke_width = self.stroke_width
 
-        #  dont_center = resolved["dont_center"]
-
-        #  self.square_size = get_square_size(page_size=width, spacing=spacing,
-        #                                     columns=columns)
         self.square_size = get_square_size(page_size=self.width,
                                            spacing=self.spacing,
                                            columns=self.columns)
@@ -197,9 +143,7 @@ class DrawingTemplatesGenerator:
                                    spacing=self.spacing,
                                    line_size=self.line_size)
 
-        square_size = self.square_size
-        line_size = self.line_size
-        lines = self.lines
+        dont_center = self.dont_center
 
         if dont_center:
             self.vertical_offset = 0

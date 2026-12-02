@@ -2,29 +2,6 @@ import click
 
 from wand.image import PAPERSIZE_MAP
 
-#  from .defaults import (
-#      DEFAULT_WIDTH,
-#      DEFAULT_HEIGHT,
-#      DEFAULT_SPACING,
-#      DEFAULT_COLUMNS,
-#      DEFAULT_PAGE,
-#      #  DEFAULT_RESOLUTION,
-#      DEFAULT_DPI,
-#      #  DEFAULT_SHAPE,
-#      #  DEFAULT_DONT_INTERLACE,
-#      DEFAULT_NUMBER_OF_DOTS,
-#      DEFAULT_FILE_FORMAT,
-#      DEFAULT_STROKE_WIDTH,
-#      DEFAULT_STROKE_COLOR,
-#      DEFAULT_FILL_COLOR,
-#      DEFAULT_BACKGROUND_COLOR,
-#      #  DEFAULT_EQUIDISTANT,
-#      DEFAULT_FILENAME,
-#      DEFAULT_FOOTER,
-#      #  DEFAULT_DONT_CENTER,
-#      #  DEFAULT_JSON_OUTPUT,
-#  )
-
 
 width_option = click.option("--width",
                             type=int,
@@ -33,12 +10,14 @@ width_option = click.option("--width",
                             show_default=True,
                             help="Width for the generated png image")
 
+
 height_option = click.option("--height",
                              type=int,
                              default=None,
                              metavar="<height>",
                              show_default=True,
                              help="Height for the generated png image")
+
 
 spacing_option = click.option("--spacing",
                               type=int,
@@ -48,12 +27,14 @@ spacing_option = click.option("--spacing",
                               help="Margin/padding between the shapes, "
                                    "in pixels")
 
+
 columns_option = click.option("--columns",
                               type=int,
                               default=None,
                               metavar="<num_of_cols>",
                               show_default=True,
                               help="How many shapes to draw in a line")
+
 
 page_option = click.option("--page",
                            type=str,
@@ -62,6 +43,7 @@ page_option = click.option("--page",
                            show_default=True,
                            help="Page format for pdf "
                                 "(see below)")  # "a4" etc... type is Choice
+
 
 dpi_option = click.option("--dpi",
                           type=int,
@@ -79,19 +61,6 @@ dont_interlace_option = click.option("--dont-interlace/--interlace",
                              help="[`circle` only] Don't interlace when using "
                                   "circles as shape; align all lines instead")
 
-#  square_dont_interlace_option = click.option("--dont-interlace/--interlace",
-#                                              "dont_interlace",
-#                               default=None,
-#                               show_default=True,
-#                               help="[--circle only] Don't interlace when using "
-#                                    "circles as shape; align all lines instead")
-
-#  circle_dont_interlace_option = click.option("--dont-interlace/--interlace",
-#                                              "dont_interlace",
-#                               default=None,
-#                               show_default=True,
-#                               help="[--circle only] Don't interlace when using "
-#                                    "circles as shape; align all lines instead")
 
 equidistant_option = click.option("--equidistant/--no-equidistant",
                                   "equidistant",
@@ -100,19 +69,6 @@ equidistant_option = click.option("--equidistant/--no-equidistant",
                              help="[`circle` only] Make circles' origins "
                                   "equidistant with the line below.")
 
-#  square_equidistant_option = click.option("--equidistant/--no-equidistant",
-#                                           "equidistant",
-#                               default=None,
-#                               show_default=True,
-#                               help="[--circle only] Make circles' origins "
-#                                    "equidistant with the line below.")
-
-#  circle_equidistant_option = click.option("--equidistant/--no-equidistant",
-#                                           "equidistant",
-#                               default=None,
-#                               show_default=True,
-#                               help="[--circle only] Make circles' origins "
-#                                    "equidistant with the line below.")
 
 number_of_dots_option = click.option("--number-of-dots",
                               type=int,
@@ -120,6 +76,7 @@ number_of_dots_option = click.option("--number-of-dots",
                               metavar="<number_of_dots>",
                               show_default=True,
                               help="[`dots` only] How many random dots to draw")
+
 
 png_option = click.option("--png",
                           "file_format",
@@ -130,6 +87,7 @@ png_option = click.option("--png",
                           help="[format] Generates a png image "
                                "(for digital art)")
 
+
 pdf_option = click.option("--pdf",
                           "file_format",
                           is_flag=True,
@@ -138,13 +96,7 @@ pdf_option = click.option("--pdf",
                           help="[format] Generates a pdf document, "
                                "useful for printing")
 
-#  fill_color_option = click.option("--fill-color",
-#                                   type=str,
-#                                   default=None,
-#                                   metavar="<color>",
-#                                   show_default=True,
-#                                   help="Color to fill the shapes (see below)"
-#                                   )
+
 fill_color_option = click.option("--fill-color",
                                  type=str,
                                  default=None,
@@ -153,13 +105,7 @@ fill_color_option = click.option("--fill-color",
                                  help="Color to fill the shapes (see below)"
                                  )
 
-#  stroke_color_option = click.option("--stroke-color",
-#                                     type=str,
-#                                     default=None,
-#                                     metavar="<color>",
-#                                     show_default=True,
-#                                     help="Color of the shapes' outline "
-#                                          "(see below)")
+
 stroke_color_option = click.option("--stroke-color",
                                    type=str,
                                    default=None,
@@ -168,13 +114,7 @@ stroke_color_option = click.option("--stroke-color",
                                    help="Color of the shapes' outline "
                                         "(see below)")
 
-#  background_color_option = click.option("--background-color",
-#                                         type=str,
-#                                         default=None,
-#                                         metavar="<color>",
-#                                         show_default=True,
-#                                         help="Background color of the page "
-#                                         "(see below)")
+
 background_color_option = click.option("--background-color",
                                        type=str,
                                        default=None,
@@ -183,18 +123,14 @@ background_color_option = click.option("--background-color",
                                        help="Background color of the page "
                                        "(see below)")
 
-#  stroke_width_option = click.option("--stroke-width",
-#                                     type=int,
-#                                     default=None,
-#                                     metavar="<width>",
-#                                     show_default=True,
-#                                     help="Width of the shapes' outline")
+
 stroke_width_option = click.option("--stroke-width",
                                    type=float,
                                    default=None,
                                    metavar="<width>",
                                    show_default=True,
                                    help="Width of the shapes' outline")
+
 
 filename_option = click.option("--filename",
                               type=str,
@@ -240,8 +176,7 @@ Generates a template given the options.
 {', '.join(PAPERSIZE_MAP.keys())}
 
 'stroke-color', 'fill-color' and 'background-color' can be hexadecimal \
-"#xxxxxx"
-values or ImageMagick Color Names; these are described at:
+"#xxxxxx" values or ImageMagick Color Names; these are described at:
 
 https://imagemagick.org/script/color.php
 

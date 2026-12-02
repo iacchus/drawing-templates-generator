@@ -43,8 +43,9 @@ def _():
 
 
 @app.cell
-def _(DrawingTemplatesGenerator, attrs):
-    adtg = DrawingTemplatesGenerator(width=300, height=300, shape="circle", **attrs)
+def _(DrawingTemplatesGenerator, attrs: dict[str, int | str]):
+    dtg = DrawingTemplatesGenerator(width=300, height=300, shape="circle", **attrs)
+    return (dtg,)
 
 
 @app.cell
