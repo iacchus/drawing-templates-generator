@@ -44,7 +44,6 @@ MODE_DEFAULT = {
         "shape": "dots",
         "stroke_width": 3,
         "number_of_dots": 6,
-        "dont_center": False,
         "dont_interlace": None,
         "dont_center": None,
         }
